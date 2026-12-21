@@ -1,0 +1,466 @@
+% ==========================================
+% PARAMÈTRES (en mètres)
+% ==========================================
+%
+\pgfkeys{/pgf/number format/use comma}
+
+% Boolééen
+\def\fenouvertes{1}
+\def\bard{0}
+\def\rebordschiste{1}
+\def\usecolors{1}
+\def\coupeFen{1}
+%\def\DP{5}
+\newcommand{\numDP}{DP}
+
+
+	\ifnum\DP=2
+\renewcommand{\numDP}{DP2}
+\def\usecolors{0}
+\else\ifnum\DP=3
+\renewcommand{\numDP}{DP3}
+\def\usecolors{1}
+\else\ifnum\DP=4
+\renewcommand{\numDP}{DP4}
+\def\usecolors{0}
+\def\bard{0}
+\else\ifnum\DP=5
+\renewcommand{\numDP}{DP5}
+\def\usecolors{1}
+\fi\fi\fi\fi
+
+
+% ==========================================
+% Relevé existant
+% ==========================================
+
+%%%%%%%%%%%%%%%% Facade
+
+% Hauteurs Facade
+\def\yBardage{6.26}
+\def\yMurUlysse{6.61}
+\def\hMurEsc{6.78}
+\def\yPlancherUlysse{5.89}
+\def\faitageUlysse{8.45}
+\def\EgoutUlysse{6.65}
+\def\premier{3.18}          
+
+\def\faitageVoisine{7.83}
+\def\faitageHuit{12.50}
+\def\hfrise{6.11}
+
+\def\hFenetreRDC{1.80}
+\def\hFenetreChambre{2.03}
+\def\hFenetresdb{0.80}
+
+\def\hFenetreMezz{2.30}
+\def\hFenetreimpMezz{0.40}
+\def\hgardecorpsMezz{1.00}
+
+% Largeurs Facade
+\def\lFacade{12.74}
+\def\lLucien{5.03}
+\def\lUlysse{6.10}
+\def\lPenteR{0.42}
+\def\lPente{1.54}
+
+\def\lChemMit{2.00}
+\def\epChemMit{0.57}
+%
+\def\lCheminee{1.50}
+%
+\def\faitageChemExist{9.10}
+%\def\hChemineeArriereExis{0.20}
+
+\def\lAncFenetre{1.12}
+\def\lfsdb{0.65}
+
+% Positions Facade
+\def\yFenetreRDC{0.79}
+
+\def\xFenetreChambre{3.38}
+\def\yFenetreChambre{3.88}
+
+\def\xFenetreMezz{7.90}
+\def\yFenetreMezz{3.18}
+
+\def\xFenetresdb{11.03}
+\def\yFenetresdb{4.00}
+
+\def\xPorteG{1.15}
+\def\lPortes{0.96}
+\def\hPortes{2.35}
+
+% Velux existant
+\def\xveluxLucienEx{8.08}
+\def\yveluxLucienEx{0.493}
+\def\hveluxLucienEx{7.05}
+\def\xveluxUlysseEx{11.28}
+\def\yveluxUlysseEx{0.493}
+\def\hveluxUlysseEx{7.05}
+\def\xveluxEsc{6.94}
+\def\yveluxEsc{4.20}
+\def\hveluxEsc{7.40}
+\def\hauveluxEsc{0.74}
+\def\lveluxEsc{0.70}
+
+% Transfo
+\def\htransfoA{4.45}
+\def\htransfoB{3.56}
+\def\htransfoC{3.03}
+\def\xtransfoA{11.66}
+\def\xtransfoB{14.92}
+%\pgfmathsetmacro{\ltransfoC}{\ltransfoB-\ltransfoA}
+\def\xtransfopign{-3}
+
+% Boitier
+\def\xboitier{0.80}
+\def\yboitier{0.0}
+\def\hboitier{1.0}
+\def\lboitier{0.5}
+
+% Parreterre
+\def\epParterre{1.20}
+\def\debParterre{1.00}
+
+%Jardin
+\def\xJardinA{-1.07}
+\def\yJardinA{-10.02}
+\def\xJardinB{10.90}
+\def\yJardinB{-10.70}
+\def\xJardinC{11.28}
+\def\yJardinC{-6.09}
+
+%Cabanon
+\def\xCabanonA{1.53}
+\def\yCabanonA{-3.66}
+\def\xCabanonB{0.89}
+\def\yCabanonB{-9.95}
+\def\xCabanonC{-0.23}
+\def\yCabanonC{-3.50}
+
+\def\xTransfoMasseA{14.80}
+\def\yTransfoMasseA{-6.24}
+\def\xTransfoMasseB{15.30}
+\def\yTransfoMasseB{-0.284}
+\def\xTransfoMasseC{11.80}
+\def\yTransfoMasseC{-0.0}
+\def\xTransfoMasseD{11.56}
+\def\yTransfoMasseD{-5.99}
+\def\xTransfoMasseE{21.07}
+\def\yTransfoMasseE{-6.62}
+
+\def\xHuitA{20.40}
+\def\xHuitB{20.00}
+\def\xHuitC{22.00}
+
+\def\xArchipelA{7.12}
+
+\def\xArchipelB{6.37}
+\def\yArchipelB{9.24}
+
+\def\xArchipelC{\lFacade}
+\def\yArchipelC{10.20}
+\def\xArchipelD{\xHuitB}
+\def\yArchipelD{11.20}
+
+\def\xArchipelE{6.20}
+\def\yArchipelE{10.00}
+
+\def\angleToit{33}
+
+%%%%%%%%%%%%%%%% Arriere
+
+% Hauteurs Arriere
+\def\hschiste{7.50}                     
+\def\hdecrocheChemineeA{5.79}
+\def\hdecrocheChemineeB{6.57}
+\def\hChemineeEnduit{8.50}     
+%\def\hChemineeExistante{9.58} 
+
+% Largeurs Arriere
+\def\rebord{0.20}
+\def\lschiste{3.27}
+\def\lschistehaut{3.65}
+
+\def\lChemineeBas{2.22}
+\def\lLucienArriere{6.96}
+
+% fdouche
+\def\hfdouche{0.53}
+\def\lfdouche{0.32}
+\def\xfdouche{0.77}
+\def\yfdouche{5.20}
+
+%%%%%%%%%%%%%%%%%%%% Coupe
+
+\def\largeurExt{4.70}
+\def\largeur{4.20}
+\pgfmathsetmacro\epMur{(\largeurExt-\largeur)/2}
+\def\decroche{0.32}
+\pgfmathsetmacro\largeurTot{\largeurExt+\decroche}
+\def\cheneau{0.30}
+
+\def\deratellement{0.04}          
+\def\epPlancher{0.2}
+
+\def\epFrise{0.18}    % épaisseur de la frise en débord de façade
+\def\epBrique{0.07}    % hauteur frise=3*\epBrique
+\def\lBrique{0.22}    % hauteur frise=3*\epBrique
+
+%%%%%%%%%%%%%%%%%%%% Intérieur
+\def\epPignonMit{0.285}
+\def\lGrenier{4.89}
+\def\epRefend{0.24}
+\def\lChLucien{2.94}
+\def\lPalier{0.85}
+\def\epCloisonUlysse{0.20}
+\def\lChUlysse{3.00}
+\def\epPignonRue{0.25}
+\def\epIsolPignonRue{0.00}
+%
+\def\epCloisonPlaco{0.09}
+
+
+\pgfmathsetmacro\xRefend{\epPignonMit+\lGrenier}
+%\pgfmathsetmacro\xChLucien{\xRefend+\epRefend}
+\pgfmathsetmacro\xDebutEsc{\xRefend+\epRefend}
+\pgfmathsetmacro\xPalier{\xDebutEsc+\lChLucien}
+\pgfmathsetmacro\xIntPalier{\xPalier+\epCloisonPlaco}
+\pgfmathsetmacro\xPorteUlysse{\xIntPalier+\lPalier}
+\pgfmathsetmacro\xChUlysse{\xPorteUlysse+\epCloisonUlysse}
+\pgfmathsetmacro\xPlacoUlysse{\xChUlysse+\lChUlysse}
+\pgfmathsetmacro\xPignonRue{\xPlacoUlysse+\epIsolPignonRue}
+\pgfmathsetmacro\xTot{\xPignonRue+\epPignonRue} %=\lFacade en théorie
+
+%\def\LCageEscalier{1.08}
+%\def\LVirageEsc{1.59}
+%\def\LTotVirageEsc{2.67}
+
+\def\epMurFacade{0.25}
+\def\LGrenier{4.16}
+\def\LChUlysse{3.98}
+\def\LPlacard{1.36}
+\def\LChLucien{2.94}
+\def\epCloisonLucien{0.09}
+\def\epIsol{0.15}
+
+
+\def\lEscalier{3.88}
+\def\LCageBas{1.08}
+\def\LCageHaut{1.59}
+
+\def\LMarches{0.90}
+\def\profMarches{0.28}
+\def\LRembarde{0.05}
+
+
+\def\profPlacard{0.60}
+
+\def\epIsolPignonMit{0.20}
+\def\epIsolPignonRueP{0.00}
+\def\lavtChambre{0.70}
+\pgfmathsetmacro\lChLucienP{\lGrenier-\epIsolPignonMit-\lavtChambre}
+%Projet
+\pgfmathsetmacro\xInt{\epPignonMit}
+\pgfmathsetmacro\xChLucienP{\xInt+\epIsolPignonMit}
+\pgfmathsetmacro\xCloisonLucien{\xChLucienP+\lChLucienP}
+\pgfmathsetmacro\xGrenierP{\xCloisonLucien+\epCloisonPlaco}
+\pgfmathsetmacro\xMarche{\xDebutEsc}
+\pgfmathsetmacro\xPorteUlysseP{\xPorteUlysse}
+\pgfmathsetmacro\xChUlysseP{\xPorteUlysse+\epCloisonPlaco}
+%
+\pgfmathsetmacro\xIntPlacard{\xChUlysse-\profPlacard}
+\pgfmathsetmacro\xPlacard{\xChUlysse-\profPlacard-\epCloisonPlaco}
+
+
+\pgfmathsetmacro\yMur{\epMurFacade}
+\pgfmathsetmacro\yInt{\yMur+0.33*\epIsol}
+\pgfmathsetmacro\yPlacard{\yInt+\LPlacard}
+\pgfmathsetmacro\yPalier{\yPlacard+\epCloisonLucien}
+\pgfmathsetmacro\yPlacoUlysse{\yInt+\LChUlysse}
+\pgfmathsetmacro\yMurArriere{\yMur+\largeur}
+\pgfmathsetmacro\yPlacoEsc{\yMurArriere-0.33*\epIsol}
+
+%
+\def\decalagePorteUlysse{0.10}
+\def\gironMarche{0.28}
+\def\lPorte{0.80}
+\pgfmathsetmacro\yPorteUlysse{\yPalier+\decalagePorteUlysse}
+% ==========================================
+% Paramètres de dessin
+% ==========================================
+
+\def\lvoisine{-3.}
+\def\posNiveauxF{13.50}
+\def\posNiveauxA{-0.8}
+\def\posNiveauxCd{5.7}
+\def\posNiveauxCg{-1}
+\def\posNiveauxPign{6}
+\def\hardoisem{0.70}
+\def\hardoise{0.30}
+
+% ==========================================
+% Paramètres de l'extension
+% ==========================================
+
+\def\rehausse{1.70} % !!!!
+
+\def\lEncadrement{0.16}
+
+%%%%%%%%%%% Ouvertures
+\def\hFenetre{1.20}
+\def\lNouvFenetre{0.90}
+
+\def\lvelux{0.78}
+\def\hvelux{0.97}
+
+\pgfmathsetmacro\xFenetreA{\xFenetreChambre}
+\pgfmathsetmacro\xFenetreB{\xFenetreMezz}
+\pgfmathsetmacro\xFenetreC{\xFenetresdb}
+%
+
+%%%%%%%%%%% debord et ITE
+\def\debord{0.20} % À droite en façade, au-dessus de l'ITE
+\pgfmathsetmacro{\ITE}{0.90*\debord}
+\def\epITE{0.20}    % ITE Lucien
+\def\epFerme{0.22}    % Fermes de charpente
+
+%%%%%%%%%%% Charpente/couverture
+\def\epToitIsol{0.31}    % épaisseur toit isolé
+\def\epChevr{0.08}    % épaisseur chevron
+\def\epSolin{0.20}
+\def\decalageOssature{0.0} 
+% gouttière
+\def\epToitpign{0.20}
+\def\epgout{0.15} % Épaisseur des gouttières
+\def\nbasgout{3.5} % Bas de la descente en façade
+
+\def\debChemine{0.50} % debord de la cheminée par rapport au faitage
+
+\def\xveluxLucienCoupe{\epMur+0.20}
+
+\pgfmathsetmacro{\hchevronArriere}{\hschiste-0.1} % Couverture du mur en schiste par le toit ?
+
+\def\diamConduitMasse{0.18}
+
+% ==========================================
+% Longueurs/positions calculées
+% ==========================================
+
+%%%%%%%%%%% Faitage !!!
+\pgfmathsetmacro{\hToitIsol}{\epToitIsol/cos(\angleToit)}
+\pgfmathsetmacro{\faitage}{\yBardage+\rehausse+\hToitIsol+(\largeur/2)*tan(\angleToit)}
+\pgfmathsetmacro{\SousFaitage}{\faitage-\hToitIsol}
+
+%%%%%%%%%%% Hauteurs en Façade
+\pgfmathsetmacro{\allege}{\rehausse-\hFenetre}
+\pgfmathsetmacro{\nivFenetre}{\yBardage+\allege}
+\pgfmathsetmacro{\hgardecorpsLucien}{1.00-\allege}
+
+\pgfmathsetmacro{\faitageCheminee}{\faitage+\debChemine}
+\pgfmathsetmacro{\hCheminee}{\faitage+\debChemine-\yMurUlysse}
+\pgfmathsetmacro{\hChemineeMit}{\faitage+\debChemine-\yBardage}
+
+
+
+
+%%%%%%%%%%%%% Abscisses en Arrière
+\pgfmathsetmacro{\ldecrocheCheminee}{(\lChemineeBas-\lCheminee)/2}
+\pgfmathsetmacro{\lschistehaut}{\lschiste+\ldecrocheCheminee}
+
+\pgfmathsetmacro{\xChemineeBas}{\rebord+\lschiste}
+\pgfmathsetmacro{\xChemineeHaut}{\rebord+\lschistehaut}
+\pgfmathsetmacro{\xLucienHaut}{\rebord+\lschistehaut+\lCheminee}
+\pgfmathsetmacro{\xLucienBas}{\rebord+\lschiste+\lChemineeBas}
+\pgfmathsetmacro{\xCheminee}{\rebord+\lschiste+\lChemineeBas/2}
+\pgfmathsetmacro{\hChemineeArriere}{\faitage+\debChemine-\hChemineeEnduit}
+% velux
+\def\decalageveluxLucien{2.0}
+\def\xveluxLucien{\lFacade-\decalageveluxLucien}
+\def\xveluxUlysse{\lFacade-\xFenetreC}
+
+%%%%%%%%%%%%% Abscisses en coupe
+\pgfmathsetmacro{\xMurG}{\epMur}
+\pgfmathsetmacro{\xFaitage}{\epMur+\largeur/2}
+\pgfmathsetmacro{\xMurD}{\epMur+\largeur}
+\pgfmathsetmacro{\xFacade}{2*\epMur+\largeur}
+\pgfmathsetmacro{\xOssatureG}{\decalageOssature}
+\pgfmathsetmacro{\xOssatureD}{\xFacade-\decalageOssature}
+%\pgfmathsetmacro{\xFenLucien}{(\xOssatureD+\xMurD)/2}
+\pgfmathsetmacro{\xFenAncienne}{(\xFacade+\xMurD)/2}
+%
+\pgfmathsetmacro{\epOssature}{\epMur-\decalageOssature}
+\pgfmathsetmacro{\epFen}{\epMur/4}
+\pgfmathsetmacro{\epCheminee}{\decroche+\epMur}   
+
+%%%%%%%%%%%%% Hauteurs par rapport au faitage
+\pgfmathdeclarefunction{descFait}{1}{%
+ \pgfmathparse{\faitage-abs(\xFaitage-#1)*tan(\angleToit)}%
+}
+
+\pgfmathdeclarefunction{descSsFait}{1}{%
+ \pgfmathparse{\SousFaitage-abs(\xFaitage-#1)*tan(\angleToit)}%
+}
+
+\pgfmathdeclarefunction{descFaitV}{1}{%
+ \pgfmathparse{\faitageVoisine-abs(\xFaitage-#1)*tan(\angleToit)}%
+}
+
+\pgfmathdeclarefunction{descFaitUlysse}{1}{%
+ \pgfmathparse{\faitageUlysse-abs(\xFaitage-#1)*tan(\angleToit)}%
+}
+%
+\pgfmathsetmacro{\brisis}{descFait(\xOssatureD)}
+\pgfmathsetmacro{\BastoitMurG}{\SousFaitage-(\xFaitage-\xMurG)*tan(\angleToit)}
+\pgfmathsetmacro{\brisisArriere}{\faitage-(\xFaitage-\xMurG)*tan(\angleToit)}
+%
+\pgfmathsetmacro{\hMurLucien}{\yBardage+\deratellement}
+\pgfmathsetmacro{\hrampant}{\yBardage+\rehausse}
+\pgfmathsetmacro{\hChevr}{\epChevr/cos(\angleToit)}
+%
+ \pgfmathsetmacro{\hsfUlysse}{\SousFaitage-\yPlancherUlysse}
+ \pgfmathsetmacro{\hsfLucien}{\SousFaitage-\yBardage}
+ \pgfmathsetmacro{\hsrampant}{\hrampant-\yBardage}
+%
+\pgfmathsetmacro{\BastoitDecroche}{descSsFait(\xMurG)}
+\pgfmathsetmacro{\HauttoitDecroche}{descFait(\xMurG)}
+%
+\pgfmathsetmacro{\HautChevronDecroche}{descFait(-\decroche)}
+\pgfmathsetmacro{\hdebordLucien}{descFait(-\decroche)}
+\pgfmathsetmacro{\BasChevronDecroche}{\HautChevronDecroche-\hChevr}
+\pgfmathsetmacro{\BasChevronMurG}{\brisisArriere-\hChevr}
+%Fenetre
+\pgfmathsetmacro{\fenetreBas}{\yBardage+\allege}
+\pgfmathsetmacro{\fenetreHaut}{\fenetreBas+\hFenetre}
+
+% Angles des brisis
+%
+\def\angleBardage{6}
+\pgfmathsetmacro{\dxchevron}{\epChevr/cos(\angleBardage)}
+\pgfmathsetmacro{\dychevron}{\epChevr/sin(\angleBardage)}
+\pgfmathdeclarefunction{avBardage}{1}{%
+ \pgfmathparse{\xOssatureD+abs(\brisis-#1)*tan(\angleBardage)}}
+ %
+ \def\angleBardageArriere{25}
+ \pgfmathsetmacro{\dxchevronArriere}{\epChevr/cos(\angleBardageArriere)}
+\pgfmathsetmacro{\dychevronArriere}{\epChevr/sin(\angleBardageArriere)}
+ \pgfmathdeclarefunction{recChevr}{1}{%
+ \pgfmathparse{\xOssatureG-\decroche-abs(descFait(\xOssatureG-\decroche)-#1)*tan(\angleBardageArriere)}}
+
+
+% Velux en coupe
+\pgfmathsetmacro{\yveluxLucien}{descFait(\xveluxLucienCoupe)}
+\pgfmathsetmacro{\xhtveluxLucien}{\xveluxLucienCoupe+\hvelux*cos(\angleToit)}
+\pgfmathsetmacro{\yhtveluxLucien}{\yveluxLucien+\hvelux*sin(\angleToit)}
+\pgfmathsetmacro{\milieuvelux}{(\yveluxLucien+\yhtveluxLucien)/2}
+\pgfmathsetmacro{\milieuveluxEx}{\hveluxLucienEx+sin(\angleToit)*\hvelux/2}
+
+%%%%%%%%%%%%% Abscisses pignon
+% Positions inversées pour le pignon
+\pgfmathdeclarefunction{pign}{1}{%
+ \pgfmathparse{\xFacade-#1}%
+}
+
+\pgfmathsetmacro{\epCheneau}{(\hschiste-descFaitUlysse(\xMurG))/tan(\angleToit)}
+\pgfmathsetmacro{\epCheneau}{\epMur+\decroche}

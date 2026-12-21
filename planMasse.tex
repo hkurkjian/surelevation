@@ -1,0 +1,47 @@
+\documentclass{article}
+
+\def\DP{2}
+\newlength{\echelle}
+\setlength{\echelle}{1cm}
+
+\input{preambule}
+%\renewcommand{\numDP}{DP2}
+\begin{document}
+
+% ==========================================
+
+% Masse existant
+
+% ==========================================
+\def\usecolors{0}
+\input{couleurs}
+\begin{planche}{Plan de masse\\Existant}{\numDP-01}
+\input{masseexistant}
+\end{planche}
+% ==========================================
+
+% Masse projeté
+
+% ==========================================
+\begin{planche}{Plan de masse\\Projet}{\numDP-02}
+\input{masseprojete}
+\end{planche}
+% ==========================================
+
+% Masse existant couleurs
+
+% ==========================================
+\def\usecolors{1}
+\input{couleurs}
+\begin{planche}{Plan de masse\\Existant}{\numDP-03}
+\input{masseexistant}
+\end{planche}
+% ==========================================
+
+% Masse projeté couleurs
+
+% ==========================================
+\begin{planche}{Plan de masse\\Projeté}{\numDP-04}
+\input{masseprojete}
+\end{planche}
+\end{document}

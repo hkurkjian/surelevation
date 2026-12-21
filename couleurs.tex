@@ -1,0 +1,49 @@
+% Palette de couleurs architecturales
+\ifnum\usecolors=1
+
+\definecolor{bleuvolets}{RGB}{220, 50, 50}  % Bleu turquoise légèrement grisé
+\definecolor{bleuvolets}{RGB}{30, 156, 237}  % Bleu turquoise légèrement grisé
+\definecolor{ardoise}{RGB}{70,70,110}      % Gris ardoise bleuté
+\definecolor{ardoise}{RGB}{75,77,96}
+\definecolor{crepi}{RGB}{250, 249, 243}      % Gris-beige clair
+\definecolor{brique}{RGB}{185,105,80}      % Terre cuite rouge orangé
+\definecolor{briquech}{RGB}{180,110,85}      % Terre cuite rouge orangé
+\definecolor{zinc}{RGB}{155,165,170} % Gris zinc légèrement bleuté
+\definecolor{couljoin}{RGB}{221,158,158} % Join brique
+%\definecolor{schiste}{RGB}{105,91,112}  %
+\definecolor{gris5}{RGB}{242,242,242} % gray!5
+\definecolor{gris20}{RGB}{204,204,204} % gray!20
+\definecolor{gris25}{RGB}{191,191,191} % gray!25
+\definecolor{gris30}{RGB}{179,179,179} % gray!30
+\definecolor{gris35}{RGB}{166,166,166} % gray!35
+\definecolor{isol}{RGB}{255, 100, 100} % rouge ITE
+\definecolor{boisclair}{RGB}{216,174,120}
+\definecolor{boisfonce}{RGB}{128,82,55}
+\tikzset{schiste/.style=coulschiste}
+\tikzset{vegetation/.style=coulvegetation}
+\tikzset{bardage/.style args={#1}{fill=ardoise}}
+
+\else
+
+\definecolor{bleuvolets}{RGB}{255, 255, 255}  % Bleu turquoise légèrement grisé
+\definecolor{bleuvolets}{RGB}{255, 255, 255}  % Bleu turquoise légèrement grisé
+\definecolor{ardoise}{RGB}{255, 255, 255}      % Gris ardoise bleuté
+\definecolor{crepi}{RGB}{255, 255, 255}      % Gris-beige clair
+\definecolor{brique}{RGB}{255, 255, 255}      % Terre cuite rouge orangé
+\definecolor{briquech}{RGB}{255, 255, 255}      % Terre cuite rouge orangé
+\definecolor{zinc}{RGB}{255, 255, 255} % Gris zinc légèrement bleuté
+\definecolor{couljoin}{RGB}{0, 0, 0} % Join brique
+%\definecolor{schiste}{RGB}{255, 255, 255}  %
+\definecolor{gris5}{RGB}{255, 255, 255} % gray!20
+\definecolor{gris20}{RGB}{255, 255, 255} % gray!20
+\definecolor{gris25}{RGB}{255, 255, 255} % gray!25
+\definecolor{gris30}{RGB}{255, 255, 255} % gray!30
+\definecolor{gris35}{RGB}{255, 255, 255} % gray!35
+\definecolor{isol}{RGB}{255, 255, 255} % gray!35
+\definecolor{boisclair}{RGB}{0, 0, 0}
+\definecolor{boisfonce}{RGB}{0, 0, 0}
+\tikzset{vegetation/.style={fill=white}}
+\tikzset{schiste/.style={fill=white}}
+\tikzset{bardage/.style args={#1}{fill=white}}
+
+\fi

@@ -1,0 +1,201 @@
+\begin{tikzpicture}[x=2cm,y=2cm]
+
+\coordinate (brisisG) at (\xMurG,\brisisArriere);
+\coordinate (brisisD) at (\xOssatureD,\brisis);
+\coordinate (faitage) at (\xFaitage,\faitage);
+\coordinate (ssfaitage) at (\xFaitage,\SousFaitage);
+  
+\ifnum\coupeFen=1
+\niveau{\posNiveauxCd}{\premier}{Plancher \\ du 1er}
+\niveau{\posNiveauxCd}{\yBardage}{Égoût, plancher}
+\niveau{\posNiveauxCd}{\fenetreBas}{Fenêtre}
+\niveau{\posNiveauxCd}{\faitage}{Faîtage}
+\niveau{\posNiveauxCd}{\brisis}{Ligne \\de bris}
+\niveau{\posNiveauxCd}{0}{Niveau du sol}
+\niveaug{\posNiveauxCg}{\faitageCheminee}{Faîtage de la \\ cheminée}
+\niveaug{\posNiveauxCg}{\hdebordLucien}{Égoût arrière}
+\niveaug{\posNiveauxCg}{\yveluxLucien}{Velux}
+\fi
+
+
+%%%%%%%% Existant
+% Cheminee
+
+\draw[thick,fill=gris20]
+    (-\decroche+\epCheminee,0) -- (-\decroche+\epCheminee,\faitageChemExist) -- (-\decroche,\faitageChemExist) -- (-\decroche,0) -- cycle;
+\draw[thick,fill=gris20,pattern=north east lines]
+    (-\decroche+\epCheminee,\faitageChemExist) -- (-\decroche+\epCheminee,\faitageCheminee) -- (-\decroche,\faitageCheminee) -- (-\decroche,\faitageChemExist) -- cycle;
+
+% Fenetre
+\fenetreCoupe{(\xFenAncienne,\yFenetreChambre)}{\hFenetreChambre}{\epFen}
+\fenetreCoupe{(\xFenAncienne,\yFenetreRDC)}{\hFenetreRDC}{\epFen}
+
+% Murs existants
+\draw[thick,fill=gris25]
+     (0,0) --
+    (\xMurG,0) --
+    (\xMurG,\hMurLucien) --
+    (0,\hMurLucien) -- cycle;
+\draw[thick,fill=gris25]
+     (\xMurD,0) --
+    (\xFacade,0) --
+    (\xFacade,\yFenetreRDC) --
+    (\xFacade-\epMur,\yFenetreRDC) -- cycle;
+\draw[thick,fill=gris25]
+     (\xMurD,{\yFenetreRDC+\hFenetreRDC}) --
+    (\xFacade,{\yFenetreRDC+\hFenetreRDC}) --
+    (\xFacade,\yFenetreChambre) --
+    (\xFacade-\epMur,\yFenetreChambre) -- cycle;
+\draw[thick,fill=gris25]
+     (\xMurD,{\yFenetreChambre+\hFenetreChambre}) --
+    (\xFacade,{\yFenetreChambre+\hFenetreChambre}) --
+    (\xFacade,\hMurLucien) --
+    (\xFacade-\epMur,\hMurLucien) -- cycle;
+    
+% Planchers
+\foreach \level in {\premier,\yBardage}{
+  \filldraw[fill=gris30,draw=black,thick]
+    (\xMurG,\level-\epPlancher) rectangle (\xMurD,\level);
+}
+\draw[thick] (\epMur,0)--(\xMurD,0);
+
+
+%%%%%%%%%%%%%%%%%%% Extension
+    
+% Ossature G
+\fill[white]
+    (\xOssatureG,\hMurLucien) --
+    (\xMurG,\hMurLucien) --
+    (\xMurG,\BasChevronMurG) --
+    (\xOssatureG,{\BasChevronMurG-(\epOssature)*tan(\angleToit)}) -- cycle;
+% Ossature G
+\draw[thick,fill=white,pattern=north east lines]
+    (\xOssatureG,\hMurLucien) --
+    (\xMurG,\hMurLucien) --
+    (\xMurG,\BasChevronMurG) --
+    (\xOssatureG,{\BasChevronMurG-(\epOssature)*tan(\angleToit)}) -- cycle;
+    
+% Isolation
+\draw[black,fill=gris20,pattern=north east lines,pattern color=isol]
+    (-\epITE,0) --
+    (-\epITE,{descFait(-\epITE)-\epChevr}) --
+    (0,{descFait(0)-\epChevr}) --
+    (0,0) -- cycle;
+   
+
+% Chevron arriere
+\filldraw[fill=gris35,draw=black,thick]
+  (\xMurG,\brisisArriere)--(-\decroche,\HautChevronDecroche) -- (-\decroche,\BasChevronDecroche) -- (\xMurG,\BasChevronMurG);
+  
+% Toit gauche
+\filldraw[fill=gris35,draw=black,thick]
+  (\xMurG,\BastoitMurG)--(ssfaitage)--(faitage)--(\xMurG,\brisisArriere)--cycle;
+
+% Frise
+\draw[thin,fill=brique] (\xFacade,{\yBardage}) rectangle ({\xFacade+0.7*\epFrise},{\yBardage-\epBrique});
+\draw[thin,fill=brique] (\xFacade,{\yBardage-\epBrique}) rectangle ({\xFacade+\epFrise},{\yBardage-2*\epBrique});
+\draw[thin,fill=brique] (\xFacade,{\yBardage-2*\epBrique}) rectangle ({\xFacade+0.7*\epFrise},{\yBardage-3*\epBrique});
+
+\draw[couljoin] (\xFacade,{\yBardage-\epBrique}) rectangle ({\xFacade+\epFrise},{\yBardage-\epBrique});
+\draw[couljoin] (\xFacade,{\yBardage-2*\epBrique}) rectangle ({\xFacade+\epFrise},{\yBardage-2*\epBrique});
+
+% Gouttiere
+\gouttiere{({avBardage(\hMurLucien+\epgout/2)},\hMurLucien+\epgout/2)}{\epgout}
+\begin{scope}[shift={(-\decroche,\HautChevronDecroche-0.03)},xscale=-1]
+    \gouttiere{(0,0)}{0.15}
+\end{scope}
+
+% Attache chevron Facade
+\draw[thick,pattern=north east lines]
+     (\xOssatureD,\hMurLucien) rectangle
+    ({avBardage(\hMurLucien+\epChevr)},{\hMurLucien+\epChevr}) ;
+
+
+\ifnum\coupeFen=1
+% Ossature D
+\draw[thick,pattern=north east lines]
+     (\xMurD,\hMurLucien) --
+    (\xOssatureD,\hMurLucien) --
+    (\xOssatureD,\yBardage+\allege) --
+    (\xMurD,\yBardage+\allege) -- cycle;
+% Persiennes
+\draw[thick,pattern=horizontal lines,pattern color=bleuvolets]
+     (\xMurD,\yBardage+\allege) --
+    (\xOssatureD,\yBardage+\allege) --
+    (\xOssatureD,\hrampant) --
+    (\xMurD,\hrampant) -- cycle;
+% Annotation persiennes
+ \draw (\xFacade-\epMur/2,\faitage) node[above,align=left]{Persiennes} -- (\xFacade-\epMur/2,{((\yBardage+\allege)/2+1.05*\hrampant/2)}); 
+%Fenetre nouvelle
+\fenetreCoupe{(\xMurD-\epFen,\yBardage+\allege)}{\hFenetre}{\epFen}
+% Annotation fenetre
+ \draw (\xFacade+2.5,\yBardage+1.4) node[right,align=left]{Fenetre en bois \\ posée en applique} -- (\xMurD-\epFen,\yBardage+1.1); 
+  % Attache chevron Facade bis
+\draw[thick,pattern=north east lines]
+     (\xOssatureD,\hMurLucien+\allege-\epChevr) rectangle
+    ({avBardage(\hMurLucien+\allege-2*\epChevr)},{\hMurLucien+\allege-2*\epChevr}) ;
+ % Chevron grisé
+\filldraw[fill=gris20,draw=black,thin]
+({avBardage(\yBardage+\allege)},{\yBardage+\allege})--({avBardage(\yBardage+\allege)-\dxchevron},{\yBardage+\allege})--({avBardage(\yBardage)-\dxchevron},{\yBardage})--({avBardage(\yBardage)},{\yBardage})--cycle;
+ 
+\else
+% Ossature D
+\draw[thick,pattern=north east lines]
+     (\xMurD,\hMurLucien) --
+    (\xOssatureD,\hMurLucien) --
+    (\xOssatureD,\hrampant) --
+    (\xMurD,\hrampant) -- cycle;
+% Chevron Facade
+\begin{scope}[shift={(0.05,-0.02)}]
+\filldraw[fill=gris30,draw=black,thick]
+  ({avBardage(\brisis)},\brisis)--({avBardage(\yBardage)},{\yBardage})--({avBardage(\yBardage)-\dxchevron},{\yBardage})--({\xOssatureD-\epChevr*cos(\angleBardage)},{descFait(\xOssatureD)-\epChevr*sin(\angleBardage)})--cycle;
+\end{scope}
+% Velux
+\velux{(\xveluxLucienCoupe,\yveluxLucien)}{(\xhtveluxLucien,\yhtveluxLucien)}{0.15}
+% Annotation brisis
+ \draw (\xFacade+2.5,\yBardage+1.4) node[right,align=left]{Brisis avec bardage ardoises\\ pente $6^\circ$} -- ({avBardage(\yBardage+1.1)},\yBardage+1.1); 
+\fi
+
+% Toit droite
+\filldraw[fill=gris35,draw=black,thick]
+  (ssfaitage)--(\xMurD,\hrampant)--
+  (\xOssatureD,\hrampant) -- (brisisD)--(faitage)--cycle;
+
+    
+\ifnum\coupeFen=1
+% Largeur int
+\draw[|<->|] (\xMurG,-0.65)--(\xMurD,-0.65)
+ node[midway,fill=white,inner sep=2pt,font=\small] {\pgfmathprintnumber[fixed,precision=2]{\largeur} m};
+% Largeur ext
+\draw[|<->|] (-\decroche,-1.06)--(\xFacade,-1.06)
+ node[midway,fill=white,inner sep=2pt,font=\small] {\pgfmathprintnumber[fixed,precision=2]{\largeurTot} m};
+% Ep toit 
+ \draw[|<->|] (ssfaitage)-- node[below right] {\scriptsize \pgfmathprintnumber[fixed,precision=0]{\fpeval{100*\hToitIsol}}\ cm} ({\xFaitage+\hToitIsol*sin(\angleToit)*cos(\angleToit)},{\SousFaitage+\hToitIsol*cos(\angleToit)^2});
+ % HSF
+ \draw[|<->|] (\xFaitage,\yBardage)--(ssfaitage)
+ node[midway,left,font=\scriptsize] {\pgfmathprintnumber[fixed,precision=2]{\hsfLucien}\ m};
+ % Rempant
+\draw[|<->|] (\xMurD-0.25,\yBardage)--(\xMurD-0.25,\hrampant)
+node[midway,left,font=\scriptsize] {\pgfmathprintnumber[fixed,precision=2]{\hsrampant}\ m};
+\fi
+
+%  \pgfmathsetmacro\xtest{\xFacade-\epMur-0.15}
+%  \pgfmathsetmacro\yA{\yBardage}
+%  \pgfmathsetmacro\yB{descSsFait(\xtest)}
+%  \pgfmathsetmacro\distance{abs(\yA-\yB)}
+%\draw[|<->|] (\xtest,\yA)--(\xtest,\yB)
+%node[midway,left,font=\scriptsize] {\pgfmathprintnumber[fixed,precision=2]{\distance}\ m};
+
+ % Annotations
+ \ifnum\coupeFen=1
+ \draw (-3,5) node[left]{ITE} -- (-\epITE/2,5);
+ \draw (-3,{(\faitageCheminee+\faitageChemExist)/2}) node[left,align=left]{Réhausse de cheminée} -- (-\epITE/2,{(\faitageCheminee+\faitageChemExist)/2});
+ \draw (\xFacade+2.5,\yBardage-1.4) node[right,align=left]{Frise en briques} -- (\xFacade+\epFrise/2,\yBardage); 
+ \fi
+ \draw (-3,\yBardage+0.5) node[left]{Ossature bois} -- (\epMur/2,\yBardage+0.7);
+  \draw (-3,\yBardage+0.5) -- (\xFacade-\epMur/2,\yBardage+0.2);
+ 
+ \draw (\largeurExt/2,{(\premier+\yPlancherUlysse)/2}) node[align=left]{Chambre}; 
+ \draw (\largeurExt/2,{(\premier)/2}) node[align=left]{Cuisine}; 
+
+\end{tikzpicture}

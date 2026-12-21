@@ -1,0 +1,14 @@
+.DS_Store
+**/*.out
+**/*.log
+**/*.aux
+**/*.blg
+**/*.bbl
+**/*.toc
+**/*-eps-converted-to.pdf
+**/*.synctex*
+**/*.swp
+**/*.fdb_latexmk
+**/*.fls
+**/*Notes.bib
+**/eps-converted-to.pdf

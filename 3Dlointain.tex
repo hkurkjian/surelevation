@@ -1,0 +1,176 @@
+
+\documentclass[tikz,border=5mm]{standalone}
+\usepackage{tikz}
+
+\def\DP{5}
+\input{variables}
+\input{macros3D}
+
+% Position de la caméra (mètres)
+\def\projCamX{-20}
+\def\projCamY{-0.5}
+\def\projCamZ{-50.5}
+
+% Point visé (mètres)
+\def\projAimX{-0.65}
+\def\projAimY{5.5}
+\def\projAimZ{0}
+
+% Photographie
+\def\projImgW{2048}
+\def\projImgH{1558}
+\def\projFocalEq{26} % focale équivalente 24x36, en mm
+
+\newcommand{\projInit}{%
+  % Direction de visée
+  \pgfmathsetmacro{\projDeltaX}{\projAimX-\projCamX}%
+  \pgfmathsetmacro{\projDeltaY}{\projAimY-\projCamY}%
+  \pgfmathsetmacro{\projDeltaZ}{\projAimZ-\projCamZ}%
+  \pgfmathsetmacro{\projNorm}{sqrt(
+    \projDeltaX^2+\projDeltaY^2+\projDeltaZ^2)}%
+
+  % Vecteur avant (normalisé)
+  \pgfmathsetmacro{\projForwardX}{\projDeltaX/\projNorm}%
+  \pgfmathsetmacro{\projForwardY}{\projDeltaY/\projNorm}%
+  \pgfmathsetmacro{\projForwardZ}{\projDeltaZ/\projNorm}%
+
+  % Vecteur droite : normalisation de (0,1,0) x avant
+  \pgfmathsetmacro{\projHorizontal}{sqrt(
+    \projForwardX^2+\projForwardZ^2)}%
+  \pgfmathsetmacro{\projRightX}{\projForwardZ/\projHorizontal}%
+  \pgfmathsetmacro{\projRightZ}{-\projForwardX/\projHorizontal}%
+
+  % Vecteur haut : avant x droite
+  \pgfmathsetmacro{\projUpX}{\projForwardY*\projRightZ}%
+  \pgfmathsetmacro{\projUpY}{\projHorizontal}%
+  \pgfmathsetmacro{\projUpZ}{-\projForwardY*\projRightX}%
+
+  % Focale en pixels (diagonale 24x36)
+  \pgfmathsetmacro{\projFocalPx}{
+    \projFocalEq/sqrt(36^2+24^2)*1000*
+    sqrt((\projImgW/1000)^2+(\projImgH/1000)^2)}%
+}
+
+
+\makeatletter
+
+\def\proj@split(#1,#2,#3)\proj@stop{%
+  ({\projImgW/2 + \projFocalPx*(
+    ((#1-\projCamX)*\projRightX
+    +(#3-\projCamZ)*\projRightZ)/
+    ((#1-\projCamX)*\projForwardX
+    +(#2-\projCamY)*\projForwardY
+    +(#3-\projCamZ)*\projForwardZ))},
+   {\projImgH/2 + \projFocalPx*(
+    ((#1-\projCamX)*\projUpX
+    +(#2-\projCamY)*\projUpY
+    +(#3-\projCamZ)*\projUpZ)/
+    ((#1-\projCamX)*\projForwardX
+    +(#2-\projCamY)*\projForwardY
+    +(#3-\projCamZ)*\projForwardZ))})%
+}
+
+\newcommand{\proj}[1]{\proj@split#1\proj@stop}
+
+\makeatother
+
+
+\begin{document}
+
+
+\begin{tikzpicture}[x=0.005cm,y=0.005cm]
+  \projInit
+
+  % Photo : 2048 pixels correspondent à 10.24 cm
+  \node[anchor=south west,inner sep=0] at (0,0)
+    {\includegraphics[width=10.24cm]{environnementLointain.jpg}};
+
+    
+\chemineeTroisD{(\lFacade-\xCheminee,\hChemineeEnduit,\largeurExt)}{\hChemineeArriere}{\lCheminee}{\epCheminee}
+%\typeout{Cheminée 1}
+%\tuilesTroisD{(\epChemMit/2,\faitage,\largeurExt/2)}{(\lFacade+\debord,\faitage,\largeurExt/2)}{0.15}
+\chemineeTroisD{(-\epChemMit/2+0.05,\faitageVoisine+0.2,\largeurExt/2-\lChemMit/2)}{\faitage+\debChemine-\faitageVoisine-0.2}{\epChemMit}{\lChemMit}
+%\typeout{Cheminée 2}
+
+%  \draw[superfin,fill=ardoise] \proj{(0,\brisis,0)} -- \proj{(\lFacade+\debord,\brisis,0)} -- \proj{(\lFacade+\debord,\faitage,\largeurExt/2)} -- \proj{(0,\faitage,\largeurExt/2)} -- cycle;
+%\draw[superfin,fill=ardoise,pattern={Lines[angle=-6,distance=1pt]}] \proj{(0,\brisis,0)} -- \proj{(\lFacade+\debord,\brisis,0)} -- \proj{(\lFacade+\debord,\faitage,\largeurExt/2)} -- \proj{(0,\faitage,\largeurExt/2)} -- cycle;
+%\draw[superfin,fill=ardoise] \proj{(0,\yBardage,0)} -- \proj{(\lFacade+\debord,\yBardage,0)} -- \proj{(\lFacade+\debord,\brisis,0)} -- \proj{(0,\brisis,0)} -- cycle;
+%\draw[superfin,fill=ardoise] \proj{(0,\yBardage,{\xOssatureD-avBardage(\yBardage)})} -- \proj{(\lFacade+\debord,\yBardage,{\xOssatureD-avBardage(\yBardage)})} -- \proj{(\lFacade+\debord,\brisis,0)} -- \proj{(0,\brisis,0)} -- cycle;
+
+\frise{(\lLucien,\hfrise-0.15,0)}{(\lFacade+\debord,\hfrise-0.10,0)}{5*\epBrique}
+
+\begin{scope}
+  \clip
+    \proj{(0,\yBardage,{\xOssatureD-avBardage(\yBardage)})} --
+    \proj{(\lFacade+\debord,\yBardage,{\xOssatureD-avBardage(\yBardage)})} --
+    \proj{(\lFacade+\debord,\brisis,0)} --
+    \proj{(0,\brisis,0)} -- cycle;
+
+  \bardagePlan[0.20]{(0,\yBardage,{\xOssatureD-avBardage(\yBardage)})}{(1,0,0)}{(0,sin(84),cos(84))}{\lFacade+\debord}{\brisis-\yBardage+0.2}
+\end{scope}
+\typeout{Bardage 1}
+\begin{scope}
+  \clip
+    \proj{(0,\brisis,0)} --
+    \proj{(\lFacade+\debord,\brisis,0)} --
+    \proj{(\lFacade+\debord,\faitage,\largeurExt/2)} --
+    \proj{(0,\faitage,\largeurExt/2)} -- cycle;
+
+  \bardagePlan[0.30]{(0,\brisis,0)}{(1,0,0)}{(0,sin(\angleToit),cos(\angleToit))}{\lFacade+\debord}{\largeurExt/2/cos(\angleToit)}
+\end{scope}
+\begin{scope}
+  \clip
+    \proj{(0,\faitage,\largeurExt/2)} --
+    \proj{(0,\faitageVoisine,\largeurExt/2)} --
+    \proj{(0,\yBardage,\xOssatureD-avBardage(\yBardage))} --
+     \proj{(0,\brisis,0)} -- cycle;
+
+  \bardagePlan[0.30]{(0,\yBardage,\xOssatureD-avBardage(\yBardage))}{(0,0,1)}{(0,1,0)}{\largeurExt}{\faitage-\yBardage}
+\end{scope}
+%\draw[superfin,fill=ardoise] \proj{(0,\faitage,\largeurExt/2)} -- \proj{(0,\faitageVoisine,\largeurExt/2)} -- \proj{(0,\yBardage,0)} -- \proj{(0,\brisis,0)} -- cycle;
+
+%Bandeau zinc
+\draw[superfin,fill=zinc] \proj{(0,\brisis-0.05,0)} -- \proj{(0,\brisis+0.05,0)} -- \proj{(\lFacade+\debord,\brisis+0.05,0)} -- \proj{(\lFacade+\debord,\brisis-0.05,0)} -- cycle;
+
+% Fenêtres 2ème
+  \fenetrePersiennes{(\xFenetreA,\nivFenetre,0)}{\hFenetre}{\lNouvFenetre}{2}{0.18}
+  \fenetrePersiennes{(\xFenetreB,\nivFenetre,0)}{\hFenetre}{\lNouvFenetre}{2}{0.18}
+  \fenetrePersiennes{(\xFenetreC,\nivFenetre,0)}{\hFenetre}{\lNouvFenetre}{2}{0.18}
+
+\ifnum\fenouvertes=1
+  \persiennesOuvertes{(\xFenetreA,\nivFenetre,0)}{\hFenetre}{\lNouvFenetre}
+  \persiennesOuvertes{(\xFenetreB,\nivFenetre,0)}{\hFenetre}{\lNouvFenetre}
+  \persiennesOuvertes{(\xFenetreC,\nivFenetre,0)}{\hFenetre}{\lNouvFenetre}
+\else  
+  \persiennesFermees{(\xFenetreA,\nivFenetre,0)}{\hFenetre}{\lNouvFenetre}
+  \persiennesFermees{(\xFenetreB,\nivFenetre,0)}{\hFenetre}{\lNouvFenetre}
+  \persiennesFermees{(\xFenetreC,\nivFenetre,0)}{\hFenetre}{\lNouvFenetre}
+\fi
+
+
+\gardecorps{(\xFenetreA,\nivFenetre,0)}{\hgardecorpsLucien}{\lNouvFenetre}{5}
+
+  \coordinate (faitage) at (0,\faitage,\largeurExt/2);
+  \coordinate (faitageVoisine) at (0,\faitageVoisine,\largeurExt/2);
+  \coordinate (goutLucien) at (0,\yBardage,0);
+  \coordinate (brisisG) at (0,\brisis,0);
+
+
+%
+%% Enduit
+%\draw[black,superfin,fill=ardoise]    ({0},{descFait(0)}) --   ({0},{descFaitV(0)}) -- (\xFaitage,\faitageVoisine) --    (\xFacade,{descFaitV(\xFacade)}) -- (\xFacade,{descFait(\xFacade)}) -- (\xFaitage,\faitage)--cycle;
+
+
+
+%\draw[superfin,fill=crepi] \proj{brisisG} -- \proj{(0,\faitageVoisine,\largeurExt/2)} -- \proj{(0,\yBardage,0)} -- \proj{(0,\brisis,0)} -- cycle;
+
+
+
+\gouttierefaceTroisD{(0,\yBardage,{\xOssatureD-avBardage(\yBardage)})}{(\lFacade+\debord,\yBardage,{\xOssatureD-avBardage(\yBardage)})}{0.10}
+
+\node[anchor=south west,inner sep=0] at (1154,705)
+    {\includegraphics[width=2.34cm,height=2cm]{erable3.png}};
+
+\end{tikzpicture}
+
+\end{document}

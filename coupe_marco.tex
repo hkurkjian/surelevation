@@ -1,0 +1,197 @@
+\documentclass[a4paper]{report}
+\def\DP{3}
+\newlength{\echelle}
+\setlength{\echelle}{2cm}
+\input{preambule}
+\renewcommand{\numDP}{DP3}
+\begin{document}
+
+%\pagestyle{empty}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% Lucien
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{planche}{Plan de situation}{DP1}
+%\begin{minipage}[c]{0.49\linewidth}
+%\includegraphics[width=\textwidth]{D1}
+%\end{minipage}
+%\begin{minipage}[c]{0.49\linewidth}
+%\includegraphics[width=\textwidth]{D1bis}
+%\end{minipage}
+%\end{planche}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\coupeFen{1}
+\begin{planche}{Coupe A côté ouest (pignon mitoyen)\\Projet}{\numDP-01}
+\input{coupeLucien}
+\end{planche}
+
+\def\coupeFen{0}
+\begin{planche}{Coupe A' côté ouest (pignon mitoyen)\\Projet}{\numDP-02}
+\input{coupeLucien}
+\end{planche}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% Ulysse
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\coupeFen{1}
+\begin{planche}{Coupe B côté est (pignon rue)\\Projet}{\numDP-03}
+\input{coupeUlysse}
+\end{planche}
+
+\def\coupeFen{0}
+\def\titre{Coupe B' côté est (pignon rue)\\Projet}
+\begin{planche}{\titre}{\numDP-04}
+\input{coupeUlysse}
+\end{planche}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% Plan 2è
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{planche}{Plan du deuxième étage\\Projet}{DP3-05}
+\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
+%Mur Façade
+\draw[fill=black] (0,0) rectangle (\xTot,\epMur);
+%Faitage
+\draw[dashed] (0,{pign(\xFaitage)}) -- (\xTot,{pign(\xFaitage)});
+\draw[dashed,font=\small] (\xFenetreC,{pign(\xFaitage)}) node[below] {hsf \pgfmathprintnumber[fixed,precision=2]{\hsfUlysse}\ m};
+\draw[dashed,font=\small] (\xFenetreB-0.5,{pign(\xFaitage)}) node[below] {hsf \pgfmathprintnumber[fixed,precision=2]{\hsfUlysse}\ m};
+\draw[dashed,font=\small] (\xFenetreA-1.5,{pign(\xFaitage)}) node[below] {hsf \pgfmathprintnumber[fixed,precision=2]{\hsfLucien}\ m};
+%hsp 180
+\pgfmathsetmacro\yhabitableF{pign(\xFacade-\epMur-0.15)}
+\pgfmathsetmacro\yhabitableA{pign(\epMur+0.15)}
+\draw[dashed,font=\small] (0,{\yhabitableF}) -- (\xTot,{\yhabitableF});
+\draw[dashed,font=\small] (0,{\yhabitableA}) -- (\xTot,{\yhabitableA});
+\draw[dashed,font=\small] (\xFenetreA-1.5,{\yhabitableF}) node[above] {hsp {1,80}\ m};
+\draw[dashed,font=\small] (\xFenetreA,{\yhabitableA}) node[below] {hsp {1,80}\ m};
+\draw[dashed,font=\small] (\xFenetreB-1.5,{\yhabitableF}) node[above] {hsp {2,17}\ m};
+\draw[dashed,font=\small] (\xFenetreC-1.2,{\yhabitableF}) node[above] {hsp {2,17}\ m};
+%Mur arrière
+\draw[fill=black] (0,\largeurExt) rectangle (\xTot,\largeurExt-\epMur); 
+%Mur schiste
+\draw[fill=black] (\xLucienHaut,\largeurExt) rectangle (\xTot,\largeurExt+\decroche); 
+%Pignon Mit
+\draw[fill=black] (0,0) rectangle (\epPignonMit,\largeurExt); 
+\draw[fill=black] (0,0) rectangle (-\epPignonMit,\largeurExt);
+%Limite prop
+\draw[blue!60,dashdotted,very thick] (0,-1) -- (0,5.5); 
+%Pignon rue
+\draw[fill=black] (\xTot,0) rectangle (\xTot-\epPignonRue,\largeurExt); 
+%Mur refend
+\draw[pattern=north east lines, pattern color=brique!30] (\xRefend,\epMur) rectangle (\xDebutEsc,\largeurExt-\epMur); 
+%Isol Façade
+\draw[pattern=north east lines] (\xDebutEsc,\yMur) rectangle (\xPignonRue,\yInt); 
+ \draw[pattern=north east lines] (\xInt,\yMur) rectangle (\xMarche,\yInt);
+%Isol mur schiste
+\draw[pattern=north east lines] (\xChUlysseP,\yMurArriere) rectangle (\xPignonRue,\yPlacoUlysse); 
+%Isol escalier
+\draw[pattern=north east lines] (\xDebutEsc,\yMurArriere) rectangle (\xPorteUlysse,\yPlacoEsc); 
+%Isol pignon mit
+ \draw[pattern=north east lines] (\xInt,\yMurArriere) rectangle (\xChLucienP,\yInt); 
+%Cloison placard
+\draw[thin] (\xPlacard,\yInt) -- (\xPlacard,\yPalier) -- (\xPorteUlysse,\yPalier) --  (\xPorteUlysse,\yPlacard)
+ --  (\xIntPlacard,\yPlacard)  --  (\xIntPlacard,\yInt) -- cycle; 
+%Cloison ch Ulysse
+ \draw[thin] (\xPorteUlysse,\yPlacard) --  (\xChUlysseP,\yPlacard)  --  (\xChUlysseP,\yMurArriere) --  (\xPorteUlysse,\yMurArriere) -- cycle; 
+%Cloison ch Lucien
+ \draw[thin] (\xCloisonLucien,\yInt) -- (\xCloisonLucien,\yMurArriere) -- (\xGrenierP,\yMurArriere)  -- (\xGrenierP,\yInt) -- cycle; 
+ %ITE Lucien
+ \draw[pattern=north east lines] (0,\largeurExt) rectangle (\xLucienBas,\largeurExt+\epITE);
+ %ITE Pignon
+  \draw[pattern=north east lines] (\xTot,0) rectangle (\xTot+\epITE,\largeurExt+\decroche);
+
+%Portes
+ \portedroite{(\xGrenierP,\yPorteUlysse+\lPorte)}{(\xGrenierP,\yPorteUlysse)}{\epCloisonPlaco}
+ \portedroite{(\xPorteUlysse,\yPorteUlysse)}{(\xPorteUlysse,\yPorteUlysse+\lPorte)}{\epCloisonPlaco}
+%Deux marches
+  \draw[thin] (\xDebutEsc,\yPorteUlysse) rectangle (\xDebutEsc+\gironMarche,\yPorteUlysse+\lPorte) node[below left] {\scriptsize 1};
+  \draw[thin] (\xDebutEsc+\gironMarche,\yPorteUlysse) rectangle (\xDebutEsc+2*\gironMarche,\yPorteUlysse+\lPorte)  node[below left] {\scriptsize 2};
+%Escalier
+  \escalierplan{(\xDebutEsc,\yMurArriere-\LCageBas-0.05)}
+%Placards
+  \placard{(\xIntPlacard,\yInt)}{(\xChUlysseP,\yPlacard)}
+  \placard{(\xGrenierP,\yInt)}{(\xDebutEsc,\yPorteUlysse)}
+
+%Fermes
+\draw[thick,dashed,boisclair] (\xIntPlacard,0) rectangle (\xIntPlacard-\epFerme,\largeurExt);
+\draw[thick,dashed,boisclair] (\xRefend,0) rectangle (\xRefend+\epFerme,\largeurExt);
+\draw[thick,dashed,boisclair] (\epPignonMit,0) rectangle (\epPignonMit+\epFerme,\largeurExt);
+\draw[thick,dashed,boisclair] (\xTot-\epPignonRue,0) rectangle (\xTot-\epPignonRue+\epFerme,\largeurExt);
+
+%Niveaux
+\draw (\xFenetreB+\lNouvFenetre/2,\yPorteUlysse+\lPorte) node {\small niv. 5,89m};
+\draw (\xCloisonLucien+0.1,\yPorteUlysse+\lPorte) node[right] {\small niv. 6,26m};
+
+%\fenetreouverte{(\xFenetreA+\lNouvFenetre/2,\yMur+0.10)}{(\xFenetreA-\lNouvFenetre/2,\yMur+0.10)}{0.10}
+%\fenetreouverte{(\xFenetreB+\lNouvFenetre/2,\yMur+0.10)}{(\xFenetreB-\lNouvFenetre/2,\yMur+0.10)}{0.10}
+%\fenetreouverte{(\xFenetreC+\lNouvFenetre/2,\yMur+0.10)}{(\xFenetreC-\lNouvFenetre/2,\yMur+0.10)}{0.10}
+
+\fenetrefermee{(\xFenetreA+\lNouvFenetre/2,\yMur+0.10)}{(\xFenetreA-\lNouvFenetre/2,\yMur+0.10)}{0.10}
+\fenetrefermee{(\xFenetreB+\lNouvFenetre/2,\yMur+0.10)}{(\xFenetreB-\lNouvFenetre/2,\yMur+0.10)}{0.10}
+\fenetrefermee{(\xFenetreC+\lNouvFenetre/2,\yMur+0.10)}{(\xFenetreC-\lNouvFenetre/2,\yMur+0.10)}{0.10}
+%
+\draw (\xFenetreA,\yMur) node[above=0.3cm] {\scriptsize a=50cm, H=120cm};
+\draw (\xFenetreB,\yMur) node[above=0.3cm] {\scriptsize a=87cm, H=120cm};
+\draw (\xFenetreC,\yMur) node[above=0.3cm] {\scriptsize a=87cm, H=120cm};
+
+\draw[thick,dashed] ({\decalageveluxLucien-\lvelux/2},{pign(\xveluxLucienCoupe)}) rectangle  ({\decalageveluxLucien+\lvelux/2},{pign(\xveluxLucienCoupe)-\hvelux*sin(90-\angleToit)});
+\draw[thick,dashed] ({\xFenetreC-\lvelux/2},{pign(\xveluxLucienCoupe)}) rectangle  ({\xFenetreC+\lvelux/2},{pign(\xveluxLucienCoupe)-\hvelux*sin(90-\angleToit)});
+
+
+\draw[|<->|] (0,-1)--(\xTot,-1)
+ node[midway,fill=white,inner sep=2pt,font=\scriptsize] {\pgfmathprintnumber[fixed,precision=2]{\xTot}\ m};
+ 
+\balise{(\xFenetreA,6)}{1.0}{coupe A}
+\balise{(\decalageveluxLucien,6)}{1.0}{coupe A'}
+\balise{(\xFenetreC,6)}{1.0}{coupe B}
+\balise{(\xFenetreC+1,6)}{1.0}{coupe B'}
+
+\draw[pattern=north east lines, pattern color=brique!30] (12,-2) rectangle (12.5,-2-\epMur) node[above right,align=left] {Mur de refend existant (niveau 6,26m)}; 
+\draw[thick,dashed,boisclair] (12,-2.5) rectangle (12.5,-2.5-\epFerme) node[above right,align=left] {\color{black} Fermes de charpente (projet)};
+\draw[blue!60,dashdotted,very thick] (12,-3) -- (12.5,-3) node[right] {\color{black} Limite de propriété}; 
+\draw[pattern=north east lines] (12,-3.2) rectangle (12.5,-3.2-\epMur) node[above right,align=left] {Isolation}; 
+
+ 
+  \pgfmathsetmacro\xA{\xChLucienP}
+  \pgfmathsetmacro\xB{\xDebutEsc}
+  \pgfmathsetmacro\distance{abs(\xA-\xB)}
+ \draw[|<->|] (\xA,-0.5)--(\xB,-0.5)
+ node[midway,fill=white,inner sep=2pt,font=\scriptsize] {\pgfmathprintnumber[fixed,precision=2]{\distance}\ m};
+% 
+  \pgfmathsetmacro\yA{\yInt}
+  \pgfmathsetmacro\yB{\yMurArriere}
+  \pgfmathsetmacro\distance{abs(\yA-\yB)}
+ \draw[|<->|] (13.5,\yA)--(13.5,\yB)
+ node[midway,fill=white,inner sep=2pt,font=\scriptsize] {\pgfmathprintnumber[fixed,precision=2]{\distance}\ m};
+ 
+\end{tikzpicture}
+\end{planche}
+
+\end{document}

@@ -1,0 +1,53 @@
+\usepackage{tikz,xfp}
+\usetikzlibrary{calc,arrows.meta,patterns}
+\usepackage{fancyhdr}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage[francais]{babel}
+
+
+\usepackage[
+ a3paper,landscape,
+ left=1.5cm,right=1.5cm,
+ top=2cm,bottom=2.5cm,
+ headheight=30pt,headsep=12pt,
+ footskip=25pt
+]{geometry}
+
+\input{variables}
+\input{macrosarchi.tex}
+
+
+% Informations du projet
+\newcommand{\nomprojet}{Surélévation d'une maison individuelle}
+\newcommand{\adresseprojet}{12 rue Gaston Tardif -- Rennes}
+\newcommand{\dateprojet}{\today}
+\newcommand{\echelleplan}{1:50}
+
+% Titre et numéro propres à chaque planche
+\newcommand{\titreplanche}{}
+\newcommand{\numeroplanche}{}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{%
+ \begin{tabular}{@{}l}
+  \large\bfseries \nomprojet\\
+  \small \adresseprojet
+ \end{tabular}%
+}
+\fancyhead[C]{%
+ \begin{tabular}{r@{}}
+  \bfseries \titreplanche
+ \end{tabular}%
+}
+
+\fancyfoot[L]{\echellegraphique}
+\fancyfoot[C]{\small \dateprojet}
+\fancyfoot[R]{\small \numeroplanche}
+
+
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}

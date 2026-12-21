@@ -1,0 +1,158 @@
+\begin{tikzpicture}[x=\echelle,y=\echelle,>={Latex[scale=1.7]},line join=round]
+
+%Transfo
+\coordinate (A) at (\xTransfoMasseA,\yTransfoMasseA);
+\coordinate (B) at (\xTransfoMasseB,\yTransfoMasseB);
+\coordinate (C) at (\xTransfoMasseC,\yTransfoMasseC);
+\coordinate (D) at (\xTransfoMasseD,\yTransfoMasseD);
+\coordinate (E) at (\xTransfoMasseE,\yTransfoMasseE);
+\coordinate (0) at (0,0);
+\draw[thin,bardage={hautArdoise=0.30}] (A) -- (B) -- (C) -- (D)--cycle;
+\draw[thin] (E) -- (D);
+\gouttieremasse{(B)+(\epgout,0)}{(A)}{\epgout}
+
+%Cabanon
+\draw[line width=5pt,boisfonce,style=vegetation] (\xJardinA+\epMur,\yJardinA+0.7*\epMur) -- (\xCabanonC+0.3*\epMur,\yCabanonC) -- (\xCabanonA,\yCabanonA)-- (\xCabanonB,\yCabanonB) -- cycle;
+
+%8 rue Gaston Tardif
+\draw[thin,fill=gris5] (\xHuitC,0) -- (\xHuitA,0) -- (\xHuitB,\largeurExt) -- (\xHuitC,\largeurExt);
+\draw[thin] (\xHuitB,\largeurExt) -- (\xHuitA,0) -- (21.4,-10);
+
+%Archipel Habitat
+\draw[thin] (\xArchipelA,\largeurExt) -- (\xArchipelB,\yArchipelB) -- (\xArchipelC,\yArchipelC) -- (\xArchipelD,\yArchipelD);
+\draw[thin,fill=gris5] (\xArchipelC,\yArchipelC) -- (\xArchipelD,\yArchipelD) -- (\xArchipelD-0.03,\yArchipelD+0.30) -- (\xArchipelC-0.03,\yArchipelC+0.30) -- cycle;
+\draw[thin,fill=gris5] (\xArchipelA,\largeurExt) -- (\xArchipelE,\yArchipelE) -- (-1,\yArchipelE) -- (-1,\largeurExt) -- cycle;
+
+%Parterre
+\draw[very thick,style=vegetation] (C) -- (B)  -- (\xTransfoMasseB,{pign(-\decroche)}) -- (\lFacade+\debord,{pign(-\decroche)});
+\draw[very thick,style=vegetation] (\lFacade-\xLucienBas,{pign(0)}) -- (\lFacade-\xLucienBas,{pign(-\epParterre)})  -- (-\debParterre,{pign(-1.5*\epParterre)}) -- (-\debParterre,{pign(0)}) -- cycle;
+
+% Annotations parcelles
+\draw ({(\xHuitA+\xHuitC)/2},\largeurExt/2) node[align=left,right] {Cadastre 440\\8 rue Gaston Tardif};
+\draw (-2.5,-3) node[align=left,left] {Cadastre 442\\14 rue Gaston Tardif};
+\draw (\xTransfoMasseD+4,\yTransfoMasseD-2) node {Rue Gaston Tardif};
+\draw (\xJardinA+5,\yJardinA-2) node {Rue Gaston Tardif};
+\draw (\xTransfoMasseE-1,\yTransfoMasseE+4) node[align=left,left] {Cadastre 930\\foncier ville de Rennes};
+\draw ({(\xArchipelC+\xArchipelD)/2},\yArchipelD) node[align=left,left] {Résidence les Ajoncs};
+\draw ({(\xArchipelE-1)/2},\yArchipelE) node[above,align=left] {Entrée parking les Ajoncs};
+\draw ({(\xArchipelE+\xArchipelC)/2},\yArchipelE) node[above,align=left] {Cadastre 735\\Archipel Habitat};
+
+%Parterre
+\draw[very thick,style=vegetation] (C) -- (B)  -- (\xTransfoMasseB,{pign(-\decroche)}) -- (\lFacade+\debord,{pign(-\decroche)});
+\draw[very thick,style=vegetation] (\lFacade-\xLucienBas,{pign(0)}) -- (\lFacade-\xLucienBas,{pign(-\epParterre)})  -- (-\debParterre,{pign(-1.5*\epParterre)}) -- (-\debParterre,{pign(0)}) -- cycle;
+
+%Mur d'enceinte
+\draw[fill=gris35] (-\epMur,0) -- (-\epMur+\xJardinA,\yJardinA) -- (+\epMur+\xJardinA,\yJardinA) -- (\epMur,0)-- cycle;
+\draw[fill=gris35] (\xTransfoMasseC-\epMur,\yTransfoMasseC) -- (-\epMur+\xJardinB,\yJardinB) -- (+\epMur+\xJardinB,\yJardinB) -- (\xTransfoMasseC+\epMur,\yTransfoMasseC)-- cycle;
+\draw[fill=gris35] ({\xJardinA-\epMur},{\yJardinA-3*\epMur}) -- ({\xJardinB+\epMur},{\yJardinB-3*\epMur}) -- ({\xJardinB+\epMur},{\yJardinB+1*\epMur}) --  ({\xJardinA-\epMur},{\yJardinA+1*\epMur})-- cycle;
+% Cheminee
+\def\epSolin{0.10}
+
+% Ardoises
+\begin{scope}[shift={(\lLucien,{pign(\xFacade)})},rotate=-90]
+\fill[ardoise] (0,0) rectangle (-\largeurExt,\lPente);
+\draw[thin,pattern={Lines[angle=90,distance=3pt]}] (0,0) rectangle (-\largeurExt,\lPente);
+\end{scope}
+\draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}] (0,{pign(\xFacade)}) --  (\lLucien,{pign(\xFacade)})
+-- (\lLucien+\lPente-\lPenteR,{pign(\xFaitage)}) -- (0,{pign(\xFaitage)}) -- cycle;
+\draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}]  (\lLucien,{pign(\xFacade)})
+-- (\lLucien+\lPente,{pign(\xFaitage)}) -- (\lFacade,{pign(\xFaitage)}) -- (\lFacade,{pign(\xFacade)}) -- cycle;
+\draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}] (0,{pign(\xFacade)}) rectangle ({-5},{pign(0)});
+\draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}] (0,{pign(\xFaitage)}) -- ({\lFacade-\lUlysse-\lPenteR},{pign(\xFaitage)})--
+(\lLucien,{pign(0)}) -- (0,{pign(0)}) -- cycle;
+\draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}] (\lFacade,{pign(\xFaitage)}) -- ({\lFacade-\lUlysse},{pign(\xFaitage)})--
+(\lLucien,{pign(0)}) -- (\lFacade,{pign(0)}) -- cycle;
+
+%\draw[thin,bardage={hautArdoise=0.30*sin(90-\angleToit)}] (\lFacade-\lUlysse,{pign(\xFaitage)}) -- ({\lLucien},{pign(\xFacade)}) -- (\lFacade-\lPenteR-\lUlysse,{pign(\xFaitage)}) -- cycle;
+
+
+\tuilesmasse{({\lFacade-\lUlysse},{pign(\xFaitage)})}{({\lFacade},{pign(\xFaitage)})}{0.15}
+\tuilesmasse{(0,{pign(\xFaitage)})}{({\lLucien+\lPente-\lPenteR},{pign(\xFaitage)})}{0.15}
+\tuilesmasse{(0,\xFaitage)}{({-5},\xFaitage)}{0.15}
+
+
+\pgfmathsetmacro{\xA}{-\epChemMit/2}
+\pgfmathsetmacro{\yA}{pign(\xFaitage)}
+
+\gouttieremasse{(-5,{pign(\xFacade))})}{(\lFacade,{pign(\xFacade)})}{\epgout}
+%\draw[thick,red] (0,{pign(\xFacade)}) -- (\lFacade,{pign(\xFacade)});
+\begin{scope}[shift={(0,{pign(0)+\epgout})},yscale=-1]
+\gouttieremasse{(0,0)}{(-5,0)}{\epgout}
+\end{scope}
+\begin{scope}[shift={(0,{pign(0)})},yscale=-1]
+\gouttieremasse{(0,0)}{(\lFacade-\xChemineeHaut,0)}{\epgout}
+\end{scope}
+
+%Mur schiste
+\draw[fill=crepi,thin] (\lFacade,{pign(-\decroche)}) rectangle (\lFacade-\xLucienBas,{pign(\epMur)});
+%Cheneau
+\draw[fill=gris35,thin] (\lFacade,{pign(\epMur)}) rectangle (\lFacade-\xLucienHaut,{pign(0.3*\epMur+\epCheneau)});
+
+\grillepluie{({\lFacade-(\xChemineeBas+\lCheminee)},{pign(-\decroche)})}{0.65}
+
+\begin{scope}[shift={(\xA,\yA)},rotate=-90]
+  \chemineemasse{(0,0)}{\lChemMit}{\epChemMit}
+\end{scope}
+\chemineemasseds{({\lFacade-\xCheminee},pign(\epMur))}{\lCheminee}{\epCheminee}
+
+
+\arbremasse{(8.5,-8)}{2}
+\arbremasse{(11,-3)}{1}
+\arbremasse{(3,\largeurExt+1)}{1}
+
+
+\veluxtoit{(\xveluxLucienEx,\yveluxLucienEx)}{\hvelux}{90-\angleToit}{\lvelux}
+\veluxtoit{(\xveluxUlysseEx,\yveluxUlysseEx)}{\hvelux}{90-\angleToit}{\lvelux}
+\begin{scope}[shift={((\xveluxEsc,\yveluxEsc))},yscale=-1]
+\veluxtoit{(0,0)}{\hvelux}{90-\angleToit}{\lvelux}
+\end{scope}
+
+%Limite de propriété
+\draw[dashdotted,red,very thick] (0,0) -- (0,\largeurExt);
+\draw[dashdotted,red,very thick] (0,0) -- (0,\largeurExt);
+\draw[dashdotted,red,very thick] (0,0) -- (\xJardinA,\yJardinA-\epMur);
+\draw[dashdotted,red,very thick] (\xJardinA,\yJardinA-\epMur) -- (\xJardinB,\yJardinB-\epMur);
+\draw[dashdotted,red,very thick] (\xJardinB,\yJardinB-\epMur) -- (\xTransfoMasseC,\yTransfoMasseC);
+\draw[dashdotted,red,very thick] (\xTransfoMasseC,\yTransfoMasseC) -- (\lFacade,0);
+\draw[dashdotted,red,very thick] (\lFacade,0) -- (\lFacade,\largeurExt+\decroche);
+\draw[dashdotted,red,very thick] (\lFacade,\largeurExt+\decroche) -- (\lFacade-\xLucienBas,\largeurExt+\decroche);
+\draw[dashdotted,red,very thick] (\lFacade-\xLucienBas,\largeurExt+\decroche) -- (\lFacade-\xLucienBas,\largeurExt);
+\draw[dashdotted,red,very thick] (\lFacade-\xLucienBas,\largeurExt) -- (0,\largeurExt);
+\draw[dashdotted,red,very thick] (\lFacade+10,\yJardinA) -- (\lFacade+11,\yJardinA) node[right] {\scriptsize \color{black} Limite de propriété};
+\ifnum\usecolors=0  
+\draw[blue!60,very thick,->,dashed] (\lFacade+10,\yJardinA-0.5) -- (\lFacade+11,\yJardinA-0.5) node[right] {\scriptsize \color{black} Eaux pluviales};  
+%Eaux de pluie
+\draw[blue!60,very thick,->,dashed] (\lFacade,\largeurExt-\epCheneau/2) -- (\lFacade-\xLucienHaut,\largeurExt-\epCheneau/2);
+\draw[blue!60,very thick,->,dashed] (\lFacade-\xLucienHaut,\largeurExt-\epCheneau/2)  -- (\lFacade-\xLucienHaut,\largeurExt+\epgout/2) -- (0,\largeurExt+\epgout/2);
+\draw[blue!60,very thick,->,dashed]  (0,\largeurExt+\epgout/2) -- (-5,\largeurExt+\epgout/2);
+\draw[blue!60,very thick,|->,dashed]  (\lLucien,{-(\epgout/2)}) -- (0,{-(\epgout/2)});
+\draw[blue!60,very thick,->,dashed]  (0,{-(\epgout/2)}) -- (-5,{-(\epgout/2)});
+\draw[blue!60,very thick,|->,dashed]  (\lLucien+0.1,{-(\epgout/2)}) -- (\lFacade,{-(\epgout/2)});
+%%EDF
+%\draw[yellow!60!black,very thick,dashdotted] (-2,-0.1) -- (\lFacade-1,-0.1) -- (\lFacade,-0.1) -- (\lFacade,-1.5);
+%\draw[yellow!60!black,thin] (\lFacade-0.2,-1.5) rectangle (\lFacade+0.2,-1.9) node[right] {EDF};
+%\draw[yellow!60!black,very thick,dashdotted,->] (\lFacade-1,0.2) -- (\lFacade-1,0.4);
+%\draw[yellow!60!black,very thick,dashdotted,->] (-2,0.2) -- (-2,0.4);
+%Eau potable
+\draw[blue!60!black,very thick,->,dashed] (\xCabanonB,\yCabanonB-1.5) -- (\xCabanonB,\yCabanonB+0.3)  -- (\xJardinA+\epMur+0.2,\yCabanonB+0.3) -- (+\epMur+0.1,0) -- (+\epMur+0.1,1);
+\draw[blue!60!black,fill=white] (\xCabanonB,\yCabanonB-1.5) node[right=0.5cm] {Eau courante} circle[radius=0.30];
+% hauteurs
+\draw (\lFacade/4,{pign(\xFaitage)}) node[above] {\scriptsize faîtage bas \pgfmathprintnumber[fixed,precision=2]{\faitageVoisine}m};
+\draw (-3,{pign(\xFaitage)}) node[above] {\scriptsize faîtage mitoyen \pgfmathprintnumber[fixed,precision=2]{\faitageVoisine}m};
+\draw (3*\lFacade/4,{pign(\xFaitage)}) node[above] {\scriptsize faîtage haut \pgfmathprintnumber[fixed,precision=2]{\faitageUlysse}m};
+\draw (\lFacade+6,{pign(\xFaitage)}) node[above] {\scriptsize faîtage voisin 12,5m $\to$};
+\draw (\lFacade/4,{-\epgout}) node[below] {\scriptsize gouttière \pgfmathprintnumber[fixed,precision=2]{\yBardage}m};
+\draw (3*\lFacade/4,{-\epgout}) node[below] {\scriptsize gouttière \pgfmathprintnumber[fixed,precision=2]{\EgoutUlysse}m};
+\draw ({\lFacade/4},{pign(0)+\epgout}) node[above] {\scriptsize gouttière \pgfmathprintnumber[fixed,precision=2]{\yBardage}m};
+\draw ({1.4*\lFacade/2},{pign(\epMur)}) node[below,align=left] {\scriptsize cheminées \scriptsize \pgfmathprintnumber[fixed,precision=2]{\faitageChemExist}m};
+\draw ({\xFenetreC},{pign(\epMur)}) node[above] {\scriptsize cheneau \pgfmathprintnumber[fixed,precision=2]{\hschiste}m};
+\fi
+
+\pgfmathsetmacro\bidon{\lFacade}
+\draw[|<->|] (0,-1)--(\lFacade,-1)
+ node[midway,fill=white,inner sep=2pt,font=\scriptsize] {\pgfmathprintnumber[fixed,precision=2]{\bidon}\ m};
+
+\pgfmathsetmacro\bidon{\largeurExt+\decroche}
+\draw[|<->|] (\lFacade+1,0)--(\lFacade+1,\largeurExt+\decroche)
+ node[midway,fill=white,inner sep=2pt,font=\scriptsize] {\pgfmathprintnumber[fixed,precision=2]{\bidon}\ m};
+\end{tikzpicture}

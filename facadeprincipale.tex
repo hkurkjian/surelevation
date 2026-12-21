@@ -1,0 +1,121 @@
+\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
+% Cheminee
+\chemineeface{({\lFacade-\xCheminee},\yMurUlysse)}{\hCheminee}{\lCheminee}
+\chemineecoupe{({0},\yBardage)}{{\hChemineeMit}}{\epChemMit}
+
+% Ardoises
+\ifnum\troispan=1
+\draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (0,\brisis) rectangle ({\lFacade+\debord},\faitage);
+\draw[thin,bardage={hautArdoise=0.30}] (0,\yBardage) rectangle ({\lFacade+\debord},\brisis);
+\draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (0,\yBardage) rectangle ({\lvoisine},\faitageVoisine);
+\draw[thin,fill=zinc] (0,\brisis-0.05) rectangle ({\lFacade+\debord},\brisis+0.05);
+\else
+\draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (\x,\brisis) rectangle ({\lFacade+\debord},\faitage);
+\fi
+% Tuiles de faitage
+\tuiles{(+\epChemMit/2,\faitage)}{(\lFacade+\debord,\faitage)}{0.15}
+\tuiles{(\lvoisine,\faitageVoisine)}{(-\epChemMit/2,\faitageVoisine)}{0.15}
+  
+% Fenêtres 2ème
+  \fenetrePersiennes{(\xFenetreA,\nivFenetre)}{\hFenetre}{\lNouvFenetre}{2}{\lEncadrement}
+  \fenetrePersiennes{(\xFenetreB,\nivFenetre)}{\hFenetre}{\lNouvFenetre}{2}{\lEncadrement}
+  \fenetrePersiennes{(\xFenetreC,\nivFenetre)}{\hFenetre}{\lNouvFenetre}{2}{\lEncadrement}
+
+\ifnum\fenouvertes=1
+  \persiennesOuvertes{(\xFenetreA,\nivFenetre)}{\hFenetre}{\lNouvFenetre}
+  \persiennesOuvertes{(\xFenetreB,\nivFenetre)}{\hFenetre}{\lNouvFenetre}
+  \persiennesOuvertes{(\xFenetreC,\nivFenetre)}{\hFenetre}{\lNouvFenetre}
+\else  
+  \persiennesFermees{(\xFenetreA,\nivFenetre)}{\hFenetre}{\lNouvFenetre}
+  \persiennesFermees{(\xFenetreB,\nivFenetre)}{\hFenetre}{\lNouvFenetre}
+  \persiennesFermees{(\xFenetreC,\nivFenetre)}{\hFenetre}{\lNouvFenetre}
+\fi
+
+\gardecorps{(\xFenetreA,\nivFenetre)}{\hgardecorpsLucien}{\lNouvFenetre}{5}
+
+%\gardecorps{(\xFenetreC,\nivFenetre)}{0.30}{\lNouvFenetre}{5}
+%\gardecorps{(\xFenetreB,\nivFenetre)}{0.30}{\lNouvFenetre}{5}
+
+% Crépi
+  \draw[thick,fill=crepi] (0,0) rectangle (\lFacade,\yBardage);
+% ITE
+  \draw[thick,fill=crepi] (\lFacade,0) rectangle ({\lFacade+\ITE},\yBardage);
+%  \fill[crepi] (0,0) rectangle (\lvoisine,\yBardage);
+  \draw[thick,fill=crepi] (\lvoisine,\yBardage) -- (0,\yBardage) -- (0,0) -- (\lvoisine,0);
+%% Ligne de brisis
+%  \draw[thick] (0,\brisis) -- ({\lFacade+\debord},\brisis);
+  
+ 
+% Gouttiere
+  \gouttiereface{(0,\yBardage+\epgout)}{(\lFacade+\debord,\yBardage+\epgout)}{\epgout}
+  \gouttiereface{(\lvoisine,\yBardage+\epgout)}{(0,\yBardage+\epgout)}{\epgout}
+  \descentedroite{(\lFacade+\epgout/2,\yBardage)}{(\lFacade+\epgout/2,\nbasgout)}{\epgout}
+%  \descente{({\lFacade+0.7*\debord},\yBardage+0.9*\epgout)}{({\lFacade},{\yBardage-0.45})}{(\lFacade,\nbasgout)}{\epgout}
+
+%Transfo
+   \draw[thick,fill=black!10] ({\xtransfoA},0) -- ({\xtransfoA},\htransfoA) -- ({\xtransfoB},\htransfoC) -- ({\xtransfoB},0) --cycle;
+
+  \porteFacade{(\xPorteG,0)}{\hPortes}{\lPortes}{0.38}
+  \porteFacade{(\xFenetreC,0)}{\hPortes}{\lPortes}{0}
+
+  %Cuisine
+    \fenetreN{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}
+
+  %ChambreParents
+    \fenetreN{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}{3}{1}
+
+  %Salon
+    \fenetreN{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}
+  %Mezzanine
+    \fenetreN{(\xFenetreMezz,\yFenetreMezz)}{\hFenetreMezz}{\lAncFenetre}{4}{1}
+    \fenetreN{(\xFenetreMezz,{\yFenetreMezz+\hFenetreMezz})}{\hFenetreimpMezz}{\lAncFenetre}{1}{0}
+  
+\ifnum\fenouvertes=1
+    \voletsFacade{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre} 
+    \voletsFacade{(\xFenetreMezz,\yFenetreMezz)}{{\hFenetreMezz+\hFenetreimpMezz}}{\lAncFenetre}
+    \voletsFacade{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}
+    \voletsFacade{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}
+\else
+    \voletsFermes{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre} 
+    \voletsFermes{(\xFenetreMezz,\yFenetreMezz)}{{\hFenetreMezz+\hFenetreimpMezz}}{\lAncFenetre}
+    \voletsFermes{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}
+    \voletsFermes{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}
+\fi
+
+    \gardecorps{(\xFenetreMezz,\yFenetreMezz)}{\hgardecorpsMezz}{\lAncFenetre}{7}
+ 
+  \fenetreN{(\xFenetreC,\yFenetresdb)}{\hFenetresdb}{\lfsdb}{0}{1}
+  % Frise au raccord, en conservant les deux parties du dessin original
+  \frise{(\lvoisine,\hfrise)}{(\lFacade,\hfrise)}{3*\epBrique}
+%  \frisenvelle{(\lLucien,\hfrisen)}{(\lFacade,\hfrisen)}{0.10}
+
+% Cote totale de façade
+  \draw[|<->|] (0,-0.35)--(\lFacade,-0.35)
+    node[midway,fill=white,font=\small]{\pgfmathprintnumber[fixed,precision=2]{\lFacade} m};
+
+
+  \niveau{\posNiveauxF}{\brisis}{Brisis}
+  \niveau{\posNiveauxF}{\faitage}{Faîtage}
+  \niveau{\posNiveauxF}{\yBardage}{Égout}
+%  \niveau{\posNiveauxF}{\yMurUlysse}{Égoût \\ acuel}
+  \niveau{\posNiveauxF}{\premier}{Premier \\ étage}
+  \niveau{\posNiveauxF+0.5}{0}{RDC}
+  \niveaug{-2}{\faitageVoisine}{Faîtage mitoyen}
+  \draw (\posNiveauxF-0.3,11) node[right,align=left] {$\uparrow$ +12,5m \\ Faîtage du \\8 rue Gaston Tardif};
+% \niveaug{\posNiveauxF+1}{10}{Faîtage 8 rue,\\ Gaston Tardif}
+ 
+ \ifnum\DP=5
+\ifnum\fenouvertes=1
+\draw[thick]  (2,11) node[above,align=left]{Toiture en ardoises \\ naturelles\\ pente $33^\circ$} -- (3,9);
+\draw[thick]  (4,11) node[above,align=left]{Bardage en ardoises\\ pente $6^\circ$} -- (5,7);
+\draw[thick]  (-1,10.5) node[above,align=left]{Réhausse des souches \\ de cheminée \\ Enduit taloché, briques de parement} -- (-0.2,\faitage);
+\draw[thick]  (8,11) node[above,align=left]{3 Fenêtres de 90$\times$120cm en bois} -- (\xFenetreB,\nivFenetre+\hFenetre/2);
+\draw[thick]  (11,11) node[above,align=left]{Prolongement de la frise en brique\\sur la partie droite de la façade} -- ({(\xFenetreB+\xFenetreC)/2},\yBardage-0.05);
+\draw[thick]  (6,10) node[above,align=left]{Encadrements en bois peint\\couleur à définir} -- ({\xFenetreB-\lNouvFenetre/2-0.05},\nivFenetre+\hFenetre/2);
+\draw[thick]  (13.5,5.5) node[right,align=left]{Gouttière et zinguerie\\en zinc patiné} -- (\lFacade+\epgout/2,5.5);
+\fi
+\draw[thick]  (8,11) node[above,align=left]{Persiennes en bois} -- (\xFenetreB,\nivFenetre+\hFenetre/2);
+\fi
+
+\draw[dashdotted,red,very thick] (0,0) -- (0,\faitage+1);
+\end{tikzpicture}

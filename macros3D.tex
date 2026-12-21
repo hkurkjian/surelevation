@@ -1,0 +1,1262 @@
+\usetikzlibrary{patterns.meta}
+\usetikzlibrary{calc}
+
+\newlength{\echelle}
+\setlength{\echelle}{2cm}
+
+\tikzset{coulschiste/.style={
+   path picture={
+      \node[anchor=south west,inner sep=0]
+        at (path picture bounding box.south west)
+        {\includegraphics[width=\lschiste\echelle,height=\hschiste\echelle]{schiste.png}};
+    }
+  }
+}
+
+\tikzset{coulvegetation/.style={
+   path picture={
+      \node[anchor=south west,inner sep=0]
+        at (path picture bounding box.south west)
+        {\includegraphics[width=\lschiste\echelle,height=\hschiste\echelle]{vegetation.png}};
+    }
+  }
+}
+
+\tikzset{superfin/.style={line width=0.003cm}}
+
+% Palette de couleurs architecturales
+\ifnum\usecolors=1
+
+\definecolor{bleuvolets}{RGB}{220, 50, 50}  % Bleu turquoise légèrement grisé
+\definecolor{bleuvolets}{RGB}{30, 156, 237}  % Bleu turquoise légèrement grisé
+\definecolor{ardoise}{RGB}{65,67,86}
+\definecolor{crepi}{RGB}{197,189,164}      % Gris-beige clair
+\definecolor{brique}{RGB}{145,65,40}      % Terre cuite rouge orangé
+\definecolor{briquech}{RGB}{140,70,45}      % Terre cuite rouge orangé
+\definecolor{zinc}{RGB}{155,165,170} % Gris zinc légèrement bleuté
+\definecolor{couljoin}{RGB}{221,158,158} % Join brique
+%\definecolor{schiste}{RGB}{105,91,112}  %
+\definecolor{gris20}{RGB}{204,204,204} % gray!20
+\definecolor{gris25}{RGB}{191,191,191} % gray!25
+\definecolor{gris30}{RGB}{179,179,179} % gray!30
+\definecolor{gris35}{RGB}{166,166,166} % gray!35
+\definecolor{isol}{RGB}{255, 100, 100} % rouge ITE
+\definecolor{boisclair}{RGB}{216,174,120}
+\definecolor{boisfonce}{RGB}{128,82,55}
+\tikzset{schiste/.style=coulschiste}
+\tikzset{vegetation/.style=coulvegetation}
+\tikzset{bardage/.style args={#1}{fill=ardoise}}
+
+\else
+
+\definecolor{bleuvolets}{RGB}{255, 255, 255}  % Bleu turquoise légèrement grisé
+\definecolor{bleuvolets}{RGB}{255, 255, 255}  % Bleu turquoise légèrement grisé
+\definecolor{ardoise}{RGB}{255, 255, 255}      % Gris ardoise bleuté
+\definecolor{crepi}{RGB}{255, 255, 255}      % Gris-beige clair
+\definecolor{brique}{RGB}{255, 255, 255}      % Terre cuite rouge orangé
+\definecolor{briquech}{RGB}{255, 255, 255}      % Terre cuite rouge orangé
+\definecolor{zinc}{RGB}{255, 255, 255} % Gris zinc légèrement bleuté
+\definecolor{couljoin}{RGB}{0, 0, 0} % Join brique
+%\definecolor{schiste}{RGB}{255, 255, 255}  %
+\definecolor{gris20}{RGB}{255, 255, 255} % gray!20
+\definecolor{gris25}{RGB}{255, 255, 255} % gray!25
+\definecolor{gris30}{RGB}{255, 255, 255} % gray!30
+\definecolor{gris35}{RGB}{255, 255, 255} % gray!35
+\definecolor{isol}{RGB}{255, 255, 255} % gray!35
+\definecolor{boisclair}{RGB}{255, 255, 255}
+\definecolor{boisfonce}{RGB}{255, 255, 255}
+\tikzset{vegetation/.style={fill=white}}
+\tikzset{schiste/.style={fill=white}}
+\tikzset{bardage/.style args={#1}{fill=white}}
+
+\fi
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FENETRES 3D
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+
+% Origine de la fenêtre (x,y,z)
+\def\fenN@setorigin(#1,#2,#3)\fenN@stop{%
+  \def\fenN@x{#1}%
+  \def\fenN@y{#2}%
+  \def\fenN@z{#3}%
+}
+
+% Projection d'un point local (dx,dy)
+\newcommand{\fenN@point}[2]{%
+  \proj{({\fenN@x+(#1)},{\fenN@y+(#2)},\fenN@z)}%
+}
+
+% Rectangle local (xmin,ymin)-(xmax,ymax)
+\newcommand{\fenN@rect}[5][]{%
+  \path[#1]
+    \fenN@point{#2}{#3} --
+    \fenN@point{#4}{#3} --
+    \fenN@point{#4}{#5} --
+    \fenN@point{#2}{#5} -- cycle;
+}
+
+% Dessin commun aux deux types de fenêtres
+% #1 origine, #2 hauteur, #3 largeur,
+% #4 nombre de rangées, #5 appui, #6 mode
+\newcommand{\fenN@draw}[6]{%
+\begin{scope}
+  \fenN@setorigin#1\fenN@stop
+
+  \pgfmathsetmacro{\fenN@w}{#3}
+  \pgfmathsetmacro{\fenN@h}{#2}
+  \pgfmathsetmacro{\fenN@d}{\fenN@w/2}
+  \pgfmathsetmacro{\fenN@c}{.045*\fenN@w}
+  \pgfmathsetmacro{\fenN@m}{.035*\fenN@w}
+  \pgfmathsetmacro{\fenN@t}{.02*\fenN@h}
+  \pgfmathtruncatemacro{\fenN@n}{#4}
+  \pgfmathtruncatemacro{\fenN@appui}{#5}
+  \pgfmathtruncatemacro{\fenN@mode}{#6}
+
+  % Cadre extérieur
+  \fenN@rect[fill=bleuvolets,draw=black,superfin]
+    {-\fenN@d}{0}{\fenN@d}{\fenN@h}
+
+  % Vitrage intérieur
+  \ifnum\fenN@mode=0
+    \fenN@rect[fill=white,draw=black,superfin]
+      {-\fenN@d+\fenN@c}{\fenN@c}
+      {\fenN@d-\fenN@c}{\fenN@h-\fenN@c}
+  \else
+    \fenN@rect[fill=white]
+      {-\fenN@d+\fenN@c}{\fenN@c}
+      {\fenN@d-\fenN@c}{\fenN@h-\fenN@c}
+  \fi
+
+  % Traverses horizontales
+  \ifnum\fenN@n>1
+    \pgfmathtruncatemacro{\fenN@last}{\fenN@n-1}
+    \foreach \fenN@j in {1,...,\fenN@last}{%
+      \pgfmathsetmacro{\fenN@barY}
+        {\fenN@h*\fenN@j/\fenN@n}
+      \fenN@rect[fill=bleuvolets,draw=black,superfin]
+        {-\fenN@d+\fenN@c}
+        {\fenN@barY-\fenN@t/2}
+        {\fenN@d-\fenN@c}
+        {\fenN@barY+\fenN@t/2}
+    }
+  \fi
+
+  % Montant central
+  \ifnum\fenN@n>0
+    \fenN@rect[fill=bleuvolets,draw=black,superfin]
+      {-\fenN@m/2}{\fenN@c}
+      {\fenN@m/2}{\fenN@h-\fenN@c}
+  \else
+    \ifnum\fenN@mode=1
+      \fenN@rect[fill=bleuvolets,draw=black,superfin]
+        {-\fenN@m/2}{\fenN@c}
+        {\fenN@m/2}{\fenN@h-\fenN@c}
+    \fi
+  \fi
+
+  % Appui de fenêtre
+  \ifnum\fenN@appui=1
+    \fenN@rect[fill=white,draw=black,superfin]
+      {-\fenN@d-.07*\fenN@w}{-.035*\fenN@h}
+      {\fenN@d+.07*\fenN@w}{0}
+  \fi
+\end{scope}%
+}
+
+% Fenêtre N avec ou sans appui
+\newcommand{\fenetreN}[5]{%
+  \fenN@draw{#1}{#2}{#3}{#4}{#5}{0}%
+}
+
+% Fenêtre à carreaux, sans appui
+\newcommand{\fenetreCarreaux}[4]{%
+  \fenN@draw{#1}{#2}{#3}{#4}{0}{1}%
+}
+
+\makeatother
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% AUXILIAIRES 3D GENERIQUES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+
+% Origine locale (milieu du bord bas)
+\def\archiii@setorigin(#1,#2,#3)\archiii@stop{%
+  \def\archiii@ox{#1}%
+  \def\archiii@oy{#2}%
+  \def\archiii@oz{#3}%
+}
+
+% Point local (dx,dy) dans le plan z = cste
+\newcommand{\archiii@point}[2]{%
+  \proj{({\archiii@ox+(#1)},{\archiii@oy+(#2)},\archiii@oz)}%
+}
+
+% Segment local
+\newcommand{\archiii@segment}[5][]{%
+  \draw[#1]
+    \archiii@point{#2}{#3} -- \archiii@point{#4}{#5};%
+}
+
+% Rectangle local
+\newcommand{\archiii@rect}[5][]{%
+  \path[#1]
+    \archiii@point{#2}{#3} --
+    \archiii@point{#4}{#3} --
+    \archiii@point{#4}{#5} --
+    \archiii@point{#2}{#5} -- cycle;%
+}
+
+% Disque local approxime par un polygone (pour les gonds)
+\newcommand{\archiii@disk}[4][]{%
+  \pgfmathsetmacro{\archiii@cx}{#2}%
+  \pgfmathsetmacro{\archiii@cy}{#3}%
+  \pgfmathsetmacro{\archiii@r}{#4}%
+  \path[#1]
+    \foreach \archiii@k in {0,30,...,330}{%
+      \ifnum\archiii@k=0
+        \archiii@point{\archiii@cx+\archiii@r*cos(\archiii@k)}%
+                         {\archiii@cy+\archiii@r*sin(\archiii@k)}
+      \else
+        -- \archiii@point{\archiii@cx+\archiii@r*cos(\archiii@k)}%
+                         {\archiii@cy+\archiii@r*sin(\archiii@k)}
+      \fi
+    } -- cycle;%
+}
+
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FENETRE PERSIENNES 3D
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+
+\newcommand{\fenetrePersiennes}[5]{%
+\begin{scope}
+  \archiii@setorigin#1\archiii@stop
+
+  \pgfmathsetmacro{\archiii@fpw}{#3} % largeur fenetre
+  \pgfmathsetmacro{\archiii@fpe}{#5} % largeur encadrement zinc
+  \pgfmathsetmacro{\archiii@fph}{#2} % hauteur fenetre
+  \pgfmathsetmacro{\archiii@fpd}{\archiii@fpw/2}
+  \pgfmathsetmacro{\archiii@fpc}{.045*\archiii@fpw}
+  \pgfmathsetmacro{\archiii@fpm}{.035*\archiii@fpw}
+  \pgfmathsetmacro{\archiii@fpt}{.02*\archiii@fph}
+  \pgfmathtruncatemacro{\archiii@fpn}{#4}
+
+  % Encadrement zinc
+  \archiii@rect[fill=zinc,draw=black,superfin]
+    {-\archiii@fpd-\archiii@fpe}{-\archiii@fpe}
+    {\archiii@fpd+\archiii@fpe}{\archiii@fph+\archiii@fpe}
+
+  % Cadre extérieur
+  \archiii@rect[fill=bleuvolets,draw=black,superfin]
+    {-\archiii@fpd}{0}
+    {\archiii@fpd}{\archiii@fph}
+
+  % Vitrage intérieur
+  \archiii@rect[fill=white]
+    {-\archiii@fpd+\archiii@fpc}{\archiii@fpc}
+    {\archiii@fpd-\archiii@fpc}{\archiii@fph-\archiii@fpc}
+
+  % Traverses horizontales
+  \ifnum\archiii@fpn>1
+    \pgfmathtruncatemacro{\archiii@fplast}{\archiii@fpn-1}
+    \foreach \archiii@j in {1,...,\archiii@fplast}{%
+      \pgfmathsetmacro{\archiii@fpy}{\archiii@fph*\archiii@j/\archiii@fpn}
+      \archiii@rect[fill=bleuvolets,draw=black,superfin]
+        {-\archiii@fpd+\archiii@fpc}{\archiii@fpy-\archiii@fpt/2}
+        {\archiii@fpd-\archiii@fpc}{\archiii@fpy+\archiii@fpt/2}
+    }
+  \fi
+
+  % Montant central
+  \archiii@rect[fill=bleuvolets,draw=black,superfin]
+    {-\archiii@fpm/2}{\archiii@fpc}
+    {\archiii@fpm/2}{\archiii@fph-\archiii@fpc}
+\end{scope}%
+}
+
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PERSIENNES OUVERTES 3D
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+
+\newcommand{\persiennesOuvertes}[3]{%
+\begin{scope}
+  \archiii@setorigin#1\archiii@stop
+
+  \pgfmathsetmacro{\archiii@pow}{#3}
+  \pgfmathsetmacro{\archiii@poh}{#2}
+  \pgfmathsetmacro{\archiii@pod}{\archiii@pow/2}
+  \pgfmathsetmacro{\archiii@popw}{.035*\archiii@pow}
+  \pgfmathsetmacro{\archiii@pope}{.045*\archiii@pow}
+  \pgfmathsetmacro{\archiii@pogh}{.035*\archiii@poh}
+
+  \foreach \archiii@sgn in {-1,1}{%
+    % Deux battants repliés de chaque côté
+    \foreach \archiii@k in {1,2}{%
+      \pgfmathsetmacro{\archiii@pox}{\archiii@sgn*(\archiii@pod-\archiii@k*\archiii@pope+\archiii@popw/2)}
+      \archiii@rect[fill=bleuvolets,draw=black,superfin]
+        {\archiii@pox-\archiii@popw/2}{0}
+        {\archiii@pox+\archiii@popw/2}{\archiii@poh}
+    }
+
+    % Gonds reliant les deux battants
+    \pgfmathsetmacro{\archiii@poa}{\archiii@sgn*(\archiii@pod-\archiii@pope+\archiii@popw/2)}
+    \pgfmathsetmacro{\archiii@pob}{\archiii@sgn*(\archiii@pod-2*\archiii@pope+\archiii@popw/2)}
+    \foreach \archiii@yg in {.08,.92}{%
+      \pgfmathsetmacro{\archiii@poyg}{\archiii@yg*\archiii@poh}
+      \archiii@rect[fill=bleuvolets,draw=black,superfin]
+        {min(\archiii@poa,\archiii@pob)-\archiii@popw/2}{\archiii@poyg-\archiii@pogh/2}
+        {max(\archiii@poa,\archiii@pob)+\archiii@popw/2}{\archiii@poyg+\archiii@pogh/2}
+    }
+  }
+\end{scope}%
+}
+
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PERSIENNES FERMEES 3D
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+
+\newcommand{\persiennesFermees}[3]{%
+\begin{scope}
+  \archiii@setorigin#1\archiii@stop
+
+  \pgfmathsetmacro{\archiii@pfw}{#3}
+  \pgfmathsetmacro{\archiii@pfh}{#2}
+  \pgfmathsetmacro{\archiii@pfd}{\archiii@pfw/2}
+  \pgfmathsetmacro{\archiii@pfp}{\archiii@pfw/4}
+  \pgfmathsetmacro{\archiii@pfc}{.13*\archiii@pfp}
+  \pgfmathsetmacro{\archiii@pfm}{.045*\archiii@pfh}
+  \pgfmathsetmacro{\archiii@pfl}{.018*\archiii@pfh}
+
+  % Quatre panneaux verticaux
+  \foreach \archiii@k in {0,...,3}{%
+    \pgfmathsetmacro{\archiii@pfx}{-\archiii@pfd+\archiii@k*\archiii@pfp}
+
+    % Cadre du panneau
+    \archiii@rect[fill=bleuvolets,draw=black,superfin]
+      {\archiii@pfx}{0}
+      {\archiii@pfx+\archiii@pfp}{\archiii@pfh}
+
+    % Deux zones de lames
+    \foreach \archiii@zone in {0,1}{%
+      \pgfmathsetmacro{\archiii@pfymin}{(\archiii@zone==0 ? .06 : .54)*\archiii@pfh}
+      \pgfmathsetmacro{\archiii@pfymax}{(\archiii@zone==0 ? .46 : .94)*\archiii@pfh}
+
+      % Fond
+      \archiii@rect[fill=bleuvolets!75!white]
+        {\archiii@pfx+\archiii@pfc}{\archiii@pfymin}
+        {\archiii@pfx+\archiii@pfp-\archiii@pfc}{\archiii@pfymax}
+
+      % Lames horizontales
+      \foreach \archiii@j in {1,...,15}{%
+        \pgfmathsetmacro{\archiii@pfy}{\archiii@pfymin+\archiii@j*(\archiii@pfymax-\archiii@pfymin)/16}
+        \archiii@segment[black!65,line width=.002\echelle]
+          {\archiii@pfx+\archiii@pfc}{\archiii@pfy}
+          {\archiii@pfx+\archiii@pfp-\archiii@pfc}{\archiii@pfy}
+      }
+
+      % Contour de la zone
+      \archiii@rect[draw=black!70,superfin]
+        {\archiii@pfx+\archiii@pfc}{\archiii@pfymin}
+        {\archiii@pfx+\archiii@pfp-\archiii@pfc}{\archiii@pfymax}
+    }
+  }
+
+  % Gonds extérieurs : deux de chaque côté
+  \foreach \archiii@sgn in {-1,1}{%
+    \foreach \archiii@yg in {.12,.88}{%
+      \pgfmathsetmacro{\archiii@pfyy}{\archiii@yg*\archiii@pfh}
+      \archiii@disk[fill=zinc,draw=black]
+        {\archiii@sgn*(\archiii@pfd+.018*\archiii@pfw)}
+        {\archiii@pfyy}
+        {.018*\archiii@pfw}
+      \archiii@segment[black]
+        {\archiii@sgn*\archiii@pfd}{\archiii@pfyy}
+        {\archiii@sgn*(\archiii@pfd+.018*\archiii@pfw)}{\archiii@pfyy}
+    }
+  }
+\end{scope}%
+}
+
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% GARDE-CORPS 3D
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+
+\newcommand{\gardecorps}[4]{%
+\begin{scope}
+  \archiii@setorigin#1\archiii@stop
+
+  \pgfmathsetmacro{\archiii@gch}{#2}
+  \pgfmathsetmacro{\archiii@gcw}{#3}
+  \pgfmathsetmacro{\archiii@gcd}{\archiii@gcw/2}
+  \pgfmathsetmacro{\archiii@gcm}{0.035}
+  \pgfmathsetmacro{\archiii@gcb}{0.018}
+  \pgfmathsetmacro{\archiii@gct}{0.030}
+  \pgfmathsetmacro{\archiii@gcy}{0.075}
+  \pgfmathtruncatemacro{\archiii@gcn}{#4}
+
+  % Montants latéraux
+  \archiii@rect[fill=bleuvolets,draw=black,superfin]
+    {-\archiii@gcd-\archiii@gcm/2}{0}
+    {-\archiii@gcd+\archiii@gcm/2}{\archiii@gch}
+
+  \archiii@rect[fill=bleuvolets,draw=black,superfin]
+    {\archiii@gcd-\archiii@gcm/2}{0}
+    {\archiii@gcd+\archiii@gcm/2}{\archiii@gch}
+
+  % Barreaux verticaux
+  \ifnum\archiii@gcn>0
+    \foreach \archiii@i in {1,...,\archiii@gcn}{%
+      \pgfmathsetmacro{\archiii@gcx}{-\archiii@gcd+\archiii@gcw*\archiii@i/(\archiii@gcn+1)}
+      \archiii@rect[fill=bleuvolets,draw=black,superfin]
+        {\archiii@gcx-\archiii@gcb/2}{\archiii@gcy}
+        {\archiii@gcx+\archiii@gcb/2}{\archiii@gch-\archiii@gct/2}
+    }
+  \fi
+
+  % Traverse inférieure
+  \archiii@rect[fill=bleuvolets,draw=black,superfin]
+    {-\archiii@gcd}{\archiii@gcy}
+    {\archiii@gcd}{\archiii@gcy+\archiii@gcb}
+
+  % Main courante supérieure
+  \archiii@rect[fill=bleuvolets,draw=black,superfin]
+    {-\archiii@gcd-.025}{\archiii@gch-\archiii@gct}
+    {\archiii@gcd+.025}{\archiii@gch}
+\end{scope}%
+}
+
+\makeatother
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% BARDAGE EN ARDOISES 3D
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+
+% #1 hauteur ardoise (optionnel)
+% #2 origine (x,y,z)
+% #3 axe horizontal (ux,uy,uz)
+% #4 axe vertical (vx,vy,vz)
+% #5 largeur
+% #6 hauteur
+
+\newcommand{\bardagePlan}[6][0.30]{%
+\begingroup
+  % Paramètres locaux
+  \def\bardagePlan@haut{#1}%
+  \def\bardagePlan@larg{0.20}%
+  \def\bardagePlan@rec{0.10}%
+  \def\bardagePlan@coin{0.015}%
+
+  % Décomposition des triplets
+  \def\bardagePlan@origine(##1,##2,##3)\bardagePlan@stop{%
+    \def\bardagePlan@ox{##1}%
+    \def\bardagePlan@oy{##2}%
+    \def\bardagePlan@oz{##3}%
+  }%
+  \def\bardagePlan@axeU(##1,##2,##3)\bardagePlan@stop{%
+    \def\bardagePlan@ux{##1}%
+    \def\bardagePlan@uy{##2}%
+    \def\bardagePlan@uz{##3}%
+  }%
+  \def\bardagePlan@axeV(##1,##2,##3)\bardagePlan@stop{%
+    \def\bardagePlan@vx{##1}%
+    \def\bardagePlan@vy{##2}%
+    \def\bardagePlan@vz{##3}%
+  }%
+
+  \bardagePlan@origine#2\bardagePlan@stop
+  \bardagePlan@axeU#3\bardagePlan@stop
+  \bardagePlan@axeV#4\bardagePlan@stop
+
+% Point local projeté
+\def\bardagePlan@P##1##2{%
+  \proj{(
+    \bardagePlan@ox+(##1)*\bardagePlan@ux+(##2)*\bardagePlan@vx,
+    \bardagePlan@oy+(##1)*\bardagePlan@uy+(##2)*\bardagePlan@vy,
+    \bardagePlan@oz+(##1)*\bardagePlan@uz+(##2)*\bardagePlan@vz
+  )}%
+}%
+
+  % Nombre de rangs et de colonnes
+  \pgfmathsetmacro{\bardagePlan@pas}
+    {\bardagePlan@haut-\bardagePlan@rec}%
+  \pgfmathtruncatemacro{\bardagePlan@nr}
+    {ceil((#6)/\bardagePlan@pas)+1}%
+  \pgfmathtruncatemacro{\bardagePlan@nc}
+    {ceil((#5)/\bardagePlan@larg)+2}%
+
+  % Rangs de haut en bas
+  \foreach \bardagePlan@jj in {0,...,\bardagePlan@nr}{%
+    \pgfmathtruncatemacro{\bardagePlan@j}
+      {\bardagePlan@nr-\bardagePlan@jj}%
+    \pgfmathsetmacro{\bardagePlan@t}
+      {\bardagePlan@j*\bardagePlan@pas}%
+    \pgfmathsetmacro{\bardagePlan@shift}
+      {mod(\bardagePlan@j,2)*\bardagePlan@larg/2}%
+
+    \foreach \bardagePlan@i in {-1,...,\bardagePlan@nc}{%
+      \pgfmathsetmacro{\bardagePlan@s}
+        {\bardagePlan@i*\bardagePlan@larg+\bardagePlan@shift}%
+
+      % Ardoise avec coins inférieurs coupés
+      \path[fill=ardoise,draw=black,superfin]
+        \bardagePlan@P{\bardagePlan@s}{\bardagePlan@t+\bardagePlan@haut} --
+        \bardagePlan@P{\bardagePlan@s+\bardagePlan@larg}{\bardagePlan@t+\bardagePlan@haut} --
+        \bardagePlan@P{\bardagePlan@s+\bardagePlan@larg}{\bardagePlan@t+\bardagePlan@coin} --
+        \bardagePlan@P{\bardagePlan@s+\bardagePlan@larg-\bardagePlan@coin}{\bardagePlan@t} --
+        \bardagePlan@P{\bardagePlan@s+\bardagePlan@coin}{\bardagePlan@t} --
+        \bardagePlan@P{\bardagePlan@s}{\bardagePlan@t+\bardagePlan@coin} --
+        cycle;
+    }%
+  }%
+\endgroup
+}
+
+% Raccourci pour une façade à z constant
+\newcommand{\bardageFacade}[4][0.30]{%
+  \bardagePlan[#1]{#2}{(1,0,0)}{(0,1,0)}{#3}{#4}%
+}
+
+\makeatother
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHEMINEE 3D — ENDUIT ET BRIQUES
+%
+% #1 milieu du bord inférieur avant (x,y,z)
+% #2 hauteur totale, conduits compris
+% #3 largeur
+% #4 profondeur
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\tikzset{superfin/.style={line width=0.001cm}}
+\makeatletter
+
+\newcommand{\chemineeTroisD}[4]{%
+\begingroup
+
+  \def\chtd@split(##1,##2,##3)\chtd@stop{%
+    \def\chtd@ox{##1}%
+    \def\chtd@oy{##2}%
+    \def\chtd@oz{##3}%
+  }%
+  \chtd@split#1\chtd@stop
+
+  % Dimensions principales
+  \pgfmathsetmacro{\chtd@H}{#2}%
+  \pgfmathsetmacro{\chtd@L}{#3}%
+  \pgfmathsetmacro{\chtd@P}{#4}%
+  \pgfmathsetmacro{\chtd@D}{\chtd@L/2}%
+
+  % Boisseaux
+  \pgfmathsetmacro{\chtd@hs}{\chtd@H-0.30}%
+  \pgfmathsetmacro{\chtd@rb}{0.085*\chtd@L}%
+  \pgfmathsetmacro{\chtd@rt}{0.065*\chtd@L}%
+
+  % Briques
+  \pgfmathsetmacro{\chtd@brickH}{0.06}%
+  \pgfmathsetmacro{\chtd@brickLX}{0.32*\chtd@L}%
+  \pgfmathsetmacro{\chtd@brickLZ}{0.32*\chtd@P}%
+  \pgfmathsetmacro{\chtd@deb}{0.045*\chtd@L}%
+
+  % Deux rangs de briques apparentes
+  % Même positionnement que dans chemineeface
+  \pgfmathtruncatemacro{\chtd@nbRangs}{
+    ceil(\chtd@hs/\chtd@brickH)
+  }%
+  \pgfmathsetmacro{\chtd@briqueBas}{
+    (\chtd@nbRangs-10)*\chtd@brickH
+  }%
+  \pgfmathsetmacro{\chtd@briqueHaut}{
+    \chtd@briqueBas+2*\chtd@brickH
+  }%
+
+  % Couronnement
+  \pgfmathsetmacro{\chtd@hb}{0.04}%
+  \pgfmathsetmacro{\chtd@ressautBas}{
+    \chtd@hs-5*\chtd@hb
+  }%
+  \pgfmathsetmacro{\chtd@ressautHaut}{
+    \chtd@hs-4.3*\chtd@hb
+  }%
+  \pgfmathsetmacro{\chtd@bourHaut}{
+    \chtd@hs-3.2*\chtd@hb
+  }%
+
+  % Projection photographique
+  \def\chtd@p##1##2##3{%
+    \proj{(
+      \chtd@ox+(##1),
+      \chtd@oy+(##2),
+      \chtd@oz+(##3)
+    )}%
+  }%
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  % FACE VERTICALE
+  %
+  % #1 mode : 0 = facade, 1 = côté
+  % #2 coordonnée fixe
+  % #3, #4 limites horizontales
+  % #5, #6 limites verticales
+  % #7 couleur
+  % #8 joints (0 ou 1)
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  \def\chtd@wall##1##2##3##4##5##6##7##8{%
+  \begingroup
+
+    \def\chtd@mode{##1}%
+    \def\chtd@fixed{##2}%
+
+    \def\chtd@q####1####2{%
+      \ifnum\chtd@mode=0
+        \chtd@p{####1}{####2}{\chtd@fixed}%
+      \else
+        \chtd@p{\chtd@fixed}{####2}{####1}%
+      \fi
+    }%
+
+    % Face pleine
+    \path[draw=black,superfin,fill=##7]
+      \chtd@q{##3}{##5} --
+      \chtd@q{##4}{##5} --
+      \chtd@q{##4}{##6} --
+      \chtd@q{##3}{##6} -- cycle;
+
+    % Joints uniquement si demandés
+    \ifnum##8=1
+      \begin{scope}
+
+        \clip
+          \chtd@q{##3}{##5} --
+          \chtd@q{##4}{##5} --
+          \chtd@q{##4}{##6} --
+          \chtd@q{##3}{##6} -- cycle;
+
+        \pgfmathtruncatemacro{\chtd@nr}{
+          ceil((##6-##5)/\chtd@brickH)
+        }%
+
+        \ifnum\chtd@mode=0
+          \let\chtd@courseL\chtd@brickLX
+        \else
+          \let\chtd@courseL\chtd@brickLZ
+        \fi
+
+        \pgfmathtruncatemacro{\chtd@nc}{
+          ceil((##4-##3)/\chtd@courseL)+2
+        }%
+
+        \foreach \chtd@j in {0,...,\chtd@nr}{%
+
+          \pgfmathsetmacro{\chtd@yy}{
+            ##5+\chtd@j*\chtd@brickH
+          }%
+
+          % Joints horizontaux
+          \draw[couljoin,superfin]
+            \chtd@q{##3}{\chtd@yy} --
+            \chtd@q{##4}{\chtd@yy};
+
+          % Joints verticaux en quinconce
+          \pgfmathsetmacro{\chtd@shift}{
+            mod(\chtd@j,2)*\chtd@courseL/2
+          }%
+
+          \foreach \chtd@i in {-2,...,\chtd@nc}{%
+            \pgfmathsetmacro{\chtd@ss}{
+              ##3+\chtd@i*\chtd@courseL+\chtd@shift
+            }%
+
+            \draw[couljoin,superfin]
+              \chtd@q{\chtd@ss}{\chtd@yy} --
+              \chtd@q{\chtd@ss}{
+                \chtd@yy+\chtd@brickH
+              };
+          }%
+        }%
+      \end{scope}
+    \fi
+
+  \endgroup
+  }%
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  % BLOC RECTANGULAIRE
+  %
+  % #1 demi-largeur
+  % #2, #3 limites de profondeur
+  % #4, #5 limites verticales
+  % #6 joints (0/1)
+  % #7 couleur facade
+  % #8 couleur côtés
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  \def\chtd@block##1##2##3##4##5##6##7##8{%
+  \begingroup
+
+    \pgfmathsetmacro{\chtd@xmin}{
+      \chtd@ox-(##1)
+    }%
+    \pgfmathsetmacro{\chtd@xmax}{
+      \chtd@ox+(##1)
+    }%
+    \pgfmathsetmacro{\chtd@zmin}{
+      \chtd@oz+(##2)
+    }%
+    \pgfmathsetmacro{\chtd@zmax}{
+      \chtd@oz+(##3)
+    }%
+
+    % Face avant
+    \ifdim\projCamZ pt<\chtd@zmin pt
+      \chtd@wall{0}{##2}{-(##1)}{##1}
+        {##4}{##5}{##7}{##6}%
+    \fi
+
+    % Face arrière
+    \ifdim\projCamZ pt>\chtd@zmax pt
+      \chtd@wall{0}{##3}{-(##1)}{##1}
+        {##4}{##5}{##7}{##6}%
+    \fi
+
+    % Face gauche
+    \ifdim\projCamX pt<\chtd@xmin pt
+      \chtd@wall{1}{-(##1)}{##2}{##3}
+        {##4}{##5}{##8}{##6}%
+    \fi
+
+    % Face droite
+    \ifdim\projCamX pt>\chtd@xmax pt
+      \chtd@wall{1}{##1}{##2}{##3}
+        {##4}{##5}{##8}{##6}%
+    \fi
+
+  \endgroup
+  }%
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  % SOUS-FACE ANNULAIRE
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  \def\chtd@under##1##2##3##4##5##6##7{%
+  \begingroup
+
+    \pgfmathsetmacro{\chtd@underY}{
+      \chtd@oy+(##7)
+    }%
+
+    \ifdim\projCamY pt<\chtd@underY pt
+      \path[
+        fill=briquech!85!black,
+        even odd rule
+      ]
+        \chtd@p{-(##4)}{##7}{##5} --
+        \chtd@p{##4}{##7}{##5} --
+        \chtd@p{##4}{##7}{##6} --
+        \chtd@p{-(##4)}{##7}{##6} -- cycle
+
+        \chtd@p{-(##1)}{##7}{##2} --
+        \chtd@p{##1}{##7}{##2} --
+        \chtd@p{##1}{##7}{##3} --
+        \chtd@p{-(##1)}{##7}{##3} -- cycle;
+    \fi
+
+  \endgroup
+  }%
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  % BOISSEAU TRONCONIQUE
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  \def\chtd@tube##1{%
+  \begingroup
+
+    \pgfmathsetmacro{\chtd@cx}{##1}%
+    \pgfmathsetmacro{\chtd@cz}{\chtd@P/2}%
+
+    \pgfmathsetmacro{\chtd@angle}{
+      atan2(
+        \projCamZ-\chtd@oz-\chtd@cz,
+        \projCamX-\chtd@ox-\chtd@cx
+      )
+    }%
+
+    \path[fill=briquech]
+      \chtd@p{
+        \chtd@cx+\chtd@rb*cos(\chtd@angle-90)
+      }{\chtd@hs}{
+        \chtd@cz+\chtd@rb*sin(\chtd@angle-90)
+      }
+
+      \foreach \chtd@k in {1,...,16}{%
+        -- \chtd@p{
+          \chtd@cx+\chtd@rb*
+          cos(\chtd@angle-90+\chtd@k*180/16)
+        }{\chtd@hs}{
+          \chtd@cz+\chtd@rb*
+          sin(\chtd@angle-90+\chtd@k*180/16)
+        }%
+      }
+
+      \foreach \chtd@k in {16,...,0}{%
+        -- \chtd@p{
+          \chtd@cx+\chtd@rt*
+          cos(\chtd@angle-90+\chtd@k*180/16)
+        }{\chtd@H}{
+          \chtd@cz+\chtd@rt*
+          sin(\chtd@angle-90+\chtd@k*180/16)
+        }%
+      } -- cycle;
+
+  \endgroup
+  }%
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  % DESSIN DE LA CHEMINEE
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  % Deux boisseaux
+  \chtd@tube{-0.25*\chtd@L}%
+  \chtd@tube{ 0.25*\chtd@L}%
+
+  % Partie supérieure du couronnement
+  \chtd@block
+    {\chtd@D}{0}{\chtd@P}
+    {\chtd@bourHaut}{\chtd@hs}
+    {0}{briquech}{briquech}%
+
+  % Sous-face du bourrelet principal
+  \chtd@under
+    {\chtd@D}{0}{\chtd@P}
+    {\chtd@D+1.5*\chtd@deb}
+    {-1.5*\chtd@deb}
+    {\chtd@P+1.5*\chtd@deb}
+    {\chtd@ressautHaut}%
+
+  % Bourrelet principal en briques
+  \chtd@block
+    {\chtd@D+1.5*\chtd@deb}
+    {-1.5*\chtd@deb}
+    {\chtd@P+1.5*\chtd@deb}
+    {\chtd@ressautHaut}
+    {\chtd@bourHaut}
+    {0}{briquech}{briquech}%
+
+  % Ressaut inférieur
+  \chtd@under
+    {\chtd@D}{0}{\chtd@P}
+    {\chtd@D+\chtd@deb/2}
+    {-\chtd@deb/2}
+    {\chtd@P+\chtd@deb/2}
+    {\chtd@ressautBas}%
+
+  \chtd@block
+    {\chtd@D+\chtd@deb/2}
+    {-\chtd@deb/2}
+    {\chtd@P+\chtd@deb/2}
+    {\chtd@ressautBas}
+    {\chtd@ressautHaut}
+    {0}{brique}{briquech}%
+
+  % Enduit au-dessus des deux rangs
+  \chtd@block
+    {\chtd@D}{0}{\chtd@P}
+    {\chtd@briqueHaut}
+    {\chtd@ressautBas}
+    {0}{crepi}{crepi}%
+
+  % Deux rangs de briques, avec débord
+  \chtd@under
+    {\chtd@D}{0}{\chtd@P}
+    {\chtd@D+\chtd@deb}
+    {-\chtd@deb}
+    {\chtd@P+\chtd@deb}
+    {\chtd@briqueBas}%
+
+  \chtd@block
+    {\chtd@D+\chtd@deb}
+    {-\chtd@deb}
+    {\chtd@P+\chtd@deb}
+    {\chtd@briqueBas}
+    {\chtd@briqueHaut}
+    {1}{briquech}{briquech}%
+
+  % Corps principal en enduit
+  \chtd@block
+    {\chtd@D}{0}{\chtd@P}
+    {0}{\chtd@briqueBas}
+    {0}{crepi}{crepi}%
+
+\endgroup
+}
+
+% Alias existant
+\def\cheminee3D#1#2#3#4{%
+  \chemineeTroisD{#1}{#2}{#3}{#4}%
+}
+
+\makeatother
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FRISE 3D
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% #1 = (xA,yA,zA) : extrémité gauche du bord inférieur
+% #2 = (xB,yB,zB) : extrémité droite du bord inférieur
+% #3 = épaisseur verticale
+
+\makeatletter
+
+\newcommand{\frise}[3]{%
+\begingroup
+
+  %-----------------------------------
+  % Lecture des deux points 3D
+  %-----------------------------------
+  \def\friseTD@splitA(##1,##2,##3)\friseTD@stop{%
+    \def\friseTD@ax{##1}%
+    \def\friseTD@ay{##2}%
+    \def\friseTD@az{##3}%
+  }%
+  \def\friseTD@splitB(##1,##2,##3)\friseTD@stop{%
+    \def\friseTD@bx{##1}%
+    \def\friseTD@by{##2}%
+    \def\friseTD@bz{##3}%
+  }%
+  \friseTD@splitA#1\friseTD@stop
+  \friseTD@splitB#2\friseTD@stop
+
+  %-----------------------------------
+  % Direction horizontale de la frise
+  %-----------------------------------
+  \pgfmathsetmacro{\friseTD@dx}{\friseTD@bx-\friseTD@ax}%
+  \pgfmathsetmacro{\friseTD@dz}{\friseTD@bz-\friseTD@az}%
+  \pgfmathsetmacro{\friseTD@long}
+    {veclen(\friseTD@dx,\friseTD@dz)}%
+  \pgfmathsetmacro{\friseTD@ux}
+    {\friseTD@dx/\friseTD@long}%
+  \pgfmathsetmacro{\friseTD@uz}
+    {\friseTD@dz/\friseTD@long}%
+
+  %-----------------------------------
+  % Paramètres locaux
+  %-----------------------------------
+  \pgfmathsetmacro{\friseTD@ep}{#3}%
+  \pgfmathsetmacro{\friseTD@hautBrique}
+    {\friseTD@ep/3}%
+  \pgfmathsetmacro{\friseTD@longBrique}
+    {1.6*\friseTD@ep}%
+  \pgfmathsetmacro{\friseTD@joint}
+    {0.035*\friseTD@ep}%
+
+  %-----------------------------------
+  % Point local (s,t) dans le plan de la frise
+  % s : le long de la frise
+  % t : vertical
+  %-----------------------------------
+  \def\friseTD@P##1##2{%
+    \proj{(
+      \friseTD@ax + (##1)*\friseTD@ux,
+      \friseTD@ay + (##2),
+      \friseTD@az + (##1)*\friseTD@uz
+    )}%
+  }%
+
+  %-----------------------------------
+  % Fond des joints
+  %-----------------------------------
+  \path[fill=couljoin]
+    \friseTD@P{0}{0} --
+    \friseTD@P{\friseTD@long}{0} --
+    \friseTD@P{\friseTD@long}{\friseTD@ep} --
+    \friseTD@P{0}{\friseTD@ep} -- cycle;
+
+  %-----------------------------------
+  % Briques
+  %-----------------------------------
+  \begin{scope}
+    \clip
+      \friseTD@P{0}{0} --
+      \friseTD@P{\friseTD@long}{0} --
+      \friseTD@P{\friseTD@long}{\friseTD@ep} --
+      \friseTD@P{0}{\friseTD@ep} -- cycle;
+
+    \pgfmathtruncatemacro{\friseTD@nbCols}
+      {ceil(\friseTD@long/\friseTD@longBrique)+2}%
+
+    \foreach \friseTD@rang in {0,1,2}{%
+      \pgfmathsetmacro{\friseTD@yb}
+        {\friseTD@rang*\friseTD@hautBrique}%
+      \pgfmathsetmacro{\friseTD@decalage}
+        {mod(\friseTD@rang,2)*\friseTD@longBrique/2}%
+
+      \foreach \friseTD@i in {-1,...,\friseTD@nbCols}{%
+        \pgfmathsetmacro{\friseTD@xb}
+          {\friseTD@i*\friseTD@longBrique+\friseTD@decalage}%
+
+        \path[fill=brique]
+          \friseTD@P
+            {\friseTD@xb+\friseTD@joint/2}
+            {\friseTD@yb+\friseTD@joint/2}
+          --
+          \friseTD@P
+            {\friseTD@xb+\friseTD@longBrique-\friseTD@joint/2}
+            {\friseTD@yb+\friseTD@joint/2}
+          --
+          \friseTD@P
+            {\friseTD@xb+\friseTD@longBrique-\friseTD@joint/2}
+            {\friseTD@yb+\friseTD@hautBrique-\friseTD@joint/2}
+          --
+          \friseTD@P
+            {\friseTD@xb+\friseTD@joint/2}
+            {\friseTD@yb+\friseTD@hautBrique-\friseTD@joint/2}
+          -- cycle;
+      }%
+    }%
+  \end{scope}
+
+  %-----------------------------------
+  % Contour de la frise
+  %-----------------------------------
+  \draw[black,superfin]
+    \friseTD@P{0}{0} --
+    \friseTD@P{\friseTD@long}{0} --
+    \friseTD@P{\friseTD@long}{\friseTD@ep} --
+    \friseTD@P{0}{\friseTD@ep} -- cycle;
+
+\endgroup
+}
+
+\makeatother
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TUILES DE FAITAGE 3D
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% #1 et #2 : extrémités (x,y,z) du bord inférieur
+% #3 : épaisseur verticale
+
+\makeatletter
+
+\newcommand{\tuilesTroisD}[3]{%
+\begingroup
+  % Décomposition des deux extrémités
+  \def\tuilesTD@splitA(##1,##2,##3)\tuilesTD@stop{%
+    \def\tuilesTD@ax{##1}%
+    \def\tuilesTD@ay{##2}%
+    \def\tuilesTD@az{##3}%
+  }%
+  \def\tuilesTD@splitB(##1,##2,##3)\tuilesTD@stop{%
+    \def\tuilesTD@bx{##1}%
+    \def\tuilesTD@by{##2}%
+    \def\tuilesTD@bz{##3}%
+  }%
+  \tuilesTD@splitA#1\tuilesTD@stop
+  \tuilesTD@splitB#2\tuilesTD@stop
+
+  % Direction horizontale du faitage
+  \pgfmathsetmacro{\tuilesTD@dx}
+    {\tuilesTD@bx-\tuilesTD@ax}%
+  \pgfmathsetmacro{\tuilesTD@dz}
+    {\tuilesTD@bz-\tuilesTD@az}%
+  \pgfmathsetmacro{\tuilesTD@long}
+    {veclen(\tuilesTD@dx,\tuilesTD@dz)}%
+  \pgfmathsetmacro{\tuilesTD@ux}
+    {\tuilesTD@dx/\tuilesTD@long}%
+  \pgfmathsetmacro{\tuilesTD@uz}
+    {\tuilesTD@dz/\tuilesTD@long}%
+
+  % Paramètres géométriques
+  \pgfmathsetmacro{\tuilesTD@ep}{#3}%
+  \pgfmathsetmacro{\tuilesTD@pas}{4*\tuilesTD@ep}%
+  \pgfmathsetmacro{\tuilesTD@bour}{0.45*\tuilesTD@ep}%
+  \pgfmathsetmacro{\tuilesTD@hautBour}{1.15*\tuilesTD@ep}%
+  \pgfmathtruncatemacro{\tuilesTD@nb}
+    {ceil(\tuilesTD@long/\tuilesTD@pas)}%
+
+  % Projection d'un point local (s,t)
+  \def\tuilesTD@P##1##2{%
+    \proj{(
+      \tuilesTD@ax+(##1)*\tuilesTD@ux,
+      \tuilesTD@ay+(##2),
+      \tuilesTD@az+(##1)*\tuilesTD@uz
+    )}%
+  }%
+
+  \begin{scope}
+    % Découpage aux extrémités
+    \clip
+      \tuilesTD@P{0}{0} --
+      \tuilesTD@P{\tuilesTD@long}{0} --
+      \tuilesTD@P{\tuilesTD@long}{1.3*\tuilesTD@ep} --
+      \tuilesTD@P{0}{1.3*\tuilesTD@ep} -- cycle;
+
+    % Corps des tuiles
+    \foreach \tuilesTD@i in {0,...,\tuilesTD@nb}{%
+      \pgfmathsetmacro{\tuilesTD@s}
+        {\tuilesTD@i*\tuilesTD@pas}%
+
+      \path[fill=brique,draw=black!70,superfin]
+        \tuilesTD@P{\tuilesTD@s}{0} --
+        \tuilesTD@P{\tuilesTD@s+\tuilesTD@pas}{0} --
+        \tuilesTD@P{\tuilesTD@s+\tuilesTD@pas}{0.7*\tuilesTD@ep} --
+        \tuilesTD@P{\tuilesTD@s}{0.7*\tuilesTD@ep} --
+        cycle;
+    }%
+
+    % Bourrelets arrondis
+    \foreach \tuilesTD@i in {0,...,\tuilesTD@nb}{%
+      \pgfmathsetmacro{\tuilesTD@s}
+        {\tuilesTD@i*\tuilesTD@pas}%
+
+      \path[fill=brique!30,draw=black!75,superfin]
+        \tuilesTD@P{\tuilesTD@s-\tuilesTD@bour/2}{0} --
+        \tuilesTD@P{\tuilesTD@s+\tuilesTD@bour/2}{0} --
+        \tuilesTD@P{\tuilesTD@s+\tuilesTD@bour/2}
+                    {0.65*\tuilesTD@ep}
+        .. controls
+          \tuilesTD@P
+            {\tuilesTD@s+0.35*\tuilesTD@bour}
+            {\tuilesTD@hautBour}
+          and
+          \tuilesTD@P
+            {\tuilesTD@s-0.35*\tuilesTD@bour}
+            {\tuilesTD@hautBour}
+        ..
+        \tuilesTD@P{\tuilesTD@s-\tuilesTD@bour/2}
+                    {0.65*\tuilesTD@ep}
+        -- cycle;
+    }%
+  \end{scope}
+\endgroup
+}
+
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% GOUTTIERE FACE 3D
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeatletter
+
+\newcommand{\gouttierefaceTroisD}[3]{%
+\begingroup
+
+  % Extrémités 3D
+\def\gftd@splitA(##1,##2,##3)\gftd@stop{%
+  \pgfmathsetmacro{\gftd@ax}{##1}%
+  \pgfmathsetmacro{\gftd@ay}{##2}%
+  \pgfmathsetmacro{\gftd@az}{##3}%
+}%
+\def\gftd@splitB(##1,##2,##3)\gftd@stop{%
+  \pgfmathsetmacro{\gftd@bx}{##1}%
+  \pgfmathsetmacro{\gftd@by}{##2}%
+  \pgfmathsetmacro{\gftd@bz}{##3}%
+}%
+  \gftd@splitA#1\gftd@stop
+  \gftd@splitB#2\gftd@stop
+
+  % Direction et longueur réelles
+  \pgfmathsetmacro{\gftd@dx}{\gftd@bx-\gftd@ax}%
+  \pgfmathsetmacro{\gftd@dy}{\gftd@by-\gftd@ay}%
+  \pgfmathsetmacro{\gftd@dz}{\gftd@bz-\gftd@az}%
+  \pgfmathsetmacro{\gftd@long}
+    {sqrt(\gftd@dx^2+\gftd@dy^2+\gftd@dz^2)}%
+
+%  % Vecteur unitaire longitudinal
+%  \pgfmathsetmacro{\gftd@ux}{\gftd@dx/\gftd@long}%
+%  \pgfmathsetmacro{\gftd@uy}{\gftd@dy/\gftd@long}%
+%  \pgfmathsetmacro{\gftd@uz}{\gftd@dz/\gftd@long}%
+
+  % Dimensions locales
+  \pgfmathsetmacro{\gftd@ep}{#3}%
+  \pgfmathsetmacro{\gftd@rebord}{0.10*\gftd@ep}%
+  \pgfmathsetmacro{\gftd@ligne}{0.35*\gftd@ep}%
+  \pgfmathsetmacro{\gftd@attacheL}{0.18*\gftd@ep}%
+  \pgfmathsetmacro{\gftd@attacheH}{0.50*\gftd@ep}%
+
+% Projection du point local (s,t)
+\def\gftd@P##1##2{%
+  \proj{(
+    \gftd@ax + ((##1)/\gftd@long)*\gftd@dx,
+    \gftd@ay + ((##1)/\gftd@long)*\gftd@dy + (##2),
+    \gftd@az + ((##1)/\gftd@long)*\gftd@dz
+  )}%
+}%
+
+  % Rectangle projeté
+  \def\gftd@rect##1##2##3##4{%
+    \gftd@P{##1}{##2} --
+    \gftd@P{##3}{##2} --
+    \gftd@P{##3}{##4} --
+    \gftd@P{##1}{##4} -- cycle%
+  }%
+
+  % Corps de la gouttière
+  \path[fill=zinc,draw=black,superfin]
+    \gftd@rect{0}{-\gftd@ep}
+      {\gftd@long}{0};
+
+  % Rebord supérieur
+  \draw[black,superfin]
+    \gftd@P{0}{-\gftd@rebord} --
+    \gftd@P{\gftd@long}{-\gftd@rebord};
+
+  % Ligne intermédiaire
+  \draw[black,superfin]
+    \gftd@P{0}{-\gftd@ligne} --
+    \gftd@P{\gftd@long}{-\gftd@ligne};
+
+  % Attaches espacées de 1 m
+  \pgfmathtruncatemacro{\gftd@nbAttaches}
+    {floor(\gftd@long)}%
+
+  \foreach \gftd@i in {0,...,\gftd@nbAttaches}{%
+    \pgfmathsetmacro{\gftd@s}{0.5+\gftd@i}%
+
+    \ifdim\gftd@s pt<\gftd@long pt
+
+      % Attache
+      \path[fill=zinc,draw=black,superfin]
+        \gftd@rect
+          {\gftd@s-\gftd@attacheL/2}
+          {-\gftd@rebord-\gftd@attacheH}
+          {\gftd@s+\gftd@attacheL/2}
+          {-\gftd@rebord};
+
+      % Rainure centrale
+      \draw[black,superfin]
+        \gftd@P{\gftd@s}{-\gftd@rebord} --
+        \gftd@P{\gftd@s}
+          {-\gftd@rebord-\gftd@attacheH};
+
+    \fi
+  }%
+
+\endgroup
+}
+
+\makeatother

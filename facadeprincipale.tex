@@ -13,7 +13,7 @@
 \draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (0,\yBardage) rectangle ({\lvoisine},\faitageVoisine);
 \else
 %\draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (-\epChemMit/2,{\brisis-\epChemMit*tan(\angletroisP)/2}) -- (\xtroispans,\faitage) -- ({\lFacade+\debord},\faitage) -- ({\lFacade+\debord},\brisis) -- cycle;
-\draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (0,{\brisis}) -- (\xtroispans,\faitage) -- ({\lFacade+\debord},\faitage) -- ({\lFacade+\debord},\brisis) -- cycle;
+\draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (0,{\brisis}) -- (\xtroispans,\faitage) -- ({\lFacade+\debord-\xtroispans},\faitage) -- ({\lFacade+\debord},\brisis) -- cycle;
 \fi
 
 \draw[thin,bardage={hautArdoise=0.30}] (0,\yBardage) rectangle ({\lFacade+\debord},\brisis);
@@ -24,7 +24,7 @@
 \ifnum\troispans=0
 \tuiles{(+\epChemMit/2,\faitage)}{(\lFacade+\debord,\faitage)}{0.15}
 \else
-\tuiles{(\xtroispans,\faitage)}{(\lFacade+\debord,\faitage)}{0.15}
+\tuiles{(\xtroispans,\faitage)}{(\lFacade+\debord-\xtroispans,\faitage)}{0.15}
 \fi
 \tuiles{(\lvoisine,\faitageVoisine)}{(-\epChemMit/2,\faitageVoisine)}{0.15}
   

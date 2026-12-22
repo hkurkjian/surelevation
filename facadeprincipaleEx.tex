@@ -1,0 +1,88 @@
+\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
+
+% Cheminee
+\chemineefaceEx{({\lFacade-\xCheminee},\yMurUlysse)}{\faitageChemExist-\yMurUlysse}{\lCheminee}
+\chemineecoupeEx{({0},\yBardage)}{{\faitageChemExist-\yBardage}}{\epChemMit}
+
+% Tuiles de faitage
+\tuiles{(\lLucien+\lPente,\faitageUlysse)}{(\lFacade,\faitageUlysse)}{0.15}
+\tuiles{(+\epChemMit/2,\faitageVoisine)}{(\lLucien+\lPente,\faitageVoisine)}{0.15}
+\tuiles{(\lvoisine,\faitageVoisine)}{(-\epChemMit/2,\faitageVoisine)}{0.15}
+% Ardoises
+
+\draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (\lLucien+\lPente,\yBardage) rectangle ({\lvoisine},\faitageVoisine);
+\draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (\lLucien,\EgoutUlysse) -- ({\lFacade},\EgoutUlysse) -- ({\lFacade},\faitageUlysse) -- ({\lLucien+\lPente},\faitageUlysse)--cycle;
+
+\draw[thick] (\lLucien,\yBardage) -- (\lLucien,\EgoutUlysse);
+
+% Crépi
+  \fill[crepi] (0,0) rectangle (\lFacade,\yBardage);
+  \fill[crepi] (\lLucien,\yBardage) rectangle (\lFacade,\EgoutUlysse);
+%  \fill[crepi] (0,0) rectangle (\lvoisine,\yBardage);
+  \draw[thick,fill=crepi] (\lvoisine,\yBardage) -- (0,\yBardage) -- (0,0) -- (\lvoisine,0);
+
+  \draw[thick] (0,0) -- ({\lFacade},0);
+
+ 
+% Gouttiere
+  \gouttiereface{(\lvoisine,\yBardage+\epgout)}{(\lLucien,\yBardage+\epgout)}{\epgout}
+    \gouttiereface{(\lLucien,\EgoutUlysse+\epgout)}{(\lFacade,\EgoutUlysse+\epgout)}{\epgout}
+  \descentedroite{(\lFacade-\epgout,\EgoutUlysse)}{(\lFacade-\epgout,\nbasgout)}{\epgout}
+%  \descente{({\lFacade+0.7*\debord},\yBardage+0.9*\epgout)}{({\lFacade},{\yBardage-0.45})}{(\lFacade,\nbasgout)}{\epgout}
+
+%Transfo
+   \draw[thick,fill=black!10] ({\xtransfoA},0) -- ({\xtransfoA},\htransfoA) -- ({\xtransfoB},\htransfoC) -- ({\xtransfoB},0) --cycle;
+
+  \porteFacade{(\xPorteG,0)}{\hPortes}{\lPortes}{0.38}
+  \porteFacade{(\xFenetreC,0)}{\hPortes}{\lPortes}{0}
+
+  %Cuisine
+    \fenetreN{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}
+
+  %ChambreParents
+    \fenetreN{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}{3}{1}
+
+  %Salon
+    \fenetreN{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}
+  %Mezzanine
+    \fenetreN{(\xFenetreMezz,\yFenetreMezz)}{\hFenetreMezz}{\lAncFenetre}{4}{1}
+    \gardecorps{(\xFenetreMezz,\yFenetreMezz)}{\hgardecorpsMezz}{\lAncFenetre}{7}
+    \fenetreN{(\xFenetreMezz,{\yFenetreMezz+\hFenetreMezz})}{\hFenetreimpMezz}{\lAncFenetre}{1}{0}
+  
+\ifnum\fenouvertes=1
+    \voletsFacade{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre} 
+    \voletsFacade{(\xFenetreMezz,\yFenetreMezz)}{{\hFenetreMezz+\hFenetreimpMezz}}{\lAncFenetre}
+    \voletsFacade{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}
+    \voletsFacade{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}
+\else
+    \voletsFermes{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre} 
+    \voletsFermes{(\xFenetreMezz,\yFenetreMezz)}{{\hFenetreMezz+\hFenetreimpMezz}}{\lAncFenetre}
+    \voletsFermes{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}
+    \voletsFermes{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}
+\fi
+ 
+  \fenetreN{(\xFenetreC,\yFenetresdb)}{\hFenetresdb}{\lfsdb}{0}{1}
+  % Frise au raccord, en conservant les deux parties du dessin original
+  \frise{(\lvoisine,\hfrise)}{(\lLucien,\hfrise)}{3*\epBrique}
+%  \frisenvelle{(\lLucien,\hfrisen)}{(\lFacade,\hfrisen)}{0.10}
+
+  % Cote totale de façade
+  \draw[|<->|] (0,-0.35)--(\lFacade,-0.35)
+    node[midway,fill=white,font=\small]{\pgfmathprintnumber[fixed,precision=2]{\lFacade} m};
+
+%Niveaux
+  \niveau{\posNiveauxF}{\milieuveluxEx}{Velux}
+  \niveau{\posNiveauxF}{\faitageVoisine}{Faîtage bas}
+  \niveau{\posNiveauxF}{\faitageUlysse}{Faîtage haut}
+  \niveau{\posNiveauxF}{\EgoutUlysse}{Égout haut}
+  \niveau{\posNiveauxF}{\yBardage}{Égout bas}
+  \niveau{\posNiveauxF}{\premier}{Plancher du 1er}
+  \niveau{\posNiveauxF+0.3}{0}{Sol}
+
+%Velux
+\veluxtoit{(\xveluxLucienEx,\hveluxLucienEx)}{\hvelux}{\angleToit}{\lvelux}
+\veluxtoit{(\xveluxUlysseEx,\hveluxUlysseEx)}{\hvelux}{\angleToit}{\lvelux}
+
+\draw[dashdotted,red,very thick] (0,0) -- (0,\faitage+1);
+
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+/* Surcharges locales de PaperMod */
+:root { --main-width: 860px; --theme: #f8f8f5; --primary: #233344; }
+.logo a, .piece b { color: #17675e; }
+.piece { display:flex; gap:1rem; justify-content:space-between; padding:1rem 0; border-bottom:1px solid var(--border); }
+.piece b { display:inline-block; min-width:4rem; }
+.piece a:last-child { white-space:nowrap; align-self:center; }
+.main:has(#plans) { max-width:1300px; }
+.planches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:1rem; }
+.plan select { width:100%; padding:0.7rem; font:inherit; border:1px solid #ccd4d5; border-radius:6px; background:white; margin-top:1rem; }
+.plan img { width:100%; cursor:zoom-in; }
+#comparer { accent-color:#17675e; }

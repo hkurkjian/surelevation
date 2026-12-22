@@ -1,0 +1,5 @@
+{{ $url := printf "dossier/%s.pdf" (.Get 0) | relURL }}
+<div class="piece">
+  <a href="{{ $url }}"><b>{{ .Get 0 }}</b> {{ .Get 1 }}</a>
+  <a href="{{ $url }}" download aria-label="Télécharger {{ .Get 0 }}">PDF ↓</a>
+</div>

@@ -91,6 +91,7 @@
 \def\lPortes{0.96}
 \def\hPortes{2.35}
 
+
 % Velux existant
 \def\xveluxLucienEx{8.08}
 \def\yveluxLucienEx{0.493}
@@ -103,6 +104,14 @@
 \def\hveluxEsc{7.40}
 \def\hauveluxEsc{0.74}
 \def\lveluxEsc{0.70}
+
+%\pgfmathsetmacro\yMurUlysse{\yMurUlysse+0.20}
+%\pgfmathsetmacro\faitageUlysse{\faitageUlysse+0.20}
+%\pgfmathsetmacro\EgoutUlysse{\EgoutUlysse+0.20}
+%\pgfmathsetmacro\faitageChemExist{\faitageChemExist+0.20}
+%\pgfmathsetmacro\hveluxEsc{\hveluxEsc+0.20}
+%\pgfmathsetmacro\hveluxLucienEx{\hveluxLucienEx+0.20}
+%\pgfmathsetmacro\hveluxUlysseEx{\hveluxUlysseEx+0.20}
 
 % Transfo
 \def\htransfoA{4.45}
@@ -287,6 +296,7 @@
 \def\gironMarche{0.28}
 \def\lPorte{0.80}
 \pgfmathsetmacro\yPorteUlysse{\yPalier+\decalagePorteUlysse}
+
 % ==========================================
 % Paramètres de dessin
 % ==========================================
@@ -305,8 +315,8 @@
 % ==========================================
 
 \def\rehausse{1.70} % !!!!
-
 \def\lEncadrement{0.16}
+
 
 %%%%%%%%%%% Ouvertures
 \def\hFenetre{1.20}
@@ -330,7 +340,7 @@
 \def\epToitIsol{0.31}    % épaisseur toit isolé
 \def\epChevr{0.08}    % épaisseur chevron
 \def\epSolin{0.20}
-\def\decalageOssature{0.0} 
+\def\decalageOssature{0.0}
 % gouttière
 \def\epToitpign{0.20}
 \def\epgout{0.15} % Épaisseur des gouttières
@@ -447,6 +457,9 @@
 \pgfmathsetmacro{\dychevronArriere}{\epChevr/sin(\angleBardageArriere)}
  \pgfmathdeclarefunction{recChevr}{1}{%
  \pgfmathparse{\xOssatureG-\decroche-abs(descFait(\xOssatureG-\decroche)-#1)*tan(\angleBardageArriere)}}
+ 
+ \def\angletroisP{55}
+\pgfmathsetmacro\xtroispans{(\faitage-\brisis)/tan(\angletroisP)}
 
 
 % Velux en coupe

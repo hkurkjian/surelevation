@@ -65,7 +65,7 @@
 
 %\draw[thin,bardage={hautArdoise=0.30*sin(90-\angleToit)}] (\lFacade-\lUlysse,{pign(\xFaitage)}) -- ({\lLucien},{pign(\xFacade)}) -- (\lFacade-\lPenteR-\lUlysse,{pign(\xFaitage)}) -- cycle;
 
-
+%Tuiles
 \tuilesmasse{({\lFacade-\lUlysse},{pign(\xFaitage)})}{({\lFacade},{pign(\xFaitage)})}{0.15}
 \tuilesmasse{(0,{pign(\xFaitage)})}{({\lLucien+\lPente-\lPenteR},{pign(\xFaitage)})}{0.15}
 \tuilesmasse{(0,\xFaitage)}{({-5},\xFaitage)}{0.15}
@@ -74,6 +74,7 @@
 \pgfmathsetmacro{\xA}{-\epChemMit/2}
 \pgfmathsetmacro{\yA}{pign(\xFaitage)}
 
+%Gouttière
 \gouttieremasse{(-5,{pign(\xFacade))})}{(\lFacade,{pign(\xFacade)})}{\epgout}
 %\draw[thick,red] (0,{pign(\xFacade)}) -- (\lFacade,{pign(\xFacade)});
 \begin{scope}[shift={(0,{pign(0)+\epgout})},yscale=-1]

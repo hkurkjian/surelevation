@@ -48,12 +48,24 @@
 \def\epSolin{0.10}
 
 % Ardoises
-\draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}] (0,{pign(\xFacade)}) rectangle ({\lFacade+\debord},{pign(\xFaitage)});
 \draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}] (0,{pign(\xFacade)}) rectangle ({-5},{pign(0)});
-\draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}] (0,{pign(\xFaitage)}) rectangle ({\lFacade+\debord},{pign(-\decroche)});
 \draw[thin,bardage={hautArdoise=\hardoisem}] (0,{pign(avBardage(\hMurLucien))}) rectangle ({\lFacade+\debord},{pign(\xFacade)});
-\tuilesmasse{(0,\xFaitage)}{({\lFacade+\debord},\xFaitage)}{0.15}
 \tuilesmasse{(0,\xFaitage)}{({-5},\xFaitage)}{0.15}
+\ifnum\troispans=0
+\draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}] (0,{pign(\xFacade)}) rectangle ({\lFacade+\debord},{pign(\xFaitage)});
+\draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}] (0,{pign(\xFaitage)}) rectangle ({\lFacade+\debord},{pign(-\decroche)});
+\tuilesmasse{(0,\xFaitage)}{({\lFacade+\debord},\xFaitage)}{0.15}
+\else
+
+\begin{scope}[shift={(0,{pign(\xFacade)})},rotate=-90]
+\fill[ardoise] (0,0) rectangle (-\largeurExt,\xtroispans);
+\draw[thin,pattern={Lines[angle=90,distance=3pt]}] (0,0) rectangle (-\largeurExt,\xtroispans);
+\end{scope}
+
+\draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}] (0,{pign(\xFacade)})   -- (\xtroispans,{pign(\xFaitage)}) -- ({\lFacade+\debord},{pign(\xFaitage)}) -- ({\lFacade+\debord},{pign(\xFacade)}) -- cycle;
+\draw[thin,bardage={hautArdoise=\hardoisem*sin(90-\angleToit)}] (0,{pign(-\decroche)}) -- (\xtroispans,{pign(\xFaitage)}) -- ({\lFacade+\debord},{pign(\xFaitage)}) -- ({\lFacade+\debord},{pign(-\decroche)}) -- cycle;
+\tuilesmasse{(\xtroispans,\xFaitage)}{({\lFacade+\debord},\xFaitage)}{0.15}
+\fi
 
 %Chem
 \chemineemasse{({\lFacade-\xCheminee},pign(\epMur))}{\lCheminee}{\epCheminee}

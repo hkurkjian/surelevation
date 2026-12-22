@@ -1,0 +1,96 @@
+\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
+
+%Cheminée mitoyenne
+\chemineecoupe{({\lFacade},\yBardage)}{{\hChemineeMit}}{\epChemMit}
+
+%Enduit ITE + rebord existant
+\fill[crepi] (-\ITE,0) rectangle (0,\hschiste);
+\fill[crepi] (0,0) rectangle (\rebord,\hschiste);
+
+
+%Mur en schiste
+\fill[schiste] (\rebord,0) rectangle (\xChemineeBas,\hschiste);
+%Rebord en schiste
+\fill[schiste] (\xChemineeBas,0) --(\xChemineeBas,\hschiste) --
+        ({\xChemineeBas+\lChemineeBas/2},\hschiste) --({\xChemineeBas+\lChemineeBas/2},0) -- cycle;
+
+
+
+%Pente nord du toit (+voisine)
+\draw[thin,bardage={hautArdoise={0.30*sin(\angleToit)}}] (-\debord,\hdebordLucien) rectangle (\lFacade,\faitage);
+\draw[thin,bardage={hautArdoise={0.30*sin(\angleToit)}}] (\lFacade,\yBardage) rectangle (\lFacade-\lvoisine,\faitageVoisine);
+%Mur arrière voisine
+\brique{(\lFacade,0)}{\yBardage}{-\lvoisine}
+
+%Enduit ou bardage au-dessus du schiste
+\ifnum\rebordschiste=1
+        \fill[crepi] (-\ITE,\hschiste) rectangle (\xChemineeHaut,\hdebordLucien);
+\else
+        \draw[thin,bardage={hautArdoise={0.30*sin(90-\angleBardageArriere)}}] (-\debord,\hschiste) rectangle (\xChemineeHaut,\brisisArriere);
+\fi
+
+\draw[thick] (-\ITE,0) -- (-\ITE,\hdebordLucien) -- (\xChemineeHaut,\hdebordLucien) -- (\xChemineeHaut,\hschiste) -- (\rebord,\hschiste) -- (\rebord,0) --cycle;
+\draw[thick] (-\ITE,0) -- (\xChemineeBas,0);
+
+%Conduit cheminée
+ \draw[thick,fill=crepi] (\xChemineeBas,0) -- (\xChemineeBas,\hdecrocheChemineeA) -- (\xChemineeHaut,\hdecrocheChemineeB) -- (\xChemineeHaut,\hChemineeEnduit)
+ -- (\xLucienHaut,\hChemineeEnduit) -- (\xLucienHaut,\hdecrocheChemineeB) -- (\xLucienBas,\hdecrocheChemineeA) -- (\xLucienBas,0) -- cycle;
+ 
+ %ITE Lucien
+  \draw[thin,fill=crepi] (\xLucienBas,0) -- (\xLucienBas,\hdecrocheChemineeA) -- (\xLucienHaut,\hdecrocheChemineeB) -- (\xLucienHaut,\hdebordLucien) -- (\lFacade,\hdebordLucien) -- (\lFacade,0) -- cycle ;
+
+ %Petite fenêtre de la douche
+ \fenetredouche{(\xfdouche,\yfdouche)}{\hfdouche}{\lfdouche}
+ 
+  % Tuiles de faitage
+\tuiles{(-\debord,\faitage)}{(\lFacade-\epChemMit/2,\faitage)}{0.15}
+\tuiles{(\lFacade+\epChemMit/2,\faitageVoisine)}{(\lFacade-\lvoisine,\faitageVoisine)}{0.15}
+  
+  % Cheminee principale
+\chemineeface{(\xCheminee,\hChemineeEnduit)}{\hChemineeArriere}{\lCheminee}
+
+  % Velux
+\veluxtoit{(\xveluxLucien,\yveluxLucien)}{\hvelux}{\angleToit}{\lvelux}
+\veluxtoit{(\xveluxUlysse,\yveluxLucien)}{\hvelux}{\angleToit}{\lvelux}
+  
+% Lignes de niveau
+
+  \niveaug{\posNiveauxA}{\hdebordLucien}{Égout}
+   \niveaug{\posNiveauxA}{\milieuvelux}{Velux}
+   \niveaug{\posNiveauxA}{\faitage}{Faîtage}
+   \niveaug{\posNiveauxA}{\hschiste}{Mur \\ existant}
+   \niveaug{\posNiveauxA}{\yfdouche}{Fenêtre \\ sdb}
+
+% H gouttière Ulysse?
+\ifnum\rebordschiste=1
+\pgfmathsetmacro{\hgouttiereUlysse}{\hdebordLucien+\epgout}
+\else
+\pgfmathsetmacro{\hgouttiereUlysse}{\hchevronArriere+\epgout}
+\fi
+
+%Descente Ulysse
+\descente{(\xChemineeHaut-\epgout,{\hgouttiereUlysse})}{(\xChemineeBas+\lCheminee}{\epgout}
+%Descente Lucien
+\descente{(\xLucienHaut+\epgout,{\hdebordLucien+\epgout})}{(\xChemineeBas+\lCheminee}{\epgout}
+%Gouttière Ulysse
+\gouttiereface{(-\debord,\hgouttiereUlysse)}{(\xChemineeHaut,\hgouttiereUlysse)}{\epgout}
+%Descente commune Ulysse
+\descentedroitecrepi{(\xChemineeBas+\lCheminee,{\hdebordLucien-(\xLucienHaut-\xChemineeBas-\lCheminee+\epgout)})}{(\xChemineeBas+\lCheminee,0)}{\epgout}
+% Gouttière Lucien
+\gouttiereface{(\xLucienHaut,\hdebordLucien+\epgout)}{(\lFacade,\hdebordLucien+\epgout)}{\epgout}
+% Gouttière voisine
+\gouttiereface{(\lFacade,\yBardage+\epgout)}{(\lFacade-\lvoisine,\yBardage+\epgout)}{\epgout}
+
+
+\ifnum\DP=5
+\draw[thick]  (2,11) node[above,align=left]{Toiture en ardoises\\ pente $33^\circ$} -- (3,9);
+\draw[thick]  (10,11) node[above,align=left]{2 velux \\ $78\times93$cm} -- (\xveluxLucien,\yveluxLucien+0.3);
+\draw[thick]  (\xChemineeBas+\lCheminee-1,11) node[above,align=left]{Descente en zinc\\(couleur à définir)} -- (\xChemineeBas+\lCheminee,6);
+\draw[thick]  (8,11) node[above,align=left]{ITE fibre de bois 140 mm\\ sous enduit taloché\\RAL 7044 (Gris soie) ou\\RAL 1013 (Blanc perlé)} -- (8.5,6);
+\draw[thick]  (6,11) node[above,align=left]{Réhausse de cheminée} -- ({(\xLucienHaut+\xChemineeHaut)/2},{(\faitage+\hChemineeEnduit)/2});
+\draw[thick]  (0,11) node[above,align=left]{ITE fibre de bois 140 mm\\ sous enduit taloché} -- (\xChemineeBas/2,{(\hschiste+\hgouttiereUlysse)/2});
+\draw[thick]  (7,3) node[above,align=left]{Grille d'évacuation\\ des eaux de pluie} -- (\xChemineeBas+\lCheminee,0);
+\fi
+
+\draw[dashdotted,red,very thick] (\lFacade,0) -- (\lFacade,\faitage+1);
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
+
+\chemineefaceEx{({\xFaitage},\yBardage)}{\faitageChemExist-\yBardage}{\lChemMit}
+\chemineecoupeEx{({pign(-\decroche+\epCheminee/2)},\hChemineeEnduit)}{\faitageChemExist-\hChemineeEnduit}{\epCheminee}
+
+ \coordinate (brisisG) at ({pign(\xFacade)},\EgoutUlysse);
+ \ifnum\rebordschiste=1
+ \coordinate (brisisD) at ({pign(\epMur)},{descFaitUlysse(\epMur)});
+ \else
+ \fi
+ \coordinate (faitage) at ({pign(\xFaitage)},\faitageUlysse);
+ \coordinate (murschiste) at ({pign(-\decroche)},\hschiste);
+
+% Cheneau
+\draw[black,fill=zinc]    ({pign(1)},{descFaitUlysse(\epMur)}) rectangle   ({pign(0)},\hschiste);
+
+% Enduit décroche
+\draw[black,fill=crepi]    ({pign(-\decroche)},{0}) rectangle   ({pign(-\decroche+\epCheminee)},\hChemineeEnduit);
+
+% Enduit
+\draw[thin,fill=crepi] (brisisG) -- (faitage) -- (brisisD)--({pign(\epMur)},\hschiste)--(murschiste)--
+({pign(-\decroche)},0)--(0,0) -- cycle;
+\toitpignonZ{(faitage)}{(brisisG)}{\epToitpign}
+\toitpignonZ{(brisisD)}{(faitage)}{\epToitpign}
+
+
+% Transfo
+\draw[thin,bardage] (0,\htransfoB) rectangle (\xtransfopign,\htransfoA);
+\draw[thin,fill=crepi] (0,0) rectangle (\xtransfopign,\htransfoB);
+\gouttiereface{(0,\htransfoB)}{(\xtransfopign,\htransfoB)}{\epgout}
+ 
+ % Éclairage public
+\boitier{(\xboitier,\yboitier)}{\hboitier}{\lboitier}
+
+\draw (\xFaitage,-0.5) node {\Large Pignon sur rue};
+
+\begin{scope}[shift={({pign(\xFacade)},{\EgoutUlysse})},xscale=-1]
+    \gouttiere{(0,0)}{\epgout}
+\end{scope}
+
+\niveaug{-0.5}{\EgoutUlysse}{Égout haut}
+\niveau{\posNiveauxPign}{\faitageUlysse}{Faîtage haut}
+\niveau{\posNiveauxPign}{\hschiste}{Cheneau}
+\niveaug{\xtransfopign/2}{\htransfoA}{Faîtage du \\ transformateur EDF}
+\niveau{\posNiveauxPign}{\hboitier}{Boîtier d'éclairage \\ public}
+
+\draw[thin] (6,6) node[right,align=left] {Enduit rustique \\ à la tyrolienne} -- (4,6);
+
+\draw[dashdotted,red,very thick] (0,0) -- (0,\htransfoA+1);
+
+\end{tikzpicture}

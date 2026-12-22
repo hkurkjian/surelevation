@@ -1,0 +1,120 @@
+\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
+
+\chemineeface{({\xFaitage},\yBardage)}{\hChemineeMit}{\lChemMit}
+\chemineecoupe{({pign(-\decroche+\epCheminee/2)},\hChemineeEnduit)}{\hChemineeArriere}{\epCheminee}
+
+ \coordinate (brisisG) at ({pign(\xFacade)},\brisis);
+ \ifnum\rebordschiste=1
+ \coordinate (brisisD) at ({pign(-\decroche)},{descFait(-\decroche)});
+ \else
+ \fi
+ \coordinate (faitage) at ({pign(\xFaitage)},\faitage);
+
+% Enduit décroche
+\draw[black,fill=crepi]    ({pign(-\decroche)},{0}) rectangle   ({pign(-\decroche+\epCheminee)},\hChemineeEnduit);
+
+% Enduit
+\draw[thick,fill=crepi] (brisisG) -- (faitage) -- (brisisD)--
+({pign(-\decroche)},0)--(0,0)--cycle;
+\toitpignon{(faitage)}{(brisisG)}{\epToitpign}
+\toitpignon{(brisisD)}{(faitage)}{\epToitpign}
+
+% Bardage du mansard
+\draw[thin,bardage={hautArdoise={0.30}}] (({pign(\xFacade-\epToitpign/2)},{\brisis}) -- (brisisG) -- ({pign(avBardage(\yBardage))},\yBardage) --({pign(\xFacade-\epToitpign/2)},\yBardage)--cycle;
+
+% Transfo
+\draw[thin,bardage={hautArdoise={0.20}}] (0,\htransfoB) rectangle (\xtransfopign,\htransfoA);
+\draw[thin,fill=crepi] (0,0) rectangle (\xtransfopign,\htransfoB);
+\gouttiereface{(0,\htransfoB)}{(\xtransfopign,\htransfoB)}{\epgout}
+ 
+ % Éclairage public
+\boitier{(\xboitier,\yboitier)}{\hboitier}{\lboitier}
+
+\draw (\xFaitage,-0.5) node {\Large Pignon sur rue};
+
+\gouttiere{({pign(-\decroche)},\hdebordLucien)}{\epgout}
+\begin{scope}[shift={({pign(avBardage(\yBardage))},{\yBardage})},xscale=-1]
+    \gouttiere{(0,0)}{\epgout}
+\end{scope}
+
+\niveau{\posNiveauxPign}{\hdebordLucien}{Égout \\ façade arrière}
+\niveau{\posNiveauxPign}{\yBardage}{Égout \\ façade principale}
+\niveau{\posNiveauxPign}{\faitage}{Faîtage}
+\niveaug{\xtransfopign/2}{\htransfoA}{Faîtage du \\ transformateur \\ EDF}
+\niveau{\posNiveauxPign}{\faitageCheminee}{Faîtage  des \\ cheminées}
+
+\ifnum\DP=5
+\draw[thick]  (0,11) node[above,align=left]{ITE fibre de bois 140 mm\\ sous enduit taloché} -- (\xFaitage,8);
+\draw[thick]  (\xFaitage+1,11) node[above,align=left]{Rive en ardoises} -- (\xFaitage+1.2,{descFait(\xFaitage+1.2)-0.1});
+\fi
+
+\draw[dashdotted,red,very thick] (0,0) -- (0,\htransfoA+1);
+
+\end{tikzpicture}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
+
+ \coordinate (brisisD) at ({(\xFacade)},\brisis);
+ \ifnum\rebordschiste=1
+ \coordinate (brisisG) at (-\decroche,{descFait(-\decroche)});
+ \else
+ \fi
+  \coordinate (faitage) at ({(\xFaitage)},\faitage);
+  \coordinate (faitageVoisine) at ({(\xFaitage)},\faitageVoisine);
+
+
+% Enduit décroche
+\draw[black,fill=crepi]    ({-\decroche},{0}) rectangle   ({-\decroche+\epCheminee},{\hChemineeEnduit});
+
+\chemineecoupe{({(-\decroche+\epCheminee/2)},\hChemineeEnduit)}{\hChemineeArriere}{\epCheminee}
+
+% ITE
+\draw[black,fill=crepi]    (-\epITE,0) --    (-\epITE,{descFait(-\epITE)}) --    (0,{descFait(0)}) --    (0,0) -- cycle;
+\draw[pattern=north east lines,pattern color=isol]    (-\epITE,0) --    (-\epITE,{descFait(-\epITE)}) --    (0,{descFait(0)}) --    (0,0) -- cycle;
+
+
+% Enduit ou bardage
+\draw[black,bardage={hautArdoise={0.30}}]    ({0},{descFait(0)}) --   ({0},{descFaitV(0)}) -- (\xFaitage,\faitageVoisine) --    (\xFacade,{descFaitV(\xFacade)}) -- (\xFacade,{descFait(\xFacade)}) -- (\xFaitage,\faitage)--cycle;
+
+% Rive
+\toitpignon{(faitage)}{(brisisG)}{\epToitpign}
+\toitpignon{(brisisD)}{(faitage)}{\epToitpign}
+
+\chemineeface{({\xFaitage},\yBardage)}{\hChemineeMit}{\lChemMit}
+
+% Solin
+\draw[fill=zinc]    ({\xFaitage+\lChemMit/2},{descFaitV(\xFaitage+\lChemMit/2)}) --   ({\xFaitage+\lChemMit/2},{descFaitV(\xFaitage+\lChemMit/2)+\epSolin}) -- (\xFaitage,{\faitageVoisine+\epSolin}) -- (\xFaitage,{\faitageVoisine}) -- cycle;
+
+\draw[fill=zinc]    ({\xFaitage-\lChemMit/2},{descFaitV(\xFaitage-\lChemMit/2)}) --   ({\xFaitage-\lChemMit/2},{descFaitV(\xFaitage-\lChemMit/2)+\epSolin}) -- (\xFaitage,{\faitageVoisine+\epSolin}) -- (\xFaitage,{\faitageVoisine}) -- cycle;
+
+%    (-\lChemMit/2,{descFaitV(-\lChemMit/2)+\epSolin}) -- (\xFacade,{descFaitV(\xFacade)}) -- (\xFaitage,\faitageVoisine)--cycle;
+
+% Bardage Mansard
+\draw[thin,bardage={hautArdoise={0.30}}] (({(\xFacade)-\epToitpign/2},{\brisis}) -- (brisisD) -- ({(avBardage(\yBardage))},\yBardage) --({\xFacade-\epToitpign/2},\yBardage)--cycle;
+% Maison voisine
+\draw[thick,fill=gray!25] (0,0) -- (0,{descFaitV(0)}) -- (faitageVoisine)--(\xFacade,{descFaitV(\xFacade)})--(\xFacade,0)--cycle;
+({pign(0)},0)--(0,0)--cycle;
+\draw[thick,pattern=north east lines] (0,0) -- (0,{descFaitV(0)}) -- (faitageVoisine)--(\xFacade,{descFaitV(\xFacade)})--(\xFacade,0)--cycle;
+({pign(0)},0)--(0,0)--cycle;
+
+
+\draw (\xFaitage,-0.5) node {\Large Pignon mitoyen};
+
+\begin{scope}[shift={({-\decroche},\hdebordLucien)},xscale=-1]
+\gouttiere{(0,0)}{\epgout}
+\end{scope}
+
+\gouttiere{({avBardage(\yBardage)},\yBardage)}{\epgout}
+
+\niveau{\posNiveauxPign-0.6}{\faitageVoisine}{Faîtage mitoyen}
+
+\ifnum\DP=5
+\draw[thick]  (0.5,11) node[above,align=left]{Bardage ardoise} -- (\xFaitage/2,8);
+\draw[thick]  (0.5,11) -- ({3*\xFaitage/2},8);
+\draw[thick]  (4,11) node[above,align=left]{Solin en zinc} -- (\xFaitage,\faitageVoisine+0.1);
+\fi
+
+\draw[dashdotted,red,very thick] (0,0) -- (0,\htransfoA+1);
+
+\end{tikzpicture}

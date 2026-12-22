@@ -1,0 +1,23 @@
+baseURL = 'https://hkurkjian.github.io/surelevation/'
+title = 'Surélévation à Rennes'
+defaultContentLanguage = 'fr'
+theme = 'PaperMod'
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  defaultTheme = 'light'
+  disableThemeToggle = true
+  hideMeta = true
+  description = 'Journal et plans de la surélévation d’une maison à Rennes.'
+  mainSections = ['journal']
+
+# Le titre du site ramène au journal.
+[[menus.main]]
+  name = 'Plans'
+  pageRef = '/plans'
+  weight = 1
+
+[[menus.main]]
+  name = 'Déclaration préalable'
+  pageRef = '/declaration'
+  weight = 2

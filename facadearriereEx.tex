@@ -1,0 +1,68 @@
+\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
+
+%Cheminée mitoyenne
+\chemineecoupeEx{({\lFacade},\yBardage)}{{\faitageChemExist-\yBardage}}{\epChemMit}
+
+%Enduit ITE + rebord existant
+\draw[thick,fill=crepi] (0,0) rectangle (\rebord,\hschiste);
+
+
+%Mur en schiste
+\fill[schiste] (\rebord,0) rectangle (\xChemineeBas,\hschiste);
+%Rebord en schiste
+\fill[schiste] (\xChemineeBas,0) --(\xChemineeBas,\hschiste) --
+        ({\xChemineeBas+\lChemineeBas/2},\hschiste) --({\xChemineeBas+\lChemineeBas/2},0) -- cycle;
+
+  % Tuiles de faitage
+\tuiles{(0,\faitageUlysse)}{({\lFacade-\lLucien-\lPente},\faitageUlysse)}{0.15}
+\tuiles{(\lFacade-\lLucien-\lPente,\faitageVoisine)}{(\lFacade-\epChemMit/2,\faitageVoisine)}{0.15}
+\tuiles{(\lFacade+\epChemMit/2,\faitageVoisine)}{(\lFacade-\lvoisine,\faitageVoisine)}{0.15}
+
+%Pente nord du toit (+voisine)
+\draw[thin,bardage={hautArdoise={0.30*sin(\angleToit)}}] ({\lFacade-\lLucien-\lPente},\yBardage) rectangle (\lFacade-\lvoisine,\faitageVoisine);
+\draw[thin,bardage={hautArdoise={0.30*sin(\angleToit)}}] (0,\hschiste) -- (0,\faitageUlysse) -- (\lFacade-\lLucien-\lPente,\faitageUlysse) -- (\lFacade-\lLucien,\EgoutUlysse)--(\xLucienHaut,\EgoutUlysse)--(\xLucienHaut,\hschiste)--cycle;
+%Mur arrière voisine
+\brique{(\lFacade,0)}{\yBardage}{-\lvoisine}
+
+ %Velux Est
+\veluxtoit{(\lFacade-\xveluxEsc,\hveluxEsc)}{\hauveluxEsc}{\angleToit}{\lveluxEsc}
+  
+%Conduit cheminée
+ \draw[thick,fill=crepi] (\xChemineeBas,0) -- (\xChemineeBas,\hdecrocheChemineeA) -- (\xChemineeHaut,\hdecrocheChemineeB) -- (\xChemineeHaut,\hChemineeEnduit)
+ -- (\xLucienHaut,\hChemineeEnduit) -- (\xLucienHaut,\hdecrocheChemineeB) -- (\xLucienBas,\hdecrocheChemineeA) -- (\xLucienBas,0) -- cycle;
+ 
+
+ %Enduit Lucien
+ \draw[thin,fill=crepi] (\xLucienBas,0) rectangle (\lFacade,\yBardage);
+ \draw[thin,fill=crepi] (\xLucienBas,0) -- (\xLucienBas,\hdecrocheChemineeA) -- (\xLucienHaut,\hdecrocheChemineeB) -- (\xLucienHaut,\EgoutUlysse) -- ({\lFacade-\lLucien},\EgoutUlysse) -- ({\lFacade-\lLucien},0)-- cycle ;
+ 
+
+\draw[thick] (0,0) -- (\xChemineeBas,0);
+\draw[thick] (0,\hschiste) -- (\xChemineeHaut,\hschiste);
+
+ %Petite fenêtre de la douche
+ \fenetredouche{(\xfdouche,\yfdouche)}{\hfdouche}{\lfdouche}
+ 
+
+  % Cheminee principale
+\chemineefaceEx{(\xCheminee,\hChemineeEnduit)}{\faitageChemExist-\hChemineeEnduit}{\lCheminee}
+
+  
+% Lignes de niveau
+  \niveaug{\posNiveauxA}{\EgoutUlysse}{Égout haut}
+  \niveaug{\posNiveauxA}{\yBardage}{Égout bas}
+  % \niveaug{\posNiveauxA}{\hveluxEsc}{Velux}
+   \niveaug{\posNiveauxA}{\faitageUlysse}{Faîtage haut}
+   \niveaug{\posNiveauxA+0.5}{\faitageVoisine}{Faîtage bas}
+   \niveaug{\posNiveauxA}{\hschiste}{Cheneau}
+   \niveaug{\posNiveauxA}{\yfdouche}{Fenêtre \\de la douche}
+
+% Gouttière voisine
+\gouttiereface{(\lFacade-\lLucien,\yBardage+\epgout)}{(\lFacade-\lvoisine,\yBardage+\epgout)}{\epgout}
+\gouttiereface{(\xLucienHaut,\EgoutUlysse+\epgout)}{(\lFacade-\lLucien,\EgoutUlysse+\epgout)}{\epgout}
+
+%\velux{(\xveluxEsc,\hveluxEsc)}{\hauveluxEsc}{\angleToit}{\lveluxEsc}
+
+\draw[dashdotted,red,very thick] (\lFacade,0) -- (\lFacade,\faitage+1);
+
+\end{tikzpicture}

@@ -2,6 +2,7 @@
 \newlength{\echelle}
 \setlength{\echelle}{2cm}
 \def\DP{5}
+\def\troispans{1}
 \input{preambule}
 \begin{document}
 
@@ -23,334 +24,30 @@
 \def\fenouvertes{0}
 \input{facadeprincipale}
 \end{planche}
-% ==========================================
-
-% ARRIERE
-
-% ==========================================
-\begin{planche}{Façade arrière - Projet}{\numDP-03}
-\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
-
-%Cheminée mitoyenne
-\chemineecoupe{({\lFacade},\yBardage)}{{\hChemineeMit}}{\epChemMit}
-
-%Enduit ITE + rebord existant
-\fill[crepi] (-\ITE,0) rectangle (0,\hschiste);
-\fill[crepi] (0,0) rectangle (\rebord,\hschiste);
-
-
-%Mur en schiste
-\fill[schiste] (\rebord,0) rectangle (\xChemineeBas,\hschiste);
-%Rebord en schiste
-\fill[schiste] (\xChemineeBas,0) --(\xChemineeBas,\hschiste) --
-        ({\xChemineeBas+\lChemineeBas/2},\hschiste) --({\xChemineeBas+\lChemineeBas/2},0) -- cycle;
-
-
-
-%Pente nord du toit (+voisine)
-\draw[thin,bardage={hautArdoise={0.30*sin(\angleToit)}}] (-\debord,\hdebordLucien) rectangle (\lFacade,\faitage);
-\draw[thin,bardage={hautArdoise={0.30*sin(\angleToit)}}] (\lFacade,\yBardage) rectangle (\lFacade-\lvoisine,\faitageVoisine);
-%Mur arrière voisine
-\brique{(\lFacade,0)}{\yBardage}{-\lvoisine}
-
-%Enduit ou bardage au-dessus du schiste
-\ifnum\rebordschiste=1
-        \fill[crepi] (-\ITE,\hschiste) rectangle (\xChemineeHaut,\hdebordLucien);
-\else
-        \draw[thin,bardage={hautArdoise={0.30*sin(90-\angleBardageArriere)}}] (-\debord,\hschiste) rectangle (\xChemineeHaut,\brisisArriere);
-\fi
-
-\draw[thick] (-\ITE,0) -- (-\ITE,\hdebordLucien) -- (\xChemineeHaut,\hdebordLucien) -- (\xChemineeHaut,\hschiste) -- (\rebord,\hschiste) -- (\rebord,0) --cycle;
-\draw[thick] (-\ITE,0) -- (\xChemineeBas,0);
-
-%Conduit cheminée
- \draw[thick,fill=crepi] (\xChemineeBas,0) -- (\xChemineeBas,\hdecrocheChemineeA) -- (\xChemineeHaut,\hdecrocheChemineeB) -- (\xChemineeHaut,\hChemineeEnduit)
- -- (\xLucienHaut,\hChemineeEnduit) -- (\xLucienHaut,\hdecrocheChemineeB) -- (\xLucienBas,\hdecrocheChemineeA) -- (\xLucienBas,0) -- cycle;
- 
- %ITE Lucien
-  \draw[thin,fill=crepi] (\xLucienBas,0) -- (\xLucienBas,\hdecrocheChemineeA) -- (\xLucienHaut,\hdecrocheChemineeB) -- (\xLucienHaut,\hdebordLucien) -- (\lFacade,\hdebordLucien) -- (\lFacade,0) -- cycle ;
-
- %Petite fenêtre de la douche
- \fenetredouche{(\xfdouche,\yfdouche)}{\hfdouche}{\lfdouche}
- 
-  % Tuiles de faitage
-\tuiles{(-\debord,\faitage)}{(\lFacade-\epChemMit/2,\faitage)}{0.15}
-\tuiles{(\lFacade+\epChemMit/2,\faitageVoisine)}{(\lFacade-\lvoisine,\faitageVoisine)}{0.15}
-  
-  % Cheminee principale
-\chemineeface{(\xCheminee,\hChemineeEnduit)}{\hChemineeArriere}{\lCheminee}
-
-  % Velux
-\veluxtoit{(\xveluxLucien,\yveluxLucien)}{\hvelux}{\angleToit}{\lvelux}
-\veluxtoit{(\xveluxUlysse,\yveluxLucien)}{\hvelux}{\angleToit}{\lvelux}
-  
-% Lignes de niveau
-
-  \niveaug{\posNiveauxA}{\hdebordLucien}{Égout}
-   \niveaug{\posNiveauxA}{\milieuvelux}{Velux}
-   \niveaug{\posNiveauxA}{\faitage}{Faîtage}
-   \niveaug{\posNiveauxA}{\hschiste}{Mur \\ existant}
-   \niveaug{\posNiveauxA}{\yfdouche}{Fenêtre \\ sdb}
-
-% H gouttière Ulysse?
-\ifnum\rebordschiste=1
-\pgfmathsetmacro{\hgouttiereUlysse}{\hdebordLucien+\epgout}
-\else
-\pgfmathsetmacro{\hgouttiereUlysse}{\hchevronArriere+\epgout}
-\fi
-
-%Descente Ulysse
-\descente{(\xChemineeHaut-\epgout,{\hgouttiereUlysse})}{(\xChemineeBas+\lCheminee}{\epgout}
-%Descente Lucien
-\descente{(\xLucienHaut+\epgout,{\hdebordLucien+\epgout})}{(\xChemineeBas+\lCheminee}{\epgout}
-%Gouttière Ulysse
-\gouttiereface{(-\debord,\hgouttiereUlysse)}{(\xChemineeHaut,\hgouttiereUlysse)}{\epgout}
-%Descente commune Ulysse
-\descentedroitecrepi{(\xChemineeBas+\lCheminee,{\hdebordLucien-(\xLucienHaut-\xChemineeBas-\lCheminee+\epgout)})}{(\xChemineeBas+\lCheminee,0)}{\epgout}
-% Gouttière Lucien
-\gouttiereface{(\xLucienHaut,\hdebordLucien+\epgout)}{(\lFacade,\hdebordLucien+\epgout)}{\epgout}
-% Gouttière voisine
-\gouttiereface{(\lFacade,\yBardage+\epgout)}{(\lFacade-\lvoisine,\yBardage+\epgout)}{\epgout}
-
-
-\ifnum\DP=5
-\draw[thick]  (2,11) node[above,align=left]{Toiture en ardoises\\ pente $33^\circ$} -- (3,9);
-\draw[thick]  (10,11) node[above,align=left]{2 velux \\ $78\times93$cm} -- (\xveluxLucien,\yveluxLucien+0.3);
-\draw[thick]  (\xChemineeBas+\lCheminee-1,11) node[above,align=left]{Descente en zinc\\(couleur à définir)} -- (\xChemineeBas+\lCheminee,6);
-\draw[thick]  (8,11) node[above,align=left]{ITE fibre de bois 140 mm\\ sous enduit taloché\\RAL 7044 (Gris soie) ou\\RAL 1013 (Blanc perlé)} -- (8.5,6);
-\draw[thick]  (6,11) node[above,align=left]{Réhausse de cheminée} -- ({(\xLucienHaut+\xChemineeHaut)/2},{(\faitage+\hChemineeEnduit)/2});
-\draw[thick]  (0,11) node[above,align=left]{ITE fibre de bois 140 mm\\ sous enduit taloché} -- (\xChemineeBas/2,{(\hschiste+\hgouttiereUlysse)/2});
-\draw[thick]  (7,3) node[above,align=left]{Grille d'évacuation\\ des eaux de pluie} -- (\xChemineeBas+\lCheminee,0);
-\fi
-
-\draw[dashdotted,red,very thick] (\lFacade,0) -- (\lFacade,\faitage+1);
-\end{tikzpicture}
-
-\end{planche}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% Pignons
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{planche}{Pignons - Projet}{\numDP-04}
-\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
-
-\chemineeface{({\xFaitage},\yBardage)}{\hChemineeMit}{\lChemMit}
-\chemineecoupe{({pign(-\decroche+\epCheminee/2)},\hChemineeEnduit)}{\hChemineeArriere}{\epCheminee}
-
- \coordinate (brisisG) at ({pign(\xFacade)},\brisis);
- \ifnum\rebordschiste=1
- \coordinate (brisisD) at ({pign(-\decroche)},{descFait(-\decroche)});
- \else
- \fi
- \coordinate (faitage) at ({pign(\xFaitage)},\faitage);
-
-% Enduit décroche
-\draw[black,fill=crepi]    ({pign(-\decroche)},{0}) rectangle   ({pign(-\decroche+\epCheminee)},\hChemineeEnduit);
-
-% Enduit
-\draw[thick,fill=crepi] (brisisG) -- (faitage) -- (brisisD)--
-({pign(-\decroche)},0)--(0,0)--cycle;
-\toitpignon{(faitage)}{(brisisG)}{\epToitpign}
-\toitpignon{(brisisD)}{(faitage)}{\epToitpign}
-
-% Bardage du mansard
-\draw[thin,bardage={hautArdoise={0.30}}] (({pign(\xFacade-\epToitpign/2)},{\brisis}) -- (brisisG) -- ({pign(avBardage(\yBardage))},\yBardage) --({pign(\xFacade-\epToitpign/2)},\yBardage)--cycle;
-
-% Transfo
-\draw[thin,bardage={hautArdoise={0.20}}] (0,\htransfoB) rectangle (\xtransfopign,\htransfoA);
-\draw[thin,fill=crepi] (0,0) rectangle (\xtransfopign,\htransfoB);
-\gouttiereface{(0,\htransfoB)}{(\xtransfopign,\htransfoB)}{\epgout}
- 
- % Éclairage public
-\boitier{(\xboitier,\yboitier)}{\hboitier}{\lboitier}
-
-\draw (\xFaitage,-0.5) node {\Large Pignon sur rue};
-
-\gouttiere{({pign(-\decroche)},\hdebordLucien)}{\epgout}
-\begin{scope}[shift={({pign(avBardage(\yBardage))},{\yBardage})},xscale=-1]
-    \gouttiere{(0,0)}{\epgout}
-\end{scope}
-
-\niveau{\posNiveauxPign}{\hdebordLucien}{Égout \\ façade arrière}
-\niveau{\posNiveauxPign}{\yBardage}{Égout \\ façade principale}
-\niveau{\posNiveauxPign}{\faitage}{Faîtage}
-\niveaug{\xtransfopign/2}{\htransfoA}{Faîtage du \\ transformateur \\ EDF}
-\niveau{\posNiveauxPign}{\faitageCheminee}{Faîtage  des \\ cheminées}
-
-\ifnum\DP=5
-\draw[thick]  (0,11) node[above,align=left]{ITE fibre de bois 140 mm\\ sous enduit taloché} -- (\xFaitage,8);
-\draw[thick]  (\xFaitage+1,11) node[above,align=left]{Rive en ardoises} -- (\xFaitage+1.2,{descFait(\xFaitage+1.2)-0.1});
-\fi
-
-\draw[dashdotted,red,very thick] (0,0) -- (0,\htransfoA+1);
-
-\end{tikzpicture}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
-
- \coordinate (brisisD) at ({(\xFacade)},\brisis);
- \ifnum\rebordschiste=1
- \coordinate (brisisG) at (-\decroche,{descFait(-\decroche)});
- \else
- \fi
-  \coordinate (faitage) at ({(\xFaitage)},\faitage);
-  \coordinate (faitageVoisine) at ({(\xFaitage)},\faitageVoisine);
-
-
-% Enduit décroche
-\draw[black,fill=crepi]    ({-\decroche},{0}) rectangle   ({-\decroche+\epCheminee},{\hChemineeEnduit});
-
-\chemineecoupe{({(-\decroche+\epCheminee/2)},\hChemineeEnduit)}{\hChemineeArriere}{\epCheminee}
-
-% ITE
-\draw[black,fill=crepi]    (-\epITE,0) --    (-\epITE,{descFait(-\epITE)}) --    (0,{descFait(0)}) --    (0,0) -- cycle;
-\draw[pattern=north east lines,pattern color=isol]    (-\epITE,0) --    (-\epITE,{descFait(-\epITE)}) --    (0,{descFait(0)}) --    (0,0) -- cycle;
-
-
-% Enduit ou bardage
-\draw[black,bardage={hautArdoise={0.30}}]    ({0},{descFait(0)}) --   ({0},{descFaitV(0)}) -- (\xFaitage,\faitageVoisine) --    (\xFacade,{descFaitV(\xFacade)}) -- (\xFacade,{descFait(\xFacade)}) -- (\xFaitage,\faitage)--cycle;
-
-% Rive
-\toitpignon{(faitage)}{(brisisG)}{\epToitpign}
-\toitpignon{(brisisD)}{(faitage)}{\epToitpign}
-
-\chemineeface{({\xFaitage},\yBardage)}{\hChemineeMit}{\lChemMit}
-
-% Solin
-\draw[fill=zinc]    ({\xFaitage+\lChemMit/2},{descFaitV(\xFaitage+\lChemMit/2)}) --   ({\xFaitage+\lChemMit/2},{descFaitV(\xFaitage+\lChemMit/2)+\epSolin}) -- (\xFaitage,{\faitageVoisine+\epSolin}) -- (\xFaitage,{\faitageVoisine}) -- cycle;
-
-\draw[fill=zinc]    ({\xFaitage-\lChemMit/2},{descFaitV(\xFaitage-\lChemMit/2)}) --   ({\xFaitage-\lChemMit/2},{descFaitV(\xFaitage-\lChemMit/2)+\epSolin}) -- (\xFaitage,{\faitageVoisine+\epSolin}) -- (\xFaitage,{\faitageVoisine}) -- cycle;
-
-%    (-\lChemMit/2,{descFaitV(-\lChemMit/2)+\epSolin}) -- (\xFacade,{descFaitV(\xFacade)}) -- (\xFaitage,\faitageVoisine)--cycle;
-
-% Bardage Mansard
-\draw[thin,bardage={hautArdoise={0.30}}] (({(\xFacade)-\epToitpign/2},{\brisis}) -- (brisisD) -- ({(avBardage(\yBardage))},\yBardage) --({\xFacade-\epToitpign/2},\yBardage)--cycle;
-% Maison voisine
-\draw[thick,fill=gray!25] (0,0) -- (0,{descFaitV(0)}) -- (faitageVoisine)--(\xFacade,{descFaitV(\xFacade)})--(\xFacade,0)--cycle;
-({pign(0)},0)--(0,0)--cycle;
-\draw[thick,pattern=north east lines] (0,0) -- (0,{descFaitV(0)}) -- (faitageVoisine)--(\xFacade,{descFaitV(\xFacade)})--(\xFacade,0)--cycle;
-({pign(0)},0)--(0,0)--cycle;
-
-
-\draw (\xFaitage,-0.5) node {\Large Pignon mitoyen};
-
-\begin{scope}[shift={({-\decroche},\hdebordLucien)},xscale=-1]
-\gouttiere{(0,0)}{\epgout}
-\end{scope}
-
-\gouttiere{({avBardage(\yBardage)},\yBardage)}{\epgout}
-
-\niveau{\posNiveauxPign-0.6}{\faitageVoisine}{Faîtage mitoyen}
-
-\ifnum\DP=5
-\draw[thick]  (0.5,11) node[above,align=left]{Bardage ardoise} -- (\xFaitage/2,8);
-\draw[thick]  (0.5,11) -- ({3*\xFaitage/2},8);
-\draw[thick]  (4,11) node[above,align=left]{Solin en zinc} -- (\xFaitage,\faitageVoisine+0.1);
-\fi
-
-\draw[dashdotted,red,very thick] (0,0) -- (0,\htransfoA+1);
-
-\end{tikzpicture}
-\end{planche}
-
+%% ==========================================
+%
+%% ARRIERE
+%
+%% ==========================================
+%\begin{planche}{Façade arrière - Projet}{\numDP-03}
+%\input{facadearriere}
+%\end{planche}
+%% ==========================================
+%
+%% Pignons
+%
+%% ==========================================
+%\begin{planche}{Pignons - Projet}{\numDP-04}
+%\input{pignons}
+%\end{planche}
+%
 % ==========================================
 
 % FAÇADE existante
 
 % ==========================================
-
-
 \begin{planche}{Façade principale - Existant}{\numDP-05}
-\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
-
-% Cheminee
-\chemineefaceEx{({\lFacade-\xCheminee},\yMurUlysse)}{\faitageChemExist-\yMurUlysse}{\lCheminee}
-\chemineecoupeEx{({0},\yBardage)}{{\faitageChemExist-\yBardage}}{\epChemMit}
-
-% Tuiles de faitage
-\tuiles{(\lLucien+\lPente,\faitageUlysse)}{(\lFacade,\faitageUlysse)}{0.15}
-\tuiles{(+\epChemMit/2,\faitageVoisine)}{(\lLucien+\lPente,\faitageVoisine)}{0.15}
-\tuiles{(\lvoisine,\faitageVoisine)}{(-\epChemMit/2,\faitageVoisine)}{0.15}
-% Ardoises
-
-\draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (\lLucien+\lPente,\yBardage) rectangle ({\lvoisine},\faitageVoisine);
-\draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (\lFacade-\lUlysse-\lPente,\EgoutUlysse) -- ({\lFacade},\EgoutUlysse) -- ({\lFacade},\faitageUlysse) -- ({\lFacade-\lUlysse},\faitageUlysse)--cycle;
-
-\draw[thick] (\lLucien,\yBardage) -- (\lLucien,\EgoutUlysse);
-
-% Crépi
-  \fill[crepi] (0,0) rectangle (\lFacade,\yBardage);
-  \fill[crepi] (\lLucien,\yBardage) rectangle (\lFacade,\EgoutUlysse);
-%  \fill[crepi] (0,0) rectangle (\lvoisine,\yBardage);
-  \draw[thick,fill=crepi] (\lvoisine,\yBardage) -- (0,\yBardage) -- (0,0) -- (\lvoisine,0);
-
-  \draw[thick] (0,0) -- ({\lFacade},0);
-
- 
-% Gouttiere
-  \gouttiereface{(\lvoisine,\yBardage+\epgout)}{(\lLucien,\yBardage+\epgout)}{\epgout}
-    \gouttiereface{(\lLucien,\EgoutUlysse+\epgout)}{(\lFacade,\EgoutUlysse+\epgout)}{\epgout}
-  \descentedroite{(\lFacade-\epgout,\EgoutUlysse)}{(\lFacade-\epgout,\nbasgout)}{\epgout}
-%  \descente{({\lFacade+0.7*\debord},\yBardage+0.9*\epgout)}{({\lFacade},{\yBardage-0.45})}{(\lFacade,\nbasgout)}{\epgout}
-
-%Transfo
-   \draw[thick,fill=black!10] ({\xtransfoA},0) -- ({\xtransfoA},\htransfoA) -- ({\xtransfoB},\htransfoC) -- ({\xtransfoB},0) --cycle;
-
-  \porteFacade{(\xPorteG,0)}{\hPortes}{\lPortes}{0.38}
-  \porteFacade{(\xFenetreC,0)}{\hPortes}{\lPortes}{0}
-
-  %Cuisine
-    \fenetreN{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}
-
-  %ChambreParents
-    \fenetreN{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}{3}{1}
-
-  %Salon
-    \fenetreN{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}
-  %Mezzanine
-    \fenetreN{(\xFenetreMezz,\yFenetreMezz)}{\hFenetreMezz}{\lAncFenetre}{4}{1}
-    \gardecorps{(\xFenetreMezz,\yFenetreMezz)}{\hgardecorpsMezz}{\lAncFenetre}{7}
-    \fenetreN{(\xFenetreMezz,{\yFenetreMezz+\hFenetreMezz})}{\hFenetreimpMezz}{\lAncFenetre}{1}{0}
-  
-\ifnum\fenouvertes=1
-    \voletsFacade{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre} 
-    \voletsFacade{(\xFenetreMezz,\yFenetreMezz)}{{\hFenetreMezz+\hFenetreimpMezz}}{\lAncFenetre}
-    \voletsFacade{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}
-    \voletsFacade{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}
-\else
-    \voletsFermes{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre} 
-    \voletsFermes{(\xFenetreMezz,\yFenetreMezz)}{{\hFenetreMezz+\hFenetreimpMezz}}{\lAncFenetre}
-    \voletsFermes{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}
-    \voletsFermes{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}
-\fi
- 
-  \fenetreN{(\xFenetreC,\yFenetresdb)}{\hFenetresdb}{\lfsdb}{0}{1}
-  % Frise au raccord, en conservant les deux parties du dessin original
-  \frise{(\lvoisine,\hfrise)}{(\lLucien,\hfrise)}{3*\epBrique}
-%  \frisenvelle{(\lLucien,\hfrisen)}{(\lFacade,\hfrisen)}{0.10}
-
-  % Cote totale de façade
-  \draw[|<->|] (0,-0.35)--(\lFacade,-0.35)
-    node[midway,fill=white,font=\small]{\pgfmathprintnumber[fixed,precision=2]{\lFacade} m};
-
-%Niveaux
-  \niveau{\posNiveauxF}{\milieuveluxEx}{Velux}
-  \niveau{\posNiveauxF}{\faitageVoisine}{Faîtage bas}
-  \niveau{\posNiveauxF}{\faitageUlysse}{Faîtage haut}
-  \niveau{\posNiveauxF}{\EgoutUlysse}{Égout haut}
-  \niveau{\posNiveauxF}{\yBardage}{Égout bas}
-  \niveau{\posNiveauxF}{\premier}{Plancher du 1er}
-  \niveau{\posNiveauxF+0.3}{0}{Sol}
-
-%Velux
-\veluxtoit{(\xveluxLucienEx,\hveluxLucienEx)}{\hvelux}{\angleToit}{\lvelux}
-\veluxtoit{(\xveluxUlysseEx,\hveluxUlysseEx)}{\hvelux}{\angleToit}{\lvelux}
-
-\draw[dashdotted,red,very thick] (0,0) -- (0,\faitage+1);
-
-\end{tikzpicture}
+\input{facadeprincipaleEx}
 \end{planche}
 % ==========================================
 
@@ -358,134 +55,14 @@
 
 % ==========================================
 \begin{planche}{Façade arrière - Existant}{\numDP-06}
-\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
-
-%Cheminée mitoyenne
-\chemineecoupeEx{({\lFacade},\yBardage)}{{\faitageChemExist-\yBardage}}{\epChemMit}
-
-%Enduit ITE + rebord existant
-\draw[thick,fill=crepi] (0,0) rectangle (\rebord,\hschiste);
-
-
-%Mur en schiste
-\fill[schiste] (\rebord,0) rectangle (\xChemineeBas,\hschiste);
-%Rebord en schiste
-\fill[schiste] (\xChemineeBas,0) --(\xChemineeBas,\hschiste) --
-        ({\xChemineeBas+\lChemineeBas/2},\hschiste) --({\xChemineeBas+\lChemineeBas/2},0) -- cycle;
-
-  % Tuiles de faitage
-\tuiles{(0,\faitageUlysse)}{({\lFacade-\lLucien-\lPente},\faitageUlysse)}{0.15}
-\tuiles{(\lFacade-\lLucien-\lPente,\faitageVoisine)}{(\lFacade-\epChemMit/2,\faitageVoisine)}{0.15}
-\tuiles{(\lFacade+\epChemMit/2,\faitageVoisine)}{(\lFacade-\lvoisine,\faitageVoisine)}{0.15}
-
-%Pente nord du toit (+voisine)
-\draw[thin,bardage={hautArdoise={0.30*sin(\angleToit)}}] ({\lFacade-\lLucien-\lPente},\yBardage) rectangle (\lFacade-\lvoisine,\faitageVoisine);
-\draw[thin,bardage={hautArdoise={0.30*sin(\angleToit)}}] (0,\hschiste) -- (0,\faitageUlysse) -- (\lUlysse,\faitageUlysse) -- (\lUlysse+\lPente,\EgoutUlysse)--(\xLucienHaut,\EgoutUlysse)--(\xLucienHaut,\hschiste)--cycle;
-%Mur arrière voisine
-\brique{(\lFacade,0)}{\yBardage}{-\lvoisine}
-
- %Velux Est
-\veluxtoit{(\lFacade-\xveluxEsc,\hveluxEsc)}{\hauveluxEsc}{\angleToit}{\lveluxEsc}
-  
-%Conduit cheminée
- \draw[thick,fill=crepi] (\xChemineeBas,0) -- (\xChemineeBas,\hdecrocheChemineeA) -- (\xChemineeHaut,\hdecrocheChemineeB) -- (\xChemineeHaut,\hChemineeEnduit)
- -- (\xLucienHaut,\hChemineeEnduit) -- (\xLucienHaut,\hdecrocheChemineeB) -- (\xLucienBas,\hdecrocheChemineeA) -- (\xLucienBas,0) -- cycle;
- 
-
- %Enduit Lucien
- \draw[thin,fill=crepi] (\xLucienBas,0) rectangle (\lFacade,\yBardage);
- \draw[thin,fill=crepi] (\xLucienBas,0) -- (\xLucienBas,\hdecrocheChemineeA) -- (\xLucienHaut,\hdecrocheChemineeB) -- (\xLucienHaut,\EgoutUlysse) -- ({\lFacade-\lLucien},\EgoutUlysse) -- ({\lFacade-\lLucien},0)-- cycle ;
- 
-
-\draw[thick] (0,0) -- (\xChemineeBas,0);
-\draw[thick] (0,\hschiste) -- (\xChemineeHaut,\hschiste);
-
- %Petite fenêtre de la douche
- \fenetredouche{(\xfdouche,\yfdouche)}{\hfdouche}{\lfdouche}
- 
-
-  % Cheminee principale
-\chemineefaceEx{(\xCheminee,\hChemineeEnduit)}{\faitageChemExist-\hChemineeEnduit}{\lCheminee}
-
-  
-% Lignes de niveau
-  \niveaug{\posNiveauxA}{\EgoutUlysse}{Égout haut}
-  \niveaug{\posNiveauxA}{\yBardage}{Égout bas}
-  % \niveaug{\posNiveauxA}{\hveluxEsc}{Velux}
-   \niveaug{\posNiveauxA}{\faitageUlysse}{Faîtage haut}
-   \niveaug{\posNiveauxA+0.5}{\faitageVoisine}{Faîtage bas}
-   \niveaug{\posNiveauxA}{\hschiste}{Cheneau}
-   \niveaug{\posNiveauxA}{\yfdouche}{Fenêtre \\de la douche}
-
-% Gouttière voisine
-\gouttiereface{(\lFacade-\lLucien,\yBardage+\epgout)}{(\lFacade-\lvoisine,\yBardage+\epgout)}{\epgout}
-\gouttiereface{(\xLucienHaut,\EgoutUlysse+\epgout)}{(\lFacade-\lLucien,\EgoutUlysse+\epgout)}{\epgout}
-
-%\velux{(\xveluxEsc,\hveluxEsc)}{\hauveluxEsc}{\angleToit}{\lveluxEsc}
-
-\draw[dashdotted,red,very thick] (\lFacade,0) -- (\lFacade,\faitage+1);
-
-\end{tikzpicture}
+\input{facadearriereEx}
 \end{planche}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ==========================================
 
 % Pignon existant
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ==========================================
 \begin{planche}{Pignon - Existant}{\numDP-07}
-\begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
-
-\chemineefaceEx{({\xFaitage},\yBardage)}{\faitageChemExist-\yBardage}{\lChemMit}
-\chemineecoupeEx{({pign(-\decroche+\epCheminee/2)},\hChemineeEnduit)}{\faitageChemExist-\hChemineeEnduit}{\epCheminee}
-
- \coordinate (brisisG) at ({pign(\xFacade)},\EgoutUlysse);
- \ifnum\rebordschiste=1
- \coordinate (brisisD) at ({pign(\epMur)},{descFaitUlysse(\epMur)});
- \else
- \fi
- \coordinate (faitage) at ({pign(\xFaitage)},\faitageUlysse);
- \coordinate (murschiste) at ({pign(-\decroche)},\hschiste);
-
-% Cheneau
-\draw[black,fill=zinc]    ({pign(1)},{descFaitUlysse(\epMur)}) rectangle   ({pign(0)},\hschiste);
-
-% Enduit décroche
-\draw[black,fill=crepi]    ({pign(-\decroche)},{0}) rectangle   ({pign(-\decroche+\epCheminee)},\hChemineeEnduit);
-
-% Enduit
-\draw[thin,fill=crepi] (brisisG) -- (faitage) -- (brisisD)--({pign(\epMur)},\hschiste)--(murschiste)--
-({pign(-\decroche)},0)--(0,0) -- cycle;
-\toitpignonZ{(faitage)}{(brisisG)}{\epToitpign}
-\toitpignonZ{(brisisD)}{(faitage)}{\epToitpign}
-
-
-% Transfo
-\draw[thin,bardage] (0,\htransfoB) rectangle (\xtransfopign,\htransfoA);
-\draw[thin,fill=crepi] (0,0) rectangle (\xtransfopign,\htransfoB);
-\gouttiereface{(0,\htransfoB)}{(\xtransfopign,\htransfoB)}{\epgout}
- 
- % Éclairage public
-\boitier{(\xboitier,\yboitier)}{\hboitier}{\lboitier}
-
-\draw (\xFaitage,-0.5) node {\Large Pignon sur rue};
-
-\begin{scope}[shift={({pign(\xFacade)},{\EgoutUlysse})},xscale=-1]
-    \gouttiere{(0,0)}{\epgout}
-\end{scope}
-
-\niveaug{-0.5}{\EgoutUlysse}{Égout haut}
-\niveau{\posNiveauxPign}{\faitageUlysse}{Faîtage haut}
-\niveau{\posNiveauxPign}{\hschiste}{Cheneau}
-\niveaug{\xtransfopign/2}{\htransfoA}{Faîtage du \\ transformateur EDF}
-\niveau{\posNiveauxPign}{\hboitier}{Boîtier d'éclairage \\ public}
-
-\draw[thin] (6,6) node[right,align=left] {Enduit rustique \\ à la tyrolienne} -- (4,6);
-
-\draw[dashdotted,red,very thick] (0,0) -- (0,\htransfoA+1);
-
-\end{tikzpicture}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{pignonsEx}
 \end{planche}
-
-
 \end{document}

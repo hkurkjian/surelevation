@@ -1,0 +1,23 @@
+{{ $vues := .Page.Params.vues }}
+<div id="plans">
+  <label><input type="checkbox" id="comparer"> Comparer deux plans</label>
+  <div class="planches">
+    {{ range $i := slice 0 1 }}
+      {{ $vue := index $vues $i }}
+      <div class="plan" {{ if $i }}hidden{{ end }}>
+        <select aria-label="Plan {{ add $i 1 }}">
+          {{ range $j, $item := $vues }}
+            {{ $src := printf "dossier/%s.jpg" (index $item 0) }}
+            {{ if not (fileExists (printf "static/%s" $src)) }}{{ errorf "Vue absente %s. Lancer make plans." $src }}{{ end }}
+            <option value="{{ $src | relURL }}" {{ if eq $i $j }}selected{{ end }}>{{ index $item 1 }}</option>
+          {{ end }}
+        </select>
+        <a href="{{ printf "dossier/%s.jpg" (index $vue 0) | relURL }}" target="_blank" rel="noopener">
+          <img src="{{ printf "dossier/%s.jpg" (index $vue 0) | relURL }}" alt="{{ index $vue 1 }}">
+        </a>
+      </div>
+    {{ end }}
+  </div>
+  <small>Cliquer sur un plan pour l’agrandir dans un nouvel onglet.</small>
+</div>
+<script src="{{ "plans.js" | relURL }}" defer></script>

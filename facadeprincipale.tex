@@ -115,8 +115,9 @@
   \niveaug{-2}{\faitageVoisine}{Faîtage mitoyen}
   \draw (\posNiveauxF-0.3,11) node[right,align=left] {$\uparrow$ +12,5m \\ Faîtage du \\8 rue Gaston Tardif};
 % \niveaug{\posNiveauxF+1}{10}{Faîtage 8 rue,\\ Gaston Tardif}
- 
- \ifnum\DP=5
+
+\ifnum\miseenpage=1 
+\ifnum\DP=5
 \ifnum\fenouvertes=1
 \draw[thick]  (2,11) node[above,align=left]{Toiture en ardoises \\ naturelles\\ pente $33^\circ$} -- (3,9);
 \draw[thick]  (4,11) node[above,align=left]{Bardage en ardoises\\ pente $6^\circ$} -- (5,7);
@@ -127,6 +128,7 @@
 \draw[thick]  (13.5,5.5) node[right,align=left]{Gouttière et zinguerie\\en zinc patiné} -- (\lFacade+\epgout/2,5.5);
 \else
 \draw[thick]  (8,11) node[above,align=left]{Persiennes en bois} -- (\xFenetreB,\nivFenetre+\hFenetre/2);
+\fi
 \fi
 \fi
 

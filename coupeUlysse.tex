@@ -1,5 +1,10 @@
 \begin{tikzpicture}[x=2cm,y=2cm,>=Latex,line join=round]
 
+\coordinate (brisisG) at (\xMurG,\brisisArriere);
+\coordinate (brisisD) at (\xOssatureD,\brisis);
+\coordinate (faitage) at (\xFaitage,\faitage);
+\coordinate (ssfaitage) at (\xFaitage,\SousFaitage);
+
 \pgfmathsetmacro{\yFen}{\yBardage+\allege}
 \ifnum\coupeFen=1
 \niveau{\posNiveauxCd}{\premier}{Plancher \\ du 1${}^{\rm er}$}

@@ -82,6 +82,7 @@
 \gouttiereface{(\lFacade,\yBardage+\epgout)}{(\lFacade-\lvoisine,\yBardage+\epgout)}{\epgout}
 
 
+\ifnum\miseenpage=1
 \ifnum\DP=5
 \draw[thick]  (2,11) node[above,align=left]{Toiture en ardoises\\ pente $33^\circ$} -- (3,9);
 \draw[thick]  (10,11) node[above,align=left]{2 velux \\ $78\times93$cm} -- (\xveluxLucien,\yveluxLucien+0.3);
@@ -90,6 +91,7 @@
 \draw[thick]  (6,11) node[above,align=left]{Réhausse de cheminée} -- ({(\xLucienHaut+\xChemineeHaut)/2},{(\faitage+\hChemineeEnduit)/2});
 \draw[thick]  (0,11) node[above,align=left]{ITE fibre de bois 140 mm\\ sous enduit taloché} -- (\xChemineeBas/2,{(\hschiste+\hgouttiereUlysse)/2});
 \draw[thick]  (7,3) node[above,align=left]{Grille d'évacuation\\ des eaux de pluie} -- (\xChemineeBas+\lCheminee,0);
+\fi
 \fi
 
 \draw[dashdotted,red,very thick] (\lFacade,0) -- (\lFacade,\faitage+1);

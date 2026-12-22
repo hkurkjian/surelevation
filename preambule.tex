@@ -6,6 +6,12 @@
 \usepackage[francais]{babel}
 
 
+
+\input{variables}
+\input{macrosarchi.tex}
+
+\ifnum\miseenpage=1
+
 \usepackage[
  a3paper,landscape,
  left=1.5cm,right=1.5cm,
@@ -13,11 +19,6 @@
  headheight=30pt,headsep=12pt,
  footskip=25pt
 ]{geometry}
-
-\input{variables}
-\input{macrosarchi.tex}
-
-\ifnum\miseenpage=1
 
 % Informations du projet
 \newcommand{\nomprojet}{Surélévation d'une maison individuelle}

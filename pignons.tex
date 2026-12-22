@@ -109,10 +109,12 @@
 
 \niveau{\posNiveauxPign-0.6}{\faitageVoisine}{Faîtage mitoyen}
 
+\ifnum\miseenpage=1
 \ifnum\DP=5
 \draw[thick]  (0.5,11) node[above,align=left]{Bardage ardoise} -- (\xFaitage/2,8);
 \draw[thick]  (0.5,11) -- ({3*\xFaitage/2},8);
 \draw[thick]  (4,11) node[above,align=left]{Solin en zinc} -- (\xFaitage,\faitageVoisine+0.1);
+\fi
 \fi
 
 \draw[dashdotted,red,very thick] (0,0) -- (0,\htransfoA+1);

@@ -3,7 +3,8 @@
 \setlength{\echelle}{2cm}
 \def\DP{5}
 \def\troispans{1}
-\def\misenpage{0}
+\def\mansard{0}
+\def\miseenpage{1}
 \input{preambule}
 \begin{document}
 
@@ -25,29 +26,30 @@
 \def\fenouvertes{0}
 \input{facadeprincipale}
 \end{planche}
-%% ==========================================
-%
-%% ARRIERE
-%
-%% ==========================================
-%\begin{planche}{Façade arrière - Projet}{\numDP-03}
-%\input{facadearriere}
-%\end{planche}
-%% ==========================================
-%
-%% Pignons
-%
-%% ==========================================
-%\begin{planche}{Pignons - Projet}{\numDP-04}
-%\input{pignons}
-%\end{planche}
-%
+% ==========================================
+
+% ARRIERE
+
+% ==========================================
+\begin{planche}{Façade arrière - Projet}{\numDP-03}
+\input{facadearriere}
+\end{planche}
+% ==========================================
+
+% Pignons
+
+% ==========================================
+\begin{planche}{Pignons - Projet}{\numDP-04}
+\input{pignons}
+\end{planche}
+
 % ==========================================
 
 % FAÇADE existante
 
 % ==========================================
 \begin{planche}{Façade principale - Existant}{\numDP-05}
+\def\fenouvertes{1}
 \input{facadeprincipaleEx}
 \end{planche}
 % ==========================================

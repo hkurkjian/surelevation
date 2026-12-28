@@ -1,17 +1,21 @@
 \begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
 
+\ifnum\troispans=0
 \chemineeface{({\xFaitage},\yBardage)}{\hChemineeMit}{\lChemMit}
+\else
+\chemineefaceEx{({\xFaitage},\yBardage)}{\faitageChemExist-\yBardage}{\lChemMit}
+\fi
 \chemineecoupe{({pign(-\decroche+\epCheminee/2)},\hChemineeEnduit)}{\hChemineeArriere}{\epCheminee}
 
  \coordinate (brisisG) at ({pign(\xFacade)},\brisis);
- \ifnum\rebordschiste=1
  \coordinate (brisisD) at ({pign(-\decroche)},{descFait(-\decroche)});
- \else
- \fi
  \coordinate (faitage) at ({pign(\xFaitage)},\faitage);
 
 % Enduit décroche
 \draw[black,fill=crepi]    ({pign(-\decroche)},{0}) rectangle   ({pign(-\decroche+\epCheminee)},\hChemineeEnduit);
+
+
+\ifnum\troispans=0
 
 % Enduit
 \draw[thick,fill=crepi] (brisisG) -- (faitage) -- (brisisD)--
@@ -21,6 +25,31 @@
 
 % Bardage du mansard
 \draw[thin,bardage={hautArdoise={0.30}}] (({pign(\xFacade-\epToitpign/2)},{\brisis}) -- (brisisG) -- ({pign(avBardage(\yBardage))},\yBardage) --({pign(\xFacade-\epToitpign/2)},\yBardage)--cycle;
+% Gout
+\gouttiere{({pign(-\decroche)},\hdebordLucien)}{\epgout}
+\begin{scope}[shift={({pign(avBardage(\yBardage))},{\yBardage})},xscale=-1]
+    \gouttiere{(0,0)}{\epgout}
+\end{scope}
+
+%%%%%%%%%%
+\else
+%%%%%%%%%%
+
+% Enduit
+\draw[thin,fill=crepi] ({pign(\xFacade)},{\brisis-0.08}) -- ({pign(-\decroche)},{\brisis-0.08})--({pign(-\decroche)},0)--(0,0)--cycle;
+\fill[crepi] (brisisG) -- ({pign(-\decroche)},\brisis)--({pign(-\decroche)},0)--(0,0)--cycle;
+\draw[thin,bardage={hautArdoise={0.30*sin(\angletroisP)}}]  (0,{\brisis-0.08}) -- ({pign(0)},{\brisis-0.1}) -- (faitage) -- cycle;
+\gouttiereface{(0,\brisis)}{({pign(-\decroche)},\brisis-0.08)}{\epgout}
+% Gout
+\gouttiere{({pign(-\decroche)},\hdebordLucien)}{\epgout}
+\begin{scope}[shift={({0},{\brisis})},xscale=-1]
+    \gouttiere{(0,0)}{\epgout}
+\end{scope}
+%tuile
+\tuile{({pign(\xFaitage)},{\faitage-0.05})}{0.25}
+\fi
+
+
 
 % Transfo
 \draw[thin,bardage={hautArdoise={0.20}}] (0,\htransfoB) rectangle (\xtransfopign,\htransfoA);
@@ -32,10 +61,6 @@
 
 \draw (\xFaitage,-0.5) node {\Large Pignon sur rue};
 
-\gouttiere{({pign(-\decroche)},\hdebordLucien)}{\epgout}
-\begin{scope}[shift={({pign(avBardage(\yBardage))},{\yBardage})},xscale=-1]
-    \gouttiere{(0,0)}{\epgout}
-\end{scope}
 
 \niveau{\posNiveauxPign}{\hdebordLucien}{Égout \\ façade arrière}
 \niveau{\posNiveauxPign}{\yBardage}{Égout \\ façade principale}
@@ -74,10 +99,13 @@
 \draw[pattern=north east lines,pattern color=isol]    (-\epITE,0) --    (-\epITE,{descFait(-\epITE)}) --    (0,{descFait(0)}) --    (0,0) -- cycle;
 
 
+
+
+\ifnum\troispans=0
+% Rive
 % Enduit ou bardage
 \draw[black,bardage={hautArdoise={0.30}}]    ({0},{descFait(0)}) --   ({0},{descFaitV(0)}) -- (\xFaitage,\faitageVoisine) --    (\xFacade,{descFaitV(\xFacade)}) -- (\xFacade,{descFait(\xFacade)}) -- (\xFaitage,\faitage)--cycle;
 
-% Rive
 \toitpignon{(faitage)}{(brisisG)}{\epToitpign}
 \toitpignon{(brisisD)}{(faitage)}{\epToitpign}
 
@@ -88,10 +116,39 @@
 
 \draw[fill=zinc]    ({\xFaitage-\lChemMit/2},{descFaitV(\xFaitage-\lChemMit/2)}) --   ({\xFaitage-\lChemMit/2},{descFaitV(\xFaitage-\lChemMit/2)+\epSolin}) -- (\xFaitage,{\faitageVoisine+\epSolin}) -- (\xFaitage,{\faitageVoisine}) -- cycle;
 
-%    (-\lChemMit/2,{descFaitV(-\lChemMit/2)+\epSolin}) -- (\xFacade,{descFaitV(\xFacade)}) -- (\xFaitage,\faitageVoisine)--cycle;
-
 % Bardage Mansard
 \draw[thin,bardage={hautArdoise={0.30}}] (({(\xFacade)-\epToitpign/2},{\brisis}) -- (brisisD) -- ({(avBardage(\yBardage))},\yBardage) --({\xFacade-\epToitpign/2},\yBardage)--cycle;
+
+\begin{scope}[shift={({-\decroche},\hdebordLucien)},xscale=-1]
+\gouttiere{(0,0)}{\epgout}
+\end{scope}
+
+\gouttiere{({avBardage(\yBardage)},\yBardage)}{\epgout}
+%%%%%%%%%%%%%
+\else
+%%%%%%%%%%%%%
+\fill[schiste] (0,\yBardage) rectangle (\xFaitage,\brisis);
+\fill[schiste] (\xFaitage,\yBardage) rectangle (\xFacade,\brisis);
+\draw[black,bardage={hautArdoise={0.30*sin(\angletroisP)}}]    ({-\decroche},{\brisis-0.08}) --   ({\xFacade},{\brisis}) -- (\xFaitage,\faitage) --cycle;
+
+\gouttiereface{({-\decroche},{\brisis-0.08})}{({\xFaitage-\lChemMit/2},{\brisis-0.06})}{\epgout}
+\gouttiereface{({\xFaitage+\lChemMit/2},{\brisis})}{({\xFacade},{\brisis})}{\epgout}
+
+\chemineefaceEx{({\xFaitage},\yBardage)}{\faitageChemExistB-\yBardage}{\lChemMit}
+
+\tuile{({\xFaitage},{\faitage-0.05})}{0.25}
+% Gout
+\gouttiere{({\xFacade},{\brisis})}{\epgout}
+\begin{scope}[shift={({-\decroche},\hdebordLucien)},xscale=-1]
+    \gouttiere{(0,0)}{\epgout}
+\end{scope}
+\fi
+
+
+
+%    (-\lChemMit/2,{descFaitV(-\lChemMit/2)+\epSolin}) -- (\xFacade,{descFaitV(\xFacade)}) -- (\xFaitage,\faitageVoisine)--cycle;
+
+
 % Maison voisine
 \draw[thick,fill=gray!25] (0,0) -- (0,{descFaitV(0)}) -- (faitageVoisine)--(\xFacade,{descFaitV(\xFacade)})--(\xFacade,0)--cycle;
 ({pign(0)},0)--(0,0)--cycle;
@@ -101,11 +158,6 @@
 
 \draw (\xFaitage,-0.5) node {\Large Pignon mitoyen};
 
-\begin{scope}[shift={({-\decroche},\hdebordLucien)},xscale=-1]
-\gouttiere{(0,0)}{\epgout}
-\end{scope}
-
-\gouttiere{({avBardage(\yBardage)},\yBardage)}{\epgout}
 
 \niveau{\posNiveauxPign-0.6}{\faitageVoisine}{Faîtage mitoyen}
 

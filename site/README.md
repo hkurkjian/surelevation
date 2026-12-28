@@ -5,7 +5,8 @@ sur le Mac avec Homebrew.
 
 ```sh
 git submodule update --init --recursive
-brew install hugo poppler
+brew install hugo ghostscript
+make -C site dessins
 make -C site
 ```
 
@@ -22,7 +23,7 @@ Version testée avec PaperMod épinglé dans Git et Hugo étendu 0.158.0.
 - Pour illustrer un billet, mettre index.md et chantier.jpg dans un même
   sous-dossier de content/journal/ et écrire `![La charpente](chantier.jpg)`.
 - content/plans.md règle l’ordre, la légende et les deux vues par défaut.
-  DP3-2 désigne la deuxième page de DP3.pdf.
+  DP3-2 désigne la vue de coupe A′, produite par dessins.sh.
 - content/declaration.md liste les PDF. Pour ajouter une pièce, ajouter aussi
   son chemin dans la boucle de plans.sh.
 - hugo.toml règle le titre, le menu et l’adresse du site.
@@ -33,10 +34,23 @@ Version testée avec PaperMod épinglé dans Git et Hugo étendu 0.158.0.
 ## Renouveler les plans
 
 Compiler les sources TeX comme d’habitude sur le Mac. Mettre à jour les
-PDF dans DP/ et DP11.pdf à la racine, puis exécuter `make -C site plans`
-depuis la racine. Les JPEG sont régénérés pour chaque PDF modifié.
-Si la pagination a changé, vérifier les légendes. Les dossiers générés
-site/static/dossier et site/public sont ignorés par Git.
+PDF dans DP/ et DP11.pdf à la racine. Ensuite, depuis la racine du dépôt :
+
+```sh
+make -C site dessins
+make -C site
+```
+
+Le script dessins.sh utilise standalone.tex comme modèle et compile avec
+pdflatex chaque dessin avec les options correspondantes (DP, échelle,
+volets, coupe, couleurs). Ghostscript convertit ces PDF sans mise en page
+en JPEG. Les deux pièces DP1 et DP6 sont converties depuis leurs PDF, car
+ce ne sont pas des dessins TikZ. Le modèle standalone.tex est inchangé.
+
+Après vérification, ajouter et commiter les JPEG de site/static/dossier/.
+Les PDF de ce dossier sont des copies temporaires, ignorées par Git.
+La compilation Hugo copie les PDF de déclaration originaux et utilise les
+JPEG versionnés. Elle ne lance ni TeX ni Ghostscript.
 
 ## GitHub Pages
 

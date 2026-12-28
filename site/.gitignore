@@ -1,4 +1,4 @@
 /public/
 /resources/
-/static/dossier/
+/static/dossier/*.pdf
 .hugo_build.lock

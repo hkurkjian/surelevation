@@ -5,11 +5,11 @@
 \pgfkeys{/pgf/number format/use comma}
 
 % Boolééen
-\def\fenouvertes{1}
-\def\bard{0}
+%\def\fenouvertes{1}
+\def\bard{1}
 \def\rebordschiste{1}
 \def\usecolors{1}
-\def\coupeFen{1}
+%\def\coupeFen{1}
 %\def\DP{5}
 \newcommand{\numDP}{DP}
 
@@ -70,6 +70,7 @@
 \def\lCheminee{1.50}
 %
 \def\faitageChemExist{9.10}
+\def\faitageChemExistB{9.30}
 %\def\hChemineeArriereExis{0.20}
 
 \def\lAncFenetre{1.12}
@@ -320,6 +321,7 @@
 
 %%%%%%%%%%% Ouvertures
 \def\hFenetre{1.20}
+\def\hFenetreB{1.40}
 \def\lNouvFenetre{0.90}
 
 \def\lvelux{0.78}
@@ -365,7 +367,9 @@
 
 %%%%%%%%%%% Hauteurs en Façade
 \pgfmathsetmacro{\allege}{\rehausse-\hFenetre}
+\pgfmathsetmacro{\allegeB}{\rehausse-\hFenetreB}
 \pgfmathsetmacro{\nivFenetre}{\yBardage+\allege}
+\pgfmathsetmacro{\nivFenetreB}{\yBardage+\allegeB}
 \pgfmathsetmacro{\hgardecorpsLucien}{1.00-\allege}
 
 \pgfmathsetmacro{\faitageCheminee}{\faitage+\debChemine}

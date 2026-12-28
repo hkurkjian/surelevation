@@ -1,6 +1,6 @@
 ---
 title: Plans
-# Identifiant = numéro de pièce suivi de la page, à partir de 1.
+# Identifiant de la vue générée par dessins.sh.
 vues:
   - [DP5-1, Façade principale · Projet]
   - [DP5-5, Façade principale · Existant]

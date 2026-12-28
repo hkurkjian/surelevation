@@ -1,7 +1,12 @@
 \begin{tikzpicture}[x=\echelle,y=\echelle,>=Latex,line join=round]
 
 %Cheminée mitoyenne
+\ifnum\troispans=0
 \chemineecoupe{({\lFacade},\yBardage)}{{\hChemineeMit}}{\epChemMit}
+\else
+\chemineecoupeEx{({\lFacade},\yBardage)}{{\faitageChemExistB-\yBardage}}{\epChemMit}
+\fi
+
 
 %Enduit ITE + rebord existant
 \fill[crepi] (-\ITE,0) rectangle (0,\hschiste);
@@ -17,8 +22,13 @@
 
 
 %Pente nord du toit (+voisine)
+\ifnum\troispans=0
 \draw[thin,bardage={hautArdoise={0.30*sin(\angleToit)}}] (-\debord,\hdebordLucien) rectangle (\lFacade,\faitage);
+\else
+\draw[thin,bardage={hautArdoise=0.30*sin(\angleToit)}] (-\debord,\hdebordLucien) -- ({-\debord+\xtroispans},\faitage) -- ({\lFacade-\xtroispans},\faitage) -- ({\lFacade},\hdebordLucien) -- cycle;
+\fi
 \draw[thin,bardage={hautArdoise={0.30*sin(\angleToit)}}] (\lFacade,\yBardage) rectangle (\lFacade-\lvoisine,\faitageVoisine);
+
 %Mur arrière voisine
 \brique{(\lFacade,0)}{\yBardage}{-\lvoisine}
 
@@ -43,7 +53,11 @@
  \fenetredouche{(\xfdouche,\yfdouche)}{\hfdouche}{\lfdouche}
  
   % Tuiles de faitage
+\ifnum\troispans=0
 \tuiles{(-\debord,\faitage)}{(\lFacade-\epChemMit/2,\faitage)}{0.15}
+\else
+\tuiles{(-\debord+\xtroispans,\faitage)}{(\lFacade-\xtroispans,\faitage)}{0.15}
+\fi
 \tuiles{(\lFacade+\epChemMit/2,\faitageVoisine)}{(\lFacade-\lvoisine,\faitageVoisine)}{0.15}
   
   % Cheminee principale

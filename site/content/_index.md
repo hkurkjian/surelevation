@@ -1,5 +1,6 @@
 ---
 title: Plans
+aliases: ["/plans/"]
 colonnes:
   - Avant
   - Arrière

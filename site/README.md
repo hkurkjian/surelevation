@@ -1,4 +1,4 @@
-# Journal de la surélévation
+# Site de la surélévation
 
 Depuis la racine du dépôt, initialiser le thème et lancer la prévisualisation
 sur le Mac avec Homebrew.
@@ -16,13 +16,9 @@ Version testée avec PaperMod épinglé dans Git et Hugo étendu 0.158.0.
 
 ## Modifier le site
 
-- Le premier billet est dans content/journal/le-projet.md. Pour ajouter un
-  billet, depuis site/ lancer `hugo new content journal/mon-billet.md`.
-  Remplacer le titre, remplir le résumé et passer draft à false pour publier.
-  Les brouillons sont visibles dans le dépôt public même si Hugo les masque.
-- Pour illustrer un billet, mettre index.md et chantier.jpg dans un même
-  sous-dossier de content/journal/ et écrire `![La charpente](chantier.jpg)`.
-- content/plans.md règle les vues, les versions et les noms des neuf images.
+- Le site s’ouvre directement sur les plans. L’ancien billet du journal
+  est conservé dans archives/le-projet.md, hors du contenu publié.
+- content/_index.md règle les vues, les versions et les noms des neuf images.
   Par exemple, facade-prop2 désigne la façade principale de la proposition 2.
 - content/declaration.md liste les PDF. Pour ajouter une pièce, ajouter aussi
   son chemin dans la boucle de plans.sh.
@@ -62,4 +58,4 @@ Le workflow publie sur les changements du site ou des PDF poussés sur main.
 Il peut aussi être lancé depuis Actions → Publier le site Hugo → Run workflow.
 Seul site/public est envoyé à Pages. Le dépôt lui-même reste public.
 Les PDF de la déclaration indiquent l’adresse et les noms des maîtres
-d’ouvrage. Relire le premier billet et vérifier les pièces avant publication.
+d’ouvrage. Vérifier les pièces avant publication.

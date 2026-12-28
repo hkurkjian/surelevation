@@ -18,7 +18,7 @@
       <div class="plans-options">
         {{ range $r, $version := $versions }}
           <label class="plan-choice">
-            <input type="checkbox" name="plan-version" value="{{ $r }}"{{ if lt $r 2 }} checked{{ end }}>
+            <input type="checkbox" name="plan-version" value="{{ $r }}"{{ if eq $r 1 }} checked{{ end }}>
             <span>{{ $version.titre }}</span>
           </label>
         {{ end }}

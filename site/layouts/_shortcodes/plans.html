@@ -1,27 +1,26 @@
 {{ $colonnes := .Page.Params.colonnes }}
+{{ $versions := .Page.Params.versions }}
 <div id="plans">
-  <p class="plans-note">Cliquer sur un dessin pour l’agrandir.</p>
-  <div class="plans-scroll" tabindex="0" role="region" aria-label="Comparaison des façades et pignons">
+  <p class="plans-note">Coche les dessins que tu veux afficher et comparer.</p>
+  <div class="plans-scroll" tabindex="0" role="region" aria-label="Sélection des dessins">
     <table class="plans-table">
       <thead>
         <tr>
-          <th scope="col">Vue</th>
+          <th scope="col">Version</th>
           {{ range $colonnes }}<th scope="col">{{ . }}</th>{{ end }}
         </tr>
       </thead>
       <tbody>
-        {{ range .Page.Params.vues }}
-          {{ $titre := .titre }}
+        {{ range $r, $version := $versions }}
           <tr>
-            <th scope="row">{{ $titre }}</th>
-            {{ range $i, $image := .images }}
-              {{ $src := printf "dossier/%s.jpg" $image }}
-              {{ $alt := printf "%s — %s" $titre (index $colonnes $i) }}
-              {{ if not (fileExists (printf "static/%s" $src)) }}{{ errorf "Vue absente %s. Lancer make dessins." $src }}{{ end }}
+            <th scope="row">{{ $version.titre }}</th>
+            {{ range $c, $titre := $colonnes }}
+              {{ $id := printf "plan-%d-%d" $r $c }}
               <td>
-                <a class="plan-image" href="{{ $src | relURL }}" target="_blank" rel="noopener">
-                  <img src="{{ $src | relURL }}" alt="{{ $alt }}" decoding="async">
-                </a>
+                <label class="plan-choice">
+                  <input type="checkbox" data-plan="{{ $id }}" aria-controls="{{ $id }}"
+                    aria-label="{{ $version.titre }} — {{ $titre }}">
+                </label>
               </td>
             {{ end }}
           </tr>
@@ -29,5 +28,32 @@
       </tbody>
     </table>
   </div>
+  <div class="plans-actions">
+    <span id="plans-count" role="status">Aucun dessin sélectionné</span>
+    <button id="plans-clear" type="button" disabled>Tout décocher</button>
+  </div>
+
+  <div id="plans-results">
+    {{ range $c, $titre := $colonnes }}
+      <section class="plans-group" hidden>
+        <h2>{{ $titre }}</h2>
+        <div class="plans-images">
+          {{ range $r, $version := $versions }}
+            {{ $image := index $version.images $c }}
+            {{ $src := printf "dossier/%s.jpg" $image }}
+            {{ $id := printf "plan-%d-%d" $r $c }}
+            {{ if not (fileExists (printf "static/%s" $src)) }}{{ errorf "Vue absente %s. Lancer make dessins." $src }}{{ end }}
+            <figure class="plan-result" id="{{ $id }}" hidden>
+              <figcaption>{{ $version.titre }}</figcaption>
+              <a class="plan-image" href="{{ $src | relURL }}" target="_blank" rel="noopener">
+                <img src="{{ $src | relURL }}" alt="{{ $version.titre }} — {{ $titre }}" loading="lazy" decoding="async">
+              </a>
+            </figure>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+  </div>
+  <noscript>Active JavaScript pour sélectionner et comparer les dessins.</noscript>
 </div>
 <script src="{{ "plans.js" | relURL }}" defer></script>

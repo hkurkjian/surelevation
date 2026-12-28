@@ -22,15 +22,15 @@ Version testée avec PaperMod épinglé dans Git et Hugo étendu 0.158.0.
   Les brouillons sont visibles dans le dépôt public même si Hugo les masque.
 - Pour illustrer un billet, mettre index.md et chantier.jpg dans un même
   sous-dossier de content/journal/ et écrire `![La charpente](chantier.jpg)`.
-- content/plans.md règle les colonnes, les lignes et les noms des neuf images.
+- content/plans.md règle les colonnes (vues), les lignes (versions) et les noms des neuf images.
   Par exemple, facade-prop2 désigne la façade principale de la proposition 2.
 - content/declaration.md liste les PDF. Pour ajouter une pièce, ajouter aussi
   son chemin dans la boucle de plans.sh.
 - hugo.toml règle le titre, le menu et l’adresse du site.
 - assets/css/extended/maison.css modifie les styles sans toucher au thème.
 - layouts/_shortcodes/ contient les deux composants HTML.
-  static/plans.js ajuste les tailles des images pour garder une échelle
-  commune dans chaque ligne du tableau.
+  static/plans.js affiche les dessins cochés et ajuste leurs tailles pour garder
+  une échelle commune parmi les variantes d’une même vue.
 
 ## Renouveler les plans
 

@@ -693,7 +693,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Macros supplémentaires réservées à la façade existante
 % (les macros de macrosarchi.tex sont conservées)
-\newcommand{\fenetreN}[5]{%
+\newcommand{\fenetreN}[6]{%
 \begin{scope}[shift={#1}]
  \pgfmathsetmacro{\fw}{#3}
  \pgfmathsetmacro{\fh}{#2}
@@ -703,7 +703,13 @@
  \pgfmathsetmacro{\ft}{.02*\fh}
  \pgfmathtruncatemacro{\fn}{#4}
   \pgfmathsetmacro{\appui}{#5}
+  \pgfmathsetmacro{\linteau}{#6}
 
+  % Dimensions du linteau et de l'appui
+  \pgfmathsetmacro{\fbLinteau}{0.20}
+  \pgfmathsetmacro{\fbAppui}{0.12}
+  \pgfmathsetmacro{\fbDebord}{0.02}
+  
  % Cadre extérieur
  \filldraw[fill=bleuvolets,draw=black,thick] (-\fd,0) rectangle (\fd,\fh);
 
@@ -726,7 +732,11 @@
 
 \ifnum\appui=1
  % Appui de fenêtre
- \filldraw[fill=white,draw=black,thick] ({-\fd-.07*\fw},{-.035*\fh}) rectangle ({\fd+.07*\fw},0);
+ \filldraw[fill=crepi!90!white,draw=black,thick] ({-\fd-.07*\fw},{-\fbAppui}) rectangle ({\fd+.07*\fw},0);
+\fi
+\ifnum\linteau=1
+% Linteau
+ \filldraw[fill=crepi!90!white,draw=black,thick] ({-\fd-.07*\fw},{\fh}) rectangle ({\fd+.07*\fw},{\fh+\fbLinteau});
 \fi
 \end{scope}%
 }
@@ -865,33 +875,33 @@
   \pgfmathtruncatemacro{\fbN}{max(1,round(\fbH/0.07))}
   \pgfmathsetmacro{\fbPas}{\fbH/\fbN}
 
-  % Jambages gauche et droit
-  \foreach \fbS in {-1,1}{%
-    \begin{scope}[xscale=\fbS]
-
-      \fill[brique]
-        (\fbD,0) rectangle ({\fbD+\fbE},\fbH);
-
-      % Joints horizontaux et verticaux alternés
-      \foreach \fbI in {1,...,\fbN}{%
-        \pgfmathsetmacro{\fbY}{(\fbI-1)*\fbPas}
-        \pgfmathtruncatemacro{\fbPar}{mod(\fbI,2)}
-
-        \draw[couljoin,line width=.3pt]
-          (\fbD,\fbY)--({\fbD+\fbE},\fbY);
-
-        \ifnum\fbPar=0
-          \draw[couljoin,line width=.3pt]
-            ({\fbD+\fbE/2},\fbY)--
-            ({\fbD+\fbE/2},{\fbY+\fbPas});
-        \fi
-      }
-
-      \draw[black]
-        (\fbD,0) rectangle ({\fbD+\fbE},\fbH);
-
-    \end{scope}
-  }
+%  % Jambages gauche et droit
+%  \foreach \fbS in {-1,1}{%
+%    \begin{scope}[xscale=\fbS]
+%
+%      \fill[brique]
+%        (\fbD,0) rectangle ({\fbD+\fbE},\fbH);
+%
+%      % Joints horizontaux et verticaux alternés
+%      \foreach \fbI in {1,...,\fbN}{%
+%        \pgfmathsetmacro{\fbY}{(\fbI-1)*\fbPas}
+%        \pgfmathtruncatemacro{\fbPar}{mod(\fbI,2)}
+%
+%        \draw[couljoin,line width=.3pt]
+%          (\fbD,\fbY)--({\fbD+\fbE},\fbY);
+%
+%        \ifnum\fbPar=0
+%          \draw[couljoin,line width=.3pt]
+%            ({\fbD+\fbE/2},\fbY)--
+%            ({\fbD+\fbE/2},{\fbY+\fbPas});
+%        \fi
+%      }
+%
+%      \draw[black]
+%        (\fbD,0) rectangle ({\fbD+\fbE},\fbH);
+%
+%    \end{scope}
+%  }
 
   % Menuiserie sans encadrement en zinc
   \fenetrePersiennes{(0,0)}{#2}{#3}{#4}{0}
@@ -903,8 +913,8 @@
 
   % Appui de fenêtre
   \draw[fill=crepi,draw=black]
-    ({-\fbD-\fbE-\fbDebord},{-\fbAppui}) rectangle
-    ({\fbD+\fbE+\fbDebord},0);
+    ({-\fbD-\fbE/3-\fbDebord},{-\fbAppui}) rectangle
+    ({\fbD+\fbE/3+\fbDebord},0);
 
 \end{scope}%
 }

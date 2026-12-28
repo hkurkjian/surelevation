@@ -39,10 +39,19 @@
   \fenetrePersiennes{(\xFenetreA,\nivFenetre)}{\hFenetre}{\lNouvFenetre}{2}{\lEncadrement}
   \fenetrePersiennes{(\xFenetreB,\nivFenetre)}{\hFenetre}{\lNouvFenetre}{2}{\lEncadrement}
   \fenetrePersiennes{(\xFenetreC,\nivFenetre)}{\hFenetre}{\lNouvFenetre}{2}{\lEncadrement}
+  
+\gardecorps{(\xFenetreA,\nivFenetre)}{\hgardecorpsLucien}{\lNouvFenetre}{5}
+\gardecorps{(\xFenetreB,\nivFenetre)}{\hgardecorpsLucien}{\lNouvFenetre}{5}
+\gardecorps{(\xFenetreC,\nivFenetre)}{\hgardecorpsLucien}{\lNouvFenetre}{5}
+
 \else  
   \fenetreBriques{(\xFenetreA,\nivFenetreB)}{\hFenetreB}{\lNouvFenetre}{2}{\lEncadrement}
   \fenetreBriques{(\xFenetreB,\nivFenetreB)}{\hFenetreB}{\lNouvFenetre}{2}{\lEncadrement}
   \fenetreBriques{(\xFenetreC,\nivFenetreB)}{\hFenetreB}{\lNouvFenetre}{2}{\lEncadrement}
+  
+  \gardecorps{(\xFenetreA,\nivFenetreB)}{\hgardecorpsLucienB}{\lNouvFenetre}{5}
+  \gardecorps{(\xFenetreB,\nivFenetreB)}{\hgardecorpsLucienB}{\lNouvFenetre}{5}
+  \gardecorps{(\xFenetreC,\nivFenetreB)}{\hgardecorpsLucienB}{\lNouvFenetre}{5}
 \fi
 
 \ifnum\mansard=1
@@ -103,16 +112,16 @@
   \porteFacade{(\xFenetreC,0)}{\hPortes}{\lPortes}{0}
 
   %Cuisine
-    \fenetreN{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}
+    \fenetreN{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}{1}
 
   %ChambreParents
-    \fenetreN{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}{3}{1}
+    \fenetreN{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}{3}{1}{1}
 
   %Salon
-    \fenetreN{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}
+    \fenetreN{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}{1}
   %Mezzanine
-    \fenetreN{(\xFenetreMezz,\yFenetreMezz)}{\hFenetreMezz}{\lAncFenetre}{4}{1}
-    \fenetreN{(\xFenetreMezz,{\yFenetreMezz+\hFenetreMezz})}{\hFenetreimpMezz}{\lAncFenetre}{1}{0}
+    \fenetreN{(\xFenetreMezz,\yFenetreMezz)}{\hFenetreMezz}{\lAncFenetre}{4}{1}{0}
+    \fenetreN{(\xFenetreMezz,{\yFenetreMezz+\hFenetreMezz})}{\hFenetreimpMezz}{\lAncFenetre}{1}{0}{1}
 
     \gardecorps{(\xFenetreMezz,\yFenetreMezz)}{\hgardecorpsMezz}{\lAncFenetre}{7}
     
@@ -128,7 +137,7 @@
     \voletsFermes{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}
 \fi
  
-  \fenetreN{(\xFenetreC,\yFenetresdb)}{\hFenetresdb}{\lfsdb}{0}{1}
+  \fenetreN{(\xFenetreC,\yFenetresdb)}{\hFenetresdb}{\lfsdb}{0}{1}{0}
 
 % Cote totale de façade
   \draw[|<->|] (0,-0.35)--(\lFacade,-0.35)

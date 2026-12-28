@@ -37,17 +37,17 @@
   \porteFacade{(\xFenetreC,0)}{\hPortes}{\lPortes}{0}
 
   %Cuisine
-    \fenetreN{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}
+    \fenetreN{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}{1}
 
   %ChambreParents
-    \fenetreN{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}{3}{1}
+    \fenetreN{(\xFenetreChambre,\yFenetreChambre)}{\hFenetreChambre}{\lAncFenetre}{3}{1}{1}
 
   %Salon
-    \fenetreN{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}
+    \fenetreN{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}{3}{1}{1}
   %Mezzanine
-    \fenetreN{(\xFenetreMezz,\yFenetreMezz)}{\hFenetreMezz}{\lAncFenetre}{4}{1}
+    \fenetreN{(\xFenetreMezz,\yFenetreMezz)}{\hFenetreMezz}{\lAncFenetre}{4}{1}{0}
     \gardecorps{(\xFenetreMezz,\yFenetreMezz)}{\hgardecorpsMezz}{\lAncFenetre}{7}
-    \fenetreN{(\xFenetreMezz,{\yFenetreMezz+\hFenetreMezz})}{\hFenetreimpMezz}{\lAncFenetre}{1}{0}
+    \fenetreN{(\xFenetreMezz,{\yFenetreMezz+\hFenetreMezz})}{\hFenetreimpMezz}{\lAncFenetre}{1}{0}{1}
   
 \ifnum\fenouvertes=1
     \voletsFacade{(\xFenetreMezz,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre} 
@@ -61,7 +61,7 @@
     \voletsFermes{(\xFenetreChambre,\yFenetreRDC)}{\hFenetreRDC}{\lAncFenetre}
 \fi
  
-  \fenetreN{(\xFenetreC,\yFenetresdb)}{\hFenetresdb}{\lfsdb}{0}{1}
+%  \fenetreN{(\xFenetreC,\yFenetresdb)}{\hFenetresdb}{\lfsdb}{0}{1}{0}
   % Frise au raccord, en conservant les deux parties du dessin original
   \frise{(\lvoisine,\hfrise)}{(\lLucien,\hfrise)}{3*\epBrique}
 %  \frisenvelle{(\lLucien,\hfrisen)}{(\lFacade,\hfrisen)}{0.10}

@@ -5,14 +5,21 @@
 \pgfkeys{/pgf/number format/use comma}
 
 % Boolééen
-%\def\fenouvertes{1}
-\def\bard{1}
+\ifnum\proposition=1
+\def\troispans{0}
+\def\mansard{1}
 \def\rebordschiste{1}
+\else
+\def\troispans{1}
+\def\mansard{0}
+\def\rebordschiste{1}
+\fi
+
+\def\bard{0}
+
 \def\usecolors{1}
-%\def\coupeFen{1}
 %\def\DP{5}
 \newcommand{\numDP}{DP}
-
 
 	\ifnum\DP=2
 \renewcommand{\numDP}{DP2}
@@ -371,6 +378,7 @@
 \pgfmathsetmacro{\nivFenetre}{\yBardage+\allege}
 \pgfmathsetmacro{\nivFenetreB}{\yBardage+\allegeB}
 \pgfmathsetmacro{\hgardecorpsLucien}{1.00-\allege}
+\pgfmathsetmacro{\hgardecorpsLucienB}{0.90-\allegeB}
 
 \pgfmathsetmacro{\faitageCheminee}{\faitage+\debChemine}
 \pgfmathsetmacro{\hCheminee}{\faitage+\debChemine-\yMurUlysse}

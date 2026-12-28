@@ -7,31 +7,24 @@
 
 
 .main:has(#plans) { max-width: 1580px; }
-#plans .plans-note { color: var(--secondary); font-size: .95em; margin-bottom: 12px; }
 #plans [hidden] { display: none !important; }
-#plans .plans-scroll { max-width: 760px; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-#plans .plans-table { display: table; width: 100%; min-width: 430px; table-layout: fixed; border-collapse: collapse; margin: 0; }
-#plans .plans-table th, #plans .plans-table td { border: 1px solid var(--border); padding: 0; font-size: 15px; }
-#plans .plans-table tr > :first-child { width: 140px; }
-#plans .plans-table thead th { padding: 12px 8px; text-align: center; background: #e8efeb; color: #233344; font-weight: 600; }
-#plans .plans-table tbody th { padding: 12px; background: #f0f3f0; text-align: left; vertical-align: middle; }
-#plans .plans-table td { background: white; text-align: center; vertical-align: middle; }
-#plans .plan-choice { display: grid; place-items: center; min-height: 48px; padding: 8px; cursor: pointer; }
-#plans .plan-choice:hover, #plans .plan-choice:has(input:checked) { background: #e7f2ef; }
-#plans .plan-choice input { appearance: auto; accent-color: #17675e; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+#plans .plans-controls { display: flex; flex-wrap: wrap; align-items: start; gap: 20px 36px; margin: 0 0 22px; }
+#plans .plans-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+#plans .plans-fieldset legend { font-size: 15px; font-weight: 600; color: var(--secondary); padding: 0; margin-bottom: 8px; }
+#plans .plans-options { display: flex; flex-wrap: wrap; gap: 6px; }
+#plans .plan-choice { display: flex; gap: 8px; align-items: center; padding: 9px 13px; min-height: 44px; background: white; border: 1px solid var(--border); border-radius: 7px; color: #233344; font-size: 16px; cursor: pointer; }
+#plans .plan-choice:hover, #plans .plan-choice:has(input:checked) { background: #e7f2ef; border-color: #9ac5b9; }
+#plans .plan-choice input { appearance: auto; accent-color: #17675e; width: 18px; height: 18px; flex: none; margin: 0; cursor: pointer; }
 #plans .plan-choice input:focus-visible { outline: 2px solid #17675e; outline-offset: 3px; }
-#plans .plans-actions { display: flex; max-width: 760px; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 14px; color: var(--secondary); }
-#plans .plans-actions button { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; color: #17675e; background: white; cursor: pointer; }
-#plans .plans-actions button:disabled { opacity: .5; cursor: default; }
-#plans .plans-group { margin: 26px 0; }
-#plans .plans-group h2 { font-size: 21px; margin: 0 0 14px; }
+#plans-empty { color: var(--secondary); padding: 20px 0; font-size: 16px; }
+#plans .plans-group { margin: 0 0 26px; }
 #plans .plans-images { display: grid; grid-template-columns: repeat(var(--nb, 1), minmax(0, 1fr)); gap: 14px; }
 #plans .plan-result { display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid var(--border); border-radius: 8px; background: white; overflow: hidden; }
 #plans .plan-result figcaption { margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 600; text-align: center; background: #f0f3f0; color: #233344; }
 #plans .plan-image { flex: 1; display: flex; justify-content: center; align-items: end; padding: 8px; box-shadow: none; }
 #plans .plan-image img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; cursor: zoom-in; }
 @media (max-width: 700px) {
-    #plans .plans-table tr > :first-child { width: 108px; }
-    #plans .plans-table th { font-size: 13px; }
+    #plans .plans-controls { gap: 14px; }
+    #plans .plan-choice { padding: 7px 10px; font-size: 15px; }
     #plans .plans-images { grid-template-columns: 1fr; }
 }

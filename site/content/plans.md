@@ -1,8 +1,8 @@
 ---
 title: Plans
 colonnes:
-  - Façade principale
-  - Façade arrière
+  - Avant
+  - Arrière
   - Pignons
 versions:
   - titre: Existant

@@ -16,14 +16,6 @@ for executable in pdflatex gs; do
     }
 done
 
-# Le plan du deuxième étage est encore intégré à coupe_marco.tex.
-awk '
-    /^\\begin\{tikzpicture\}/ { active=1 }
-    active { print }
-    /^\\end\{tikzpicture\}/ { active=0 }
-' coupe_marco.tex > "$tmp/deuxieme.tex"
-test -s "$tmp/deuxieme.tex" || { echo "Plan du deuxième étage introuvable." >&2; exit 1; }
-
 jpeg() {
     gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=jpeg \
         -dFirstPage=1 -dLastPage=1 -r180 -dTextAlphaBits=4 -dGraphicsAlphaBits=4 -dJPEGQ=93 \
@@ -31,17 +23,19 @@ jpeg() {
 }
 
 dessin() {
-    local nom="$1" dp="$2" echelle="$3" fichier="$4" options="${5:-}"
+    local nom="$1" proposition="$2" fichier="$3"
     local ligne
     # Reprendre le préambule et les réglages de standalone.tex.
-    # Remplacer uniquement DP, l'échelle et le dessin inclus.
+    # Définir la proposition avant le chargement de variables.tex.
     while IFS= read -r ligne || [[ -n "$ligne" ]]; do
         case "$ligne" in
             '\documentclass{standalone}') printf '%s\n' '\documentclass[border=5mm]{standalone}' ;;
             '\def\miseenpage{'*) printf '%s\n' '\def\miseenpage{0}' ;;
-            '\def\DP{'*) printf '\\def\\DP{%s}\n' "$dp" ;;
-            '\setlength{\echelle}'*) printf '\\setlength{\\echelle}{%s}\n' "$echelle" ;;
-            '\begin{document}') printf '%s\n%s\n\\input{%s}\n\\end{document}\n' "$ligne" "$options" "$fichier"; break ;;
+            '\def\DP{'*) printf '%s\n' '\def\DP{5}' ;;
+            '\def\proposition{'*) printf '\\def\\proposition{%s}\n' "$proposition" ;;
+            '\def\fenouvertes{'*) printf '%s\n' '\def\fenouvertes{1}' ;;
+            '\setlength{\echelle}'*) printf '%s\n' '\setlength{\echelle}{2cm}' ;;
+            '\begin{document}') printf '%s\n\\input{%s}\n\\end{document}\n' "$ligne" "$fichier"; break ;;
             *) printf '%s\n' "$ligne" ;;
         esac
     done < standalone.tex > "$tmp/$nom.tex"
@@ -54,26 +48,17 @@ dessin() {
     jpeg "$tmp/$nom.pdf" "$nom"
 }
 
-dessin DP5-1 5 2cm facadeprincipale '\def\fenouvertes{1}'
-dessin DP5-2 5 2cm facadeprincipale '\def\fenouvertes{0}'
-dessin DP5-3 5 2cm facadearriere
-dessin DP5-4 5 2cm pignons
-dessin DP5-5 5 2cm facadeprincipaleEx
-dessin DP5-6 5 2cm facadearriereEx
-dessin DP5-7 5 2cm pignonsEx
-dessin DP3-1 3 2cm coupeLucien '\def\coupeFen{1}'
-dessin DP3-2 3 2cm coupeLucien '\def\coupeFen{0}'
-dessin DP3-3 3 2cm coupeUlysse '\def\coupeFen{1}'
-dessin DP3-4 3 2cm coupeUlysse '\def\coupeFen{0}'
-dessin DP3-5 3 2cm "$tmp/deuxieme.tex"
-dessin DP2-1 2 1cm masseExistant
-dessin DP2-2 2 1cm masseprojete
-dessin DP2-3 2 1cm masseExistant '\def\usecolors{1}\input{couleurs}'
-dessin DP2-4 2 1cm masseprojete '\def\usecolors{1}\input{couleurs}'
+# L'existant est commun aux deux propositions.
+dessin facade-existant 1 facadeprincipaleEx
+dessin arriere-existant 1 facadearriereEx
+dessin pignons-existant 1 pignonsEx
 
-# Situation et insertion sont des documents graphiques, pas des dessins TikZ.
-jpeg DP/DP1.pdf DP1-1
-jpeg DP/DP6.pdf DP6-1
+# Générer les trois vues pour chaque valeur de \proposition.
+for proposition in 1 2; do
+    dessin "facade-prop$proposition" "$proposition" facadeprincipale
+    dessin "arriere-prop$proposition" "$proposition" facadearriere
+    dessin "pignons-prop$proposition" "$proposition" pignons
+done
 
 # Ne remplacer les images qu'après le succès de toutes les compilations.
 cp "$tmp/"*.jpg "$out/"

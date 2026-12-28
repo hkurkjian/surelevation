@@ -1,23 +1,33 @@
-{{ $vues := .Page.Params.vues }}
+{{ $colonnes := .Page.Params.colonnes }}
 <div id="plans">
-  <label><input type="checkbox" id="comparer"> Comparer deux plans</label>
-  <div class="planches">
-    {{ range $i := slice 0 1 }}
-      {{ $vue := index $vues $i }}
-      <div class="plan" {{ if $i }}hidden{{ end }}>
-        <select aria-label="Plan {{ add $i 1 }}">
-          {{ range $j, $item := $vues }}
-            {{ $src := printf "dossier/%s.jpg" (index $item 0) }}
-            {{ if not (fileExists (printf "static/%s" $src)) }}{{ errorf "Vue absente %s. Lancer make dessins." $src }}{{ end }}
-            <option value="{{ $src | relURL }}" {{ if eq $i $j }}selected{{ end }}>{{ index $item 1 }}</option>
-          {{ end }}
-        </select>
-        <a href="{{ printf "dossier/%s.jpg" (index $vue 0) | relURL }}" target="_blank" rel="noopener">
-          <img src="{{ printf "dossier/%s.jpg" (index $vue 0) | relURL }}" alt="{{ index $vue 1 }}">
-        </a>
-      </div>
-    {{ end }}
+  <p class="plans-note">Cliquer sur un dessin pour l’agrandir.</p>
+  <div class="plans-scroll" tabindex="0" role="region" aria-label="Comparaison des façades et pignons">
+    <table class="plans-table">
+      <thead>
+        <tr>
+          <th scope="col">Vue</th>
+          {{ range $colonnes }}<th scope="col">{{ . }}</th>{{ end }}
+        </tr>
+      </thead>
+      <tbody>
+        {{ range .Page.Params.vues }}
+          {{ $titre := .titre }}
+          <tr>
+            <th scope="row">{{ $titre }}</th>
+            {{ range $i, $image := .images }}
+              {{ $src := printf "dossier/%s.jpg" $image }}
+              {{ $alt := printf "%s — %s" $titre (index $colonnes $i) }}
+              {{ if not (fileExists (printf "static/%s" $src)) }}{{ errorf "Vue absente %s. Lancer make dessins." $src }}{{ end }}
+              <td>
+                <a class="plan-image" href="{{ $src | relURL }}" target="_blank" rel="noopener">
+                  <img src="{{ $src | relURL }}" alt="{{ $alt }}" decoding="async">
+                </a>
+              </td>
+            {{ end }}
+          </tr>
+        {{ end }}
+      </tbody>
+    </table>
   </div>
-  <small>Cliquer sur un plan pour l’agrandir dans un nouvel onglet.</small>
 </div>
 <script src="{{ "plans.js" | relURL }}" defer></script>
